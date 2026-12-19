@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NABH 6th Edition — Team Work Checklist</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --accent: #0f766e;
+    --accent-soft: #ccfbf1;
+    --accent-text: #115e59;
+    --done-bg: #f0fdf4;
+    --done-border: #86efac;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* Login Screen */
+  .login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 55%, #f5f3ff 100%);
+  }
+
+  .login-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .login-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #ccfbf1;
+    color: #115e59;
+    margin-bottom: 10px;
+  }
+
+  .login-card h1 {
+    margin: 0 0 6px;
+    font-size: 1.32rem;
+    font-weight: 750;
+  }
+
+  .login-card p {
+    margin: 0 0 18px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .pw-wrap {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .input, .select-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: var(--text);
+    background: var(--surface);
+    outline: none;
+  }
+  .input:focus, .select-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+  }
+
+  .pw-toggle {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .login-error {
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .login-error.visible { display: block; }
+
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { background: var(--surface-2); }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn-primary:hover { filter: brightness(0.93); }
+
+  .btn-full { width: 100%; padding: 11px 16px; font-size: 0.94rem; }
+  .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+
+  .btn-danger {
+    color: #b91c1c;
+    border-color: #fecaca;
+    background: #fef2f2;
+  }
+  .btn-danger:hover { background: #fee2e2; }
+
+  .btn-wa {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+  .btn-wa:hover { background: #166534; }
+
+  /* App Workspace */
+  .app-shell {
+    display: none;
+    padding-bottom: 92px;
+  }
+  .app-shell.active { display: block; }
+
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .topbar-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .role-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .role-title h1 {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 750;
+  }
+  .role-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .progress-wrap {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-track {
+    width: 170px;
+    height: 8px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+  .progress-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 14px 16px;
+  }
+
+  /* Meta Strip */
+  .meta-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1fr 1fr 165px;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 720px) {
+    .meta-card { grid-template-columns: 1fr; }
+  }
+  .meta-field label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 650;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .meta-field .input {
+    padding: 7px 10px;
+    font-size: 0.86rem;
+  }
+
+  /* Controls */
+  .controls-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .filter-row {
+    display: grid;
+    grid-template-columns: 1fr 280px auto;
+    gap: 10px;
+    align-items: center;
+  }
+  @media (max-width: 820px) {
+    .filter-row { grid-template-columns: 1fr; }
+  }
+
+  .search-input, .section-select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 0.86rem;
+    outline: none;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .search-input:focus, .section-select:focus {
+    border-color: var(--accent);
+  }
+
+  .status-pills {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .status-pill {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .status-pill.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  /* Sections & Task Cards */
+  .section-heading {
+    margin: 18px 0 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--accent-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .task-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .task-card.done {
+    background: var(--done-bg);
+    border-color: var(--done-border);
+  }
+
+  .task-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .task-check {
+    width: 22px;
+    height: 22px;
+    margin-top: 2px;
+    accent-color: #16a34a;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .task-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .task-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  .id-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    color: var(--text-light);
+    background: var(--surface-2);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  .std-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .time-pill {
+    font-size: 0.71rem;
+    font-weight: 600;
+    background: #dcfce7;
+    color: #166534;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .task-title {
+    margin: 0 0 4px;
+    font-size: 0.96rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .task-meta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .task-details {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .task-inputs {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 640px) {
+    .task-inputs { grid-template-columns: 1fr; }
+  }
+
+  .task-input-group label {
+    display: block;
+    font-size: 0.71rem;
+    font-weight: 650;
+    color: var(--text-light);
+    margin-bottom: 3px;
+  }
+  .task-input-group input {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: 7px;
+    font-size: 0.83rem;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+  }
+  .task-input-group input:focus {
+    border-color: var(--accent);
+  }
+
+  /* Add Custom Task Box */
+  .add-task-card {
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-top: 16px;
+  }
+  .add-task-card h3 {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+  }
+  .add-task-grid {
+    display: grid;
+    grid-template-columns: 1fr 180px 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 760px) {
+    .add-task-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Sticky Bottom Bar */
+  .bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0f172a;
+    color: #ffffff;
+    z-index: 40;
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.2);
+  }
+  .bottom-bar-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .bar-stats {
+    font-size: 0.85rem;
+  }
+  .bar-stats strong { color: #5eead4; }
+  .bar-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-bar-ghost {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+  }
+  .btn-bar-ghost:hover { background: rgba(255, 255, 255, 0.2); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-header h2 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .modal-body {
+    padding: 14px 18px;
+    overflow-y: auto;
+  }
+
+  .modal-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 0.83rem;
+  }
+  .modal-options label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+  }
+
+  .eod-textarea {
+    width: 100%;
+    height: 330px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    resize: vertical;
+    color: var(--text);
+    background: #fcfcfd;
+  }
+
+  .modal-footer {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .toast {
+    position: fixed;
+    top: 72px;
+    right: 18px;
+    background: #065f46;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 80;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN VIEW -->
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <span class="login-badge">NABH 6th Edition</span>
+    <h1>Team Work Checklist</h1>
+    <p>Enter your password to open your assigned checklist, assign staff names &amp; remarks, and copy your End-of-Day report.</p>
+
+    <form id="loginForm">
+      <label class="field-label" for="pwInput">Password</label>
+      <div class="pw-wrap">
+        <input type="password" id="pwInput" class="input" placeholder="Enter your login password" autocomplete="off" required />
+        <button type="button" class="pw-toggle" id="btnTogglePw">Show</button>
+      </div>
+      <div class="login-error" id="loginError">Incorrect password. Please check with your Lead Consultant.</div>
+      <button type="submit" class="btn btn-primary btn-full">Login</button>
+    </form>
+  </div>
+</section>
+
+<!-- WORKSPACE VIEW -->
+<div class="app-shell" id="appShell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="role-title">
+          <h1 id="roleHeading">Checklist</h1>
+          <span class="role-pill" id="rolePill">Role</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <span class="progress-text" id="progressText">0 / 0 Done (0%)</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm btn-primary" id="btnHdrEod">Preview &amp; Copy EOD</button>
+        <button type="button" class="btn btn-sm" id="btnLogout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="meta-card">
+      <div class="meta-field">
+        <label for="hospitalInput">Hospital Name</label>
+        <input type="text" id="hospitalInput" class="input" placeholder="e.g. City Care Hospital" />
+      </div>
+      <div class="meta-field">
+        <label for="consultantInput">Your Name</label>
+        <input type="text" id="consultantInput" class="input" placeholder="Enter your name" />
+      </div>
+      <div class="meta-field">
+        <label for="dateInput">Date</label>
+        <input type="date" id="dateInput" class="input" />
+      </div>
+    </section>
+
+    <section class="controls-card">
+      <div class="tabs" id="catTabs"></div>
+      <div class="filter-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search item, department, standard, staff name, or remarks..." />
+        <select id="sectionFilter" class="section-select" aria-label="Select Department or Section">
+          <option value="ALL">All Departments / Sections</option>
+        </select>
+        <div class="status-pills" id="statusPills">
+          <button type="button" class="status-pill active" data-status="all">All</button>
+          <button type="button" class="status-pill" data-status="pending">Pending</button>
+          <button type="button" class="status-pill" data-status="done">Checked</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="taskContainer"></div>
+
+    <section class="add-task-card">
+      <h3>+ Add Extra / Custom Work Done Today</h3>
+      <form id="addTaskForm" class="add-task-grid">
+        <input type="text" id="customTitle" class="input" placeholder="Task / signage / department item completed" required />
+        <input type="text" id="customAssigned" class="input" placeholder="Given to (name)" />
+        <input type="text" id="customRemarks" class="input" placeholder="Remarks" />
+        <button type="submit" class="btn btn-primary btn-sm">Add &amp; Check</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <div class="bar-stats" id="barStats"><strong>0</strong> completed &middot; 0 pending</div>
+      <div class="bar-btns">
+        <button type="button" class="btn btn-sm btn-bar-ghost" id="btnPreviewEod">Preview &amp; Edit Text</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnCopyEod">Copy EOD Text</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EOD REPORT MODAL -->
+<div class="modal-backdrop" id="eodModal" role="dialog" aria-modal="true" aria-labelledby="eodModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="eodModalTitle">End-of-Day Work Summary (Ready to Paste)</h2>
+      <button type="button" class="btn btn-sm" id="btnCloseModal">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-options">
+        <label><input type="checkbox" id="optIncludePendingNotes" /> Also include unchecked items that have a <strong>Given to</strong> name or <strong>Remarks</strong></label>
+        <label><input type="checkbox" id="optScopeSection" /> Export only the currently selected <strong>Department / Section</strong> filter</label>
+      </div>
+      <textarea id="eodTextarea" class="eod-textarea" spellcheck="false"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sm btn-danger" id="btnResetDay">Reset Checks</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a id="btnWhatsApp" class="btn btn-sm btn-wa" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
+        <button type="button" class="btn btn-primary" id="btnModalCopy">Copy Text Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const APP_DATA = {"roles": {"cssd": {"id": "cssd", "password": "CSSD", "label": "CSSD Technician", "subtitle": "Sterilization, CSSD/OT Interface, Diagnostics Safety Audit & Equipment Downtime", "defaultName": "", "storageKey": "nabh6_work_cssd_v1", "accent": "#0f766e", "accentSoft": "#ccfbf1", "accentText": "#115e59", "customCategory": "floor", "tabs": [{"key": "all", "label": "All"}, {"key": "registers", "label": "Registers"}, {"key": "checklists", "label": "Checklists"}, {"key": "kpis", "label": "KPIs"}, {"key": "floor", "label": "Floor & Extra"}], "sectionLabel": "All Sections", "tasks": [{"id": "CSSD-01", "category": "registers", "section": "1A. Primary Ownership Registers (6 from Finalized List)", "title": "Autoclave / ETO Sterilizer Cycle Logbook", "meta": "Dept 14: CSSD", "stdRef": "IPC.7", "details": "Record every cycle: date, load contents, sterilizer ID, cycle number, operator code, Class 4/5/6 internal chemical indicator verification, and paste physical cycle printout strips"}, {"id": "CSSD-02", "category": "registers", "section": "1A. Primary Ownership Registers (6 from Finalized List)", "title": "Daily Bowie-Dick Test Logbook", "meta": "Dept 14: CSSD", "stdRef": "IPC.7", "details": "Perform daily on pre-vacuum steam sterilizers before first load; retain signed physical Bowie-Dick indicator sheets in logbook"}, {"id": "CSSD-03", "category": "registers", "section": "1A. Primary Ownership Registers (6 from Finalized List)", "title": "Biological Indicator (BI) Incubation & Result Register", "meta": "Dept 14: CSSD", "stdRef": "IPC.7", "details": "Run Geobacillus stearothermophilus BI weekly for routine loads and daily / every load for implants; log test & positive control vial results"}, {"id": "CSSD-04", "category": "registers", "section": "1A. Primary Ownership Registers (6 from Finalized List)", "title": "CSSD Pack Issue & Return Register", "meta": "Dept 14: CSSD", "stdRef": "IPC.7", "details": "Track sterile sets/packs issued to & dirty sets returned from OT, ER, ICU, and wards with batch/expiry traceability"}, {"id": "CSSD-05", "category": "registers", "section": "1A. Primary Ownership Registers (6 from Finalized List)", "title": "Sterilization Failure Recall Register & Mock Drill Log (6th Ed. New)", "meta": "Dept 14: CSSD", "stdRef": "IPC.7.e", "details": "Maintain batch recall log, quarantine register, and conduct annual CSSD Recall Mock Drill with timed trace-back report & CAPA"}, {"id": "CSSD-06", "category": "registers", "section": "1A. Primary Ownership Registers (6 from Finalized List)", "title": "OT Temperature & Relative Humidity Log (Co-verified with OT Nursing)", "meta": "Dept 13: OT", "stdRef": "COP.14, IPC.4", "details": "Daily verification per OT room: Temperature 20°C–24°C, Relative Humidity 40%–60%, and positive pressure differential"}, {"id": "CSSD-07", "category": "registers", "section": "1B. Shared / Support Register Inputs (3 from Finalized List)", "title": "Operating Theatre (OT) Register", "meta": "Dept 13: OT", "stdRef": "COP.14, PSQ.3a/3c", "details": "Ensure CSSD batch/load stickers & sterile pack traceability match OT surgical case entries"}, {"id": "CSSD-08", "category": "registers", "section": "1B. Shared / Support Register Inputs (3 from Finalized List)", "title": "HICC Monthly Meeting Minutes & ATR Register", "meta": "Dept 20: IPC", "stdRef": "IPC.1", "details": "Submit monthly CSSD summary (autoclave cycles, Bowie-Dick pass %, BI results, recall drills, OT temp/RH) to HICC before monthly meeting"}, {"id": "CSSD-09", "category": "registers", "section": "1B. Shared / Support Register Inputs (3 from Finalized List)", "title": "Incident, Near-Miss, Adverse & Sentinel Event Register + CAPA Master Tracker + QI/FMEA Register", "meta": "Dept 22: PSQ", "stdRef": "PSQ.1, PSQ.2, PSQ.4, PSQ.7", "details": "Log all CSSD near-misses/incidents (wet packs, torn pouches, CI/BI failures, failed recalls) and close assigned CAPAs / CSSD FMEA"}, {"id": "CSSD-10", "category": "checklists", "section": "2. Assigned Checklists & Audits (From Finalized List)", "title": "CSSD Sterilization Load, Bowie-Dick & BI Verification Checklist", "meta": "Primary Owner", "stdRef": "IPC.7", "details": "Daily / per load / weekly: verify physical parameters, Class 4/5/6 chemical indicators inside every pack, Bowie-Dick, BI, and annual recall drill (IPC.7.e)"}, {"id": "CSSD-11", "category": "checklists", "section": "2. Assigned Checklists & Audits (From Finalized List)", "title": "Diagnostics Staff Safety Precautions Audit Checklist (supports KPI #3)", "meta": "External Auditor", "stdRef": "PSQ.3a", "details": "Monthly stratified random audit of Lab & Radiology staff (NABH requires an auditor outside Lab/Radiology); check PPE, TLD badges, lead aprons, spill kits, BMW"}, {"id": "CSSD-12", "category": "checklists", "section": "2. Assigned Checklists & Audits (From Finalized List)", "title": "Hand Hygiene Compliance Audit (WHO 5 Moments Observation Form)", "meta": "Support (CSSD Zone)", "stdRef": "IPC.6.d, PSQ.3b", "details": "Submit monthly hand hygiene compliance observations for CSSD decontamination, packing & storage staff to ICN"}, {"id": "CSSD-13", "category": "kpis", "section": "3. Assigned KPIs & Operational Metrics (From Finalized List)", "title": "KPI #3: Percentage of adherence to safety precautions by staff working in diagnostics", "meta": "Primary Auditor | Percentage · Monthly (Sampling: Yes — Stratified random)", "stdRef": "PSQ 3a", "details": "Formula: (Number of staff adhering to safety precautions / Number of staff audited) × 100 — Conduct monthly unannounced audit in Lab & Radiology as an independent external auditor; even 1 missed statutory/safety item = non-adherent"}, {"id": "CSSD-14", "category": "kpis", "section": "3. Assigned KPIs & Operational Metrics (From Finalized List)", "title": "KPI #27: Number of variations observed in mock drills", "meta": "Primary / Co-Owner | Number · Monthly / Per Drill (Sampling: No)", "stdRef": "PSQ 3d", "details": "Formula: Total number of variations in a mock drill — Lead CSSD Recall Mock Drill (IPC.7.e) & act as safety/variation observer using checklists during Fire/Non-Fire drills"}, {"id": "CSSD-15", "category": "kpis", "section": "3. Assigned KPIs & Operational Metrics (From Finalized List)", "title": "KPI #16: Surgical site infection (SSI) rate", "meta": "Co-Owner (Sterility) | /100 procedures · Monthly (30/90-day surveillance)", "stdRef": "PSQ 3a*", "details": "Formula: (Number of surgical site infections in a given month / Number of surgeries performed in that month) × 100 — Guarantee 100% sterile instrument/pack integrity, BI/CI pass before release, and OT air/surface sterility logs"}, {"id": "CSSD-16", "category": "kpis", "section": "3. Assigned KPIs & Operational Metrics (From Finalized List)", "title": "KPI #29: Percentage of near misses", "meta": "CSSD Input | Percentage · Monthly (Sampling: No)", "stdRef": "PSQ 3d", "details": "Formula: (Number of near misses reported / Number of incidents reported) × 100 — Report pre-issue sterilization near-misses (wet packs, unsealed pouches, failed CI strips, expired packs) with \"lesson learned\""}, {"id": "CSSD-17", "category": "kpis", "section": "3. Assigned KPIs & Operational Metrics (From Finalized List)", "title": "KPI #30: Rate of needlestick injuries", "meta": "CSSD Input | Rate · Monthly (YTD cumulative)", "stdRef": "PSQ 3d", "details": "Formula: (Number of needlestick injuries / Average occupied beds) × 1000 — Report any sharp/needle injury during dirty instrument receiving, sorting, or ultrasonic/manual washing within 2 hrs for PEP"}, {"id": "CSSD-18", "category": "kpis", "section": "3. Assigned KPIs & Operational Metrics (From Finalized List)", "title": "Supplementary #4: Critical Equipment Breakdown Downtime / MTTR", "meta": "Co-Owner (CSSD/OT) | Minutes / Hours · Per Event", "stdRef": "FMS.5.g/h", "details": "Formula: Time from breakdown reporting to restoration of function — Log downtime & coordinate with BME for autoclaves, ETO, ultrasonic washers, heat sealers & OT tables/lights"}, {"id": "CSSD-19", "category": "kpis", "section": "3. Assigned KPIs & Operational Metrics (From Finalized List)", "title": "(Optional Cross-Dept Assist) KPI #2 & KPI #23", "meta": "Optional Collector | /1000 tests & Min · Monthly", "stdRef": "PSQ 3a / 3c", "details": "Formula: KPI #2: (Reporting errors / Tests performed) × 1000 · KPI #23: Sum diagnostic wait min / Outpatients — If Lead Consultant delegates: collect monthly Lab/Radiology reporting errors & diagnostic wait-time sheets during your KPI #3 audit visit"}, {"id": "CSSD-20", "category": "floor", "section": "4A. CSSD Physical Zoning & Environmental Controls (IPC.7)", "title": "Enforce strict unidirectional workflow: Decontamination (Dirty) → Assembly & Packing → Sterilization → Sterile Storage", "meta": "Floor & Operational Readiness", "stdRef": "IPC.7", "details": "No back-tracking; pass-through hatches functional"}, {"id": "CSSD-21", "category": "floor", "section": "4A. CSSD Physical Zoning & Environmental Controls (IPC.7)", "title": "Verify physical barrier partitions, dedicated handwashing sinks, and PPE donning/doffing stations at CSSD entry", "meta": "Floor & Operational Readiness", "stdRef": "IPC.7", "details": "Dirty zone staff wear heavy-duty gloves, gown, mask, eye protection"}, {"id": "CSSD-22", "category": "floor", "section": "4A. CSSD Physical Zoning & Environmental Controls (IPC.7)", "title": "Monitor & log Sterile Storage Room environment daily", "meta": "Floor & Operational Readiness", "stdRef": "IPC.7", "details": "Temp 18°C–22°C, RH 35%–60%, positive air pressure, racks ≥ 8 in off floor & ≥ 18 in below ceiling"}, {"id": "CSSD-23", "category": "floor", "section": "4A. CSSD Physical Zoning & Environmental Controls (IPC.7)", "title": "Verify FIFO / FEFO storage of sterile packs and monthly expiry checks across OT, ER, ICU & ward sterile cabinets", "meta": "Floor & Operational Readiness", "stdRef": "IPC.7", "details": "Zero expired sterile packs on any floor"}, {"id": "CSSD-24", "category": "floor", "section": "4B. Packaging, Labelling, Calibration & Recall Readiness (IPC.7, FMS.5)", "title": "Standardize instrument cleaning: enzymatic soaking, ultrasonic cleaning, inspection under magnifier, and lubrication", "meta": "Floor & Operational Readiness", "stdRef": "IPC.7, FMS.5", "details": "Zero organic debris/rust on instruments"}, {"id": "CSSD-25", "category": "floor", "section": "4B. Packaging, Labelling, Calibration & Recall Readiness (IPC.7, FMS.5)", "title": "Verify packaging in double-layer medical-grade linen, paper-plastic pouches, or rigid containers", "meta": "Floor & Operational Readiness", "stdRef": "IPC.7, FMS.5", "details": "Intact seals; no torn or damp wrappers"}, {"id": "CSSD-26", "category": "floor", "section": "4B. Packaging, Labelling, Calibration & Recall Readiness (IPC.7, FMS.5)", "title": "Enforce complete pack labelling on 100% of packs: Sterilizer ID, Cycle No., Sterilization Date, Expiry Date, Operator Code", "meta": "Floor & Operational Readiness", "stdRef": "IPC.7, FMS.5", "details": "Internal Class 4/5/6 CI inside every pack + external indicator tape"}, {"id": "CSSD-27", "category": "floor", "section": "4B. Packaging, Labelling, Calibration & Recall Readiness (IPC.7, FMS.5)", "title": "Maintain valid PPM & NABL/NPL-traceable calibration certificates with visible inspection tags on all sterilizers & incubators", "meta": "Floor & Operational Readiness", "stdRef": "IPC.7, FMS.5", "details": "Zero overdue calibrations"}, {"id": "CSSD-28", "category": "floor", "section": "4B. Packaging, Labelling, Calibration & Recall Readiness (IPC.7, FMS.5)", "title": "Display step-by-step Failed Sterilization / Positive BI Recall SOP on CSSD wall and train staff to quarantine & trace affected loads", "meta": "Floor & Operational Readiness", "stdRef": "IPC.7, FMS.5", "details": "Tested via annual recall mock drill (IPC.7.e)"}, {"id": "CSSD-29", "category": "floor", "section": "4B. Packaging, Labelling, Calibration & Recall Readiness (IPC.7, FMS.5)", "title": "Coordinate Endoscopy/Day Care High-Level Disinfection (HLD) & MEC strip cross-checks and OT Swab Culture / HEPA validation logs", "meta": "Floor & Operational Readiness", "stdRef": "IPC.7, FMS.5", "details": "If Endoscopy is in scope"}, {"id": "CSSD-30", "category": "floor", "section": "4C. CSSD Staff Competency & NABH Assessor Interview Prep (HRM.3–4, IPC.7)", "title": "Train all CSSD staff on zoning rules, PPE, BMW 4-bin segregation, chemical/blood spill cleanup & NSI PEP (< 2 hrs)", "meta": "Floor & Operational Readiness", "stdRef": "HRM.3–4, IPC.7", "details": "Attendance sheet + pre/post-test + photo"}, {"id": "CSSD-31", "category": "floor", "section": "4C. CSSD Staff Competency & NABH Assessor Interview Prep (HRM.3–4, IPC.7)", "title": "Coach staff to demonstrate to NABH assessors: reading Class 4/5/6 CI colour change, Bowie-Dick check, BI incubation & positive BI recall steps", "meta": "Floor & Operational Readiness", "stdRef": "HRM.3–4, IPC.7", "details": "Mock oral interview passed"}]}, "nursing": {"id": "nursing", "password": "yashpal", "label": "Nursing Staff", "subtitle": "Clinical Wards, ER, ICU, OT Nursing, Blood Transfusion, Medication & IPC Surveillance", "defaultName": "Yashpal", "storageKey": "nabh6_work_nursing_v1", "accent": "#1d4ed8", "accentSoft": "#dbeafe", "accentText": "#1e40af", "customCategory": "floor", "tabs": [{"key": "all", "label": "All"}, {"key": "registers", "label": "Registers"}, {"key": "checklists", "label": "Checklists"}, {"key": "kpis", "label": "KPIs"}, {"key": "floor", "label": "Floor & Extra"}], "sectionLabel": "All Clinical Areas / Sections", "tasks": [{"id": "NURS-01", "category": "registers", "section": "1A. Emergency & Ambulance (5 Registers)", "title": "Emergency / Casualty Register", "meta": "Dept 5: Emergency", "stdRef": "COP.2, PSQ.3a", "details": "Document 5-level triage protocol, trained triage nurses, arrival & triage timestamps, color code, diagnosis, disposition, and 72-hr return flag"}, {"id": "NURS-02", "category": "registers", "section": "1A. Emergency & Ambulance (5 Registers)", "title": "Medico-Legal Case (MLC) Register", "meta": "Dept 5: Emergency", "stdRef": "COP.2", "details": "Ensure police intimation slips, chain-of-custody records, and wound certificate copies are complete for every MLC"}, {"id": "NURS-03", "category": "registers", "section": "1A. Emergency & Ambulance (5 Registers)", "title": "Brought Dead on Arrival (BDOA) / Emergency Death Register", "meta": "Dept 5: Emergency", "stdRef": "COP.2", "details": "Record death notifications, cause of death, and police/MLC formalities where applicable"}, {"id": "NURS-04", "category": "registers", "section": "1A. Emergency & Ambulance (5 Registers)", "title": "Emergency Crash Cart & Defibrillator Test Logbook", "meta": "Dept 5: Emergency", "stdRef": "COP.2, COP.5", "details": "Daily / per-shift sign-off of breakable seal integrity, drug expiry, and defibrillator shock/battery test"}, {"id": "NURS-05", "category": "registers", "section": "1A. Emergency & Ambulance (5 Registers)", "title": "Ambulance Daily Mechanical, Equipment & Drug Log", "meta": "Dept 6: Ambulance", "stdRef": "COP.3", "details": "Daily sign-off with EMT/driver: oxygen pressure, suction, monitor/defib, and sealed emergency drug kit expiry"}, {"id": "NURS-06", "category": "registers", "section": "1B. IPD Wards & Nursing Administration (6 Registers)", "title": "Ward Admission / Bed Census Register", "meta": "Dept 7: IPD Wards", "stdRef": "AAC.10", "details": "Daily midnight census & bed occupancy log across all wards/ICUs (provides denominators for KPIs #12, #21, #28, #30)"}, {"id": "NURS-07", "category": "registers", "section": "1B. IPD Wards & Nursing Administration (6 Registers)", "title": "LAMA / DAMA Register & Signed Refusal Forms", "meta": "Dept 7: IPD Wards", "stdRef": "AAC.12.c", "details": "Verify documented counselling of risks and signed refusal forms for every LAMA/DAMA patient"}, {"id": "NURS-08", "category": "registers", "section": "1B. IPD Wards & Nursing Administration (6 Registers)", "title": "Nursing Duty Roster & Shift Nurse-Patient Ratio Log", "meta": "Dept 8: Nursing Admin", "stdRef": "COP.6, PSQ.3c", "details": "Maintain shift-wise roster vs occupied beds per unit (general ward 1:6, ICU 1:1 ventilated / 1:2 non-ventilated; excludes in-charge; feeds KPI #21)"}, {"id": "NURS-09", "category": "registers", "section": "1B. IPD Wards & Nursing Administration (6 Registers)", "title": "Restraint Monitoring Flow Sheets / Register", "meta": "Dept 8: Nursing Admin", "stdRef": "COP.1, COP.16", "details": "Ensure doctor order for every restraint + 2-hourly nursing checks (limb circulation, skin, nutrition/hydration)"}, {"id": "NURS-10", "category": "registers", "section": "1B. IPD Wards & Nursing Administration (6 Registers)", "title": "Pain Assessment & Post-Analgesic Reassessment Log", "meta": "Dept 8: Nursing Admin", "stdRef": "COP.1, COP.17", "details": "Standardized pain scale scoring every shift and documented post-analgesic reassessment in case files"}, {"id": "NURS-11", "category": "registers", "section": "1B. IPD Wards & Nursing Administration (6 Registers)", "title": "Fall Risk, Pressure Ulcer & Nursing Incident Register", "meta": "Dept 8: Nursing Admin", "stdRef": "COP.1, PSQ.3a/3d", "details": "Record admission & shift Morse / Humpty Dumpty fall scores, Braden / EPUAP-NPUAP pressure ulcer staging, IV infiltrations & nursing incidents"}, {"id": "NURS-12", "category": "registers", "section": "1C. ICU / HDU & Paediatrics / NICU (5 Registers)", "title": "ICU Admission & Discharge Register", "meta": "Dept 9: ICU / HDU", "stdRef": "COP.9, PSQ.3a", "details": "Log admissions/discharges, APACHE/SOFA/SAPS/MPM predicted mortality (KPI #9), and 48-hr ICU returns (KPI #10)"}, {"id": "NURS-13", "category": "registers", "section": "1C. ICU / HDU & Paediatrics / NICU (5 Registers)", "title": "24-Hour ICU Nursing Flow Sheets", "meta": "Dept 9: ICU / HDU", "stdRef": "COP.9", "details": "Hourly charting of vitals, ventilator settings, invasive lines, intake/output, nutrition & end-of-life care"}, {"id": "NURS-14", "category": "registers", "section": "1C. ICU / HDU & Paediatrics / NICU (5 Registers)", "title": "ICU Device-Days & Sepsis Hour-1 Bundle Register", "meta": "Dept 9: ICU / HDU", "stdRef": "COP.9, IPC.6, PSQ.3a/3b", "details": "Daily count of ventilator-days, central line-days, urinary catheter-days + Hour-1 sepsis bundle compliance"}, {"id": "NURS-15", "category": "registers", "section": "1C. ICU / HDU & Paediatrics / NICU (5 Registers)", "title": "NICU / Paediatric Admission Register", "meta": "Dept 11: Paeds / NICU", "stdRef": "COP.11", "details": "Continuous admission log with gestational/birth details and bronchiolitis (< 24m) treatment tracking"}, {"id": "NURS-16", "category": "registers", "section": "1C. ICU / HDU & Paediatrics / NICU (5 Registers)", "title": "Paediatric Immunisation Register & Growth Charts", "meta": "Dept 11: Paeds / NICU", "stdRef": "COP.11", "details": "Track national immunisation schedule compliance and paediatric growth/developmental milestone charts"}, {"id": "NURS-17", "category": "registers", "section": "1D. Operating Theatre & Blood Transfusion (3 Registers)", "title": "Operating Theatre (OT) Register", "meta": "Dept 13: OT", "stdRef": "COP.14, PSQ.3a/3c", "details": "Record surgeon, scrub nurse, sponge/instrument/needle counts, surgery cancellations/postponements > 4 hrs (KPI #19), and unplanned returns (KPI #6)"}, {"id": "NURS-18", "category": "registers", "section": "1D. Operating Theatre & Blood Transfusion (3 Registers)", "title": "Blood Requisition, Issue, Receipt & Return Register", "meta": "Dept 15: Blood Bank", "stdRef": "COP.8, PSQ.3c", "details": "Log bag no., group, expiry, request-to-available TAT (KPI #20), and return of unused units within 30 minutes"}, {"id": "NURS-19", "category": "registers", "section": "1D. Operating Theatre & Blood Transfusion (3 Registers)", "title": "Blood Transfusion Monitoring & Reaction Register", "meta": "Dept 15: Blood Bank", "stdRef": "COP.8, PSQ.3a", "details": "Record transfusion vitals (pre, 15 min, hourly, post) and immediate reaction workup / BTC review (KPI #8)"}, {"id": "NURS-20", "category": "registers", "section": "1E. Infection Prevention & Control — Clinical Surveillance (4 Registers)", "title": "HAI Surveillance Registers (CAUTI, VAP, CLABSI, SSI)", "meta": "Dept 20: IPC", "stdRef": "IPC.6, PSQ.3a/3b", "details": "Maintain daily/monthly CDC-NHSN surveillance (minimum 3 months data at assessment), NABH benchmark comparison & 30/90-day SSI follow-up"}, {"id": "NURS-21", "category": "registers", "section": "1E. Infection Prevention & Control — Clinical Surveillance (4 Registers)", "title": "Hand Hygiene Observational Audit Register", "meta": "Dept 20: IPC", "stdRef": "IPC.6.d, PSQ.3b", "details": "Collect ≥ 200 WHO 5 Moments observations/month across all cadres (target ≥ 80%) & display monthly dept-wise reports"}, {"id": "NURS-22", "category": "registers", "section": "1E. Infection Prevention & Control — Clinical Surveillance (4 Registers)", "title": "Needle-Stick Injury (NSI) & PEP Register", "meta": "Dept 20: IPC", "stdRef": "IPC.8, PSQ.3d", "details": "Record every NSI, source testing, PEP initiated within 2 hrs, and YTD cumulative NSI rate (KPI #30)"}, {"id": "NURS-23", "category": "registers", "section": "1E. Infection Prevention & Control — Clinical Surveillance (4 Registers)", "title": "HICC Monthly Meeting Minutes & ATR Register", "meta": "Dept 20: IPC", "stdRef": "IPC.1", "details": "Co-compile monthly HAI, hand hygiene, NSI & ward IPC audit data for HICC minutes and track nursing ATR closures"}, {"id": "NURS-24", "category": "registers", "section": "1F. Quality / PSQ Registers (4 Shared with Lead Consultant)", "title": "Incident, Near-Miss, Adverse & Sentinel Event Register", "meta": "Dept 22: PSQ", "stdRef": "PSQ.1, PSQ.7", "details": "Drive no-blame nursing reporting (falls, med errors, ADRs, pressure ulcers, near-misses); support 45-day sentinel event RCA"}, {"id": "NURS-25", "category": "registers", "section": "1F. Quality / PSQ Registers (4 Shared with Lead Consultant)", "title": "CAPA Master Tracker", "meta": "Dept 22: PSQ", "stdRef": "PSQ.2, PSQ.7", "details": "Close all nursing, ward, emergency, ICU, OT & IPC Corrective/Preventive Actions on schedule"}, {"id": "NURS-26", "category": "registers", "section": "1F. Quality / PSQ Registers (4 Shared with Lead Consultant)", "title": "Monthly KPI Data Verification & Committee Presentation File", "meta": "Dept 22: PSQ", "stdRef": "PSQ.3", "details": "Submit verified monthly numerator/denominator sheets for all 26 Nursing KPIs by 3rd of each month"}, {"id": "NURS-27", "category": "registers", "section": "1F. Quality / PSQ Registers (4 Shared with Lead Consultant)", "title": "QI Projects, FMEA / HVA Risk & PROMs Registers", "meta": "Dept 22: PSQ", "stdRef": "PSQ.1.e, PSQ.4", "details": "Lead at least 1 nursing QI project (e.g., fall/CAUTI/medication error reduction) and support patient PROMs capture (PSQ.4.d)"}, {"id": "NURS-28", "category": "checklists", "section": "2. Assigned Checklists & Audits (8 Primary from Finalized List)", "title": "WHO Surgical Safety Checklist", "meta": "OT Complex", "stdRef": "COP.14, PSQ.1, PSQ.3a", "details": "Every surgery: Sign-In, Time-Out, Sign-Out filed in 100% of surgical case records (audited for KPI #7)"}, {"id": "NURS-29", "category": "checklists", "section": "2. Assigned Checklists & Audits (8 Primary from Finalized List)", "title": "Surgical Site Marking & Pre-Op Verification Checklist", "meta": "Ward & OT Receiving", "stdRef": "COP.14, PSQ.1", "details": "Verify permanent surgical site marking by operating surgeon + pre-op checklist before shifting to OT"}, {"id": "NURS-30", "category": "checklists", "section": "2. Assigned Checklists & Audits (8 Primary from Finalized List)", "title": "Emergency Crash Cart Daily Inspection Checklist", "meta": "ER, ICU, Wards, OT, Day Care, Radiology", "stdRef": "COP.2, COP.5, MOM.4", "details": "Daily & post-use check of breakable seal, standardized drug/equipment list, laryngoscope/ambu, and zero expired drugs"}, {"id": "NURS-31", "category": "checklists", "section": "2. Assigned Checklists & Audits (8 Primary from Finalized List)", "title": "Ambulance Daily Mechanical, Equipment & Drug Checklist", "meta": "Ambulance / ER", "stdRef": "COP.3", "details": "Daily check of portable oxygen, suction, monitor/defib, airway adjuncts, and sealed emergency drug kit"}, {"id": "NURS-32", "category": "checklists", "section": "2. Assigned Checklists & Audits (8 Primary from Finalized List)", "title": "Morse Fall Risk & Braden / EPUAP-NPUAP Pressure Ulcer Checklists", "meta": "IPD Wards, ICU, Paeds", "stdRef": "AAC.10, COP.1, PSQ.3a/3d", "details": "Admission & shift reassessment using Morse / Humpty Dumpty & Braden / EPUAP-NPUAP; bed rails up, call bell, air mattress, 2-hr turning"}, {"id": "NURS-33", "category": "checklists", "section": "2. Assigned Checklists & Audits (8 Primary from Finalized List)", "title": "Care Bundle Checklists (CAUTI, VAP, CLABSI, SSI, Sepsis Hour-1)", "meta": "ICU, Wards, OT, ER", "stdRef": "IPC.5, COP.9, PSQ.3a/3b", "details": "Daily insertion & maintenance bundle compliance checks (incl. IPC.5.d SSI bundle & Hour-1 sepsis bundle)"}, {"id": "NURS-34", "category": "checklists", "section": "2. Assigned Checklists & Audits (8 Primary from Finalized List)", "title": "Nutritional, Pain & Vulnerable Patient Screening Checklists", "meta": "IPD, ICU, Paeds, Labour Room", "stdRef": "AAC.4, COP.1, COP.11, COP.19", "details": "Admission screening: malnutrition risk, pain score, dual baby ID bands, child abduction safeguards"}, {"id": "NURS-35", "category": "checklists", "section": "2. Assigned Checklists & Audits (8 Primary from Finalized List)", "title": "Hand Hygiene Compliance Audit (WHO 5 Moments Observation Form)", "meta": "Hospital-Wide Clinical Areas", "stdRef": "PSQ.5, IPC.6.d, PSQ.3b", "details": "Monthly stratified random observation (≥ 200 opportunities/month; all staff cadres covered quarterly; feeds KPI #17)"}, {"id": "NURS-36", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#1 Time for initial assessment of indoor patients", "meta": "Min · Monthly (Sample if audit)", "stdRef": "PSQ 3a", "details": "Formula: Sum of assessment time (min) / Total admissions (excl. daycare) — Track ward bed arrival timestamp to doctor completion (chief complaint, history, exam, diagnosis)"}, {"id": "NURS-37", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#4 Incidence of medication errors", "meta": "% · Monthly (Sample: Yes)", "stdRef": "PSQ 3a", "details": "Formula: (Total medication errors / Total opportunities) × 100 — MAR & bedside administration audit (admitted patients; NCC-MERP classification)"}, {"id": "NURS-38", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#5 Percentage of in-patients developing adverse drug reaction(s)", "meta": "% · Monthly (Sample: No)", "stdRef": "PSQ 3a", "details": "Formula: (Number of ADRs / Number of inpatients) × 100 — Incident reporting / PvPI VigiFlow; denominator = total inpatients till month-end midnight"}, {"id": "NURS-39", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#6 Percentage of unplanned return to OT", "meta": "% · Monthly (30-day delay)", "stdRef": "PSQ 3a", "details": "Formula: (Unplanned returns to OT / Patients undergoing OT surgeries) × 100 — Excludes LA (unless unplanned return → incident form); track direct complications in same admission"}, {"id": "NURS-40", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#7 Adherence to wrong-site/patient/surgery prevention (WHO Checklist)", "meta": "% · Monthly (Sample: Yes)", "stdRef": "PSQ 3a", "details": "Formula: (Surgeries following WHO checklist / Surgeries audited) × 100 — Prospective, preferably anonymized live observation across different days & surgeons"}, {"id": "NURS-41", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#8 Percentage of transfusion reactions", "meta": "% · Monthly (Sample: No)", "stdRef": "PSQ 3a", "details": "Formula: (Number of transfusion reactions / Number of units transfused) × 100 — All reactions (mild chills to TRALI/GVHD); denominator = units transfused, not issued"}, {"id": "NURS-42", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#9 Standardized Mortality Ratio for ICU", "meta": "Ratio · Monthly (Sample: No)", "stdRef": "PSQ 3a", "details": "Formula: Actual deaths in ICU / Predicted deaths in ICU — Predicted deaths calculated via APACHE, SOFA, SAPS, or MPM scoring"}, {"id": "NURS-43", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#10 Return to ICU within 48 hours", "meta": "% · Monthly (Sample: No)", "stdRef": "PSQ 3a", "details": "Formula: (Returns to ICU within 48h / Discharges/transfers from ICU) × 100 — Includes all ICUs; excludes HDUs"}, {"id": "NURS-44", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#11 Return to ED within 72 hours with similar complaints", "meta": "% · Monthly (Sample: No)", "stdRef": "PSQ 3a", "details": "Formula: (72-hr ER returns with similar complaints / Total ER patients) × 100 — Flag prior 72-hr ED visit during initial emergency nursing/doctor triage"}, {"id": "NURS-45", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#12 Incidence of hospital-associated pressure ulcers after admission", "meta": "/1000 patient days · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (New/worsening pressure ulcers / Total inpatient days) × 1000 — Screen & stage using EPUAP and NPUAP system"}, {"id": "NURS-46", "category": "kpis", "section": "3A. Clinical Quality & Safety KPIs (PSQ 3a)", "title": "#16 Surgical site infection (SSI) rate (Co-owned with CSSD)", "meta": "/100 procedures · Monthly", "stdRef": "PSQ 3a*", "details": "Formula: (SSIs in month / Surgeries performed in month) × 100 — CDC/NHSN criteria; update numerator continually over 30-day & 90-day post-op surveillance"}, {"id": "NURS-47", "category": "kpis", "section": "3B. Infection Prevention & Control KPIs (PSQ 3b)", "title": "#13 Catheter-associated Urinary tract infection (CAUTI) rate", "meta": "/1000 catheter-days · Monthly", "stdRef": "PSQ 3b", "details": "Formula: (Urinary catheter-associated UTIs / Urinary catheter days) × 1000 — Latest CDC/NHSN definition; daily ICU/ward catheter-days log"}, {"id": "NURS-48", "category": "kpis", "section": "3B. Infection Prevention & Control KPIs (PSQ 3b)", "title": "#14 Ventilator-associated Pneumonia (VAP) rate", "meta": "/1000 vent-days · Monthly", "stdRef": "PSQ 3b", "details": "Formula: (Ventilator-Associated Pneumonias / Ventilator days) × 1000 — Latest CDC/NHSN definition; daily ICU ventilator-days log"}, {"id": "NURS-49", "category": "kpis", "section": "3B. Infection Prevention & Control KPIs (PSQ 3b)", "title": "#15 Central line-associated bloodstream infection (CLABSI) rate", "meta": "/1000 line-days · Monthly", "stdRef": "PSQ 3b", "details": "Formula: (CLABSIs in month / Central line days) × 1000 — Latest CDC/NHSN definition; daily central line-days log"}, {"id": "NURS-50", "category": "kpis", "section": "3B. Infection Prevention & Control KPIs (PSQ 3b)", "title": "#17 Compliance to hand hygiene practices", "meta": "% · Monthly (Sample: Yes)", "stdRef": "PSQ 3b", "details": "Formula: (Actions performed / Hand hygiene opportunities) × 100 — Direct WHO observation; ensure all staff cadres covered at least once per quarter"}, {"id": "NURS-51", "category": "kpis", "section": "3B. Infection Prevention & Control KPIs (PSQ 3b)", "title": "#18 Appropriate prophylactic antibiotics within specified time frame", "meta": "% · Monthly (Sample: No)", "stdRef": "PSQ 3b", "details": "Formula: (Patients receiving appropriate prophylactic antibiotic / Surgeries) × 100 — Right drug, dose & timing per policy (clean surgery without unnecessary antibiotic = compliant)"}, {"id": "NURS-52", "category": "kpis", "section": "3C. Managerial, Operational & Patient Safety KPIs (PSQ 3c & PSQ 3d)", "title": "#19 Percentage of rescheduling of surgeries", "meta": "% · Monthly (Sample: No)", "stdRef": "PSQ 3c", "details": "Formula: (Cases re-scheduled / Surgeries planned) × 100 — Includes cancellations & postponements > 4 hrs from OT list (incl. tentative/provisional)"}, {"id": "NURS-53", "category": "kpis", "section": "3C. Managerial, Operational & Patient Safety KPIs (PSQ 3c & PSQ 3d)", "title": "#20 Turnaround time for issue of blood & components", "meta": "Min · Monthly (Sample: No)", "stdRef": "PSQ 3c", "details": "Formula: Sum of time taken (min) / Blood & components cross-matched/reserved — Request received in blood bank to cross-matched/available (incl. outsourced blood)"}, {"id": "NURS-54", "category": "kpis", "section": "3C. Managerial, Operational & Patient Safety KPIs (PSQ 3c & PSQ 3d)", "title": "#21 Nurse-patient ratio for ICUs and wards", "meta": "Ratio · Continuous (per shift)", "stdRef": "PSQ 3c", "details": "Formula: Number of nursing staff / Number of occupied beds — Separate for ICUs (ventilated vs non-ventilated) & wards; excludes in-charge/supervisor"}, {"id": "NURS-55", "category": "kpis", "section": "3C. Managerial, Operational & Patient Safety KPIs (PSQ 3c & PSQ 3d)", "title": "#24 Time taken for discharge", "meta": "Min · Monthly (Sample: No)", "stdRef": "PSQ 3c", "details": "Formula: Sum of discharge time (min) / Number of patients discharged — Consultant formal approval until patient exits unit (excl. daycare & patient-requested delay)"}, {"id": "NURS-56", "category": "kpis", "section": "3C. Managerial, Operational & Patient Safety KPIs (PSQ 3c & PSQ 3d)", "title": "#25 Incomplete and/or improper consent", "meta": "% · Monthly (Sample: No)", "stdRef": "PSQ 3c", "details": "Formula: (Records with incomplete/improper consent / Discharges & deaths) × 100 — Verify procedure-specific, translated, witnessed, separate anaesthesia consent & patient copy"}, {"id": "NURS-57", "category": "kpis", "section": "3C. Managerial, Operational & Patient Safety KPIs (PSQ 3c & PSQ 3d)", "title": "#26 Number of stock-outs of emergency medications", "meta": "Number · Monthly (Sample: No)", "stdRef": "PSQ 3c", "details": "Formula: Number of stock-outs of emergency drugs — Log every ward/crash-cart/pharmacy emergency drug stock-out instance"}, {"id": "NURS-58", "category": "kpis", "section": "3C. Managerial, Operational & Patient Safety KPIs (PSQ 3c & PSQ 3d)", "title": "#28 Incidence of patient falls", "meta": "/1000 patient days · Monthly", "stdRef": "PSQ 3d", "details": "Formula: (Number of patient falls / Total inpatient days) × 1000 — All falls (different/same/below level, physiological, environmental, assisted; NDNQI)"}, {"id": "NURS-59", "category": "kpis", "section": "3C. Managerial, Operational & Patient Safety KPIs (PSQ 3c & PSQ 3d)", "title": "#29 Percentage of near misses", "meta": "% · Monthly (Sample: No)", "stdRef": "PSQ 3d", "details": "Formula: (Near misses reported / Incidents reported) × 100 — Capture nursing & ward near-misses with documented \"lesson learned\""}, {"id": "NURS-60", "category": "kpis", "section": "3C. Managerial, Operational & Patient Safety KPIs (PSQ 3c & PSQ 3d)", "title": "#30 Rate of needlestick injuries", "meta": "Rate · Monthly (YTD cumulative)", "stdRef": "PSQ 3d", "details": "Formula: (Needlestick injuries / Average occupied beds) × 1000 — Report cumulative Year-to-Date rate each month (Jan, Jan+Feb, ..., Jan–Dec)"}, {"id": "NURS-61", "category": "kpis", "section": "3C. Managerial, Operational & Patient Safety KPIs (PSQ 3c & PSQ 3d)", "title": "#31 Appropriate handovers during shift change", "meta": "% · Monthly (Sample: No)", "stdRef": "PSQ 3d", "details": "Formula: (Handovers done appropriately / Handover opportunities) × 100 — Capture separately for nurses and doctors; all-or-none compliance with SBAR template"}, {"id": "NURS-62", "category": "kpis", "section": "3D. Assigned Supplementary Metrics (3 of 5)", "title": "Hospital Mortality Rate", "meta": "Supplementary Metric", "stdRef": "Checklist p. 108", "details": "Track monthly deaths vs total discharges/deaths from IPD/ICU/ER census"}, {"id": "NURS-63", "category": "kpis", "section": "3D. Assigned Supplementary Metrics (3 of 5)", "title": "Average Length of Stay (ALOS)", "meta": "Supplementary Metric", "stdRef": "Checklist p. 108", "details": "Compile monthly inpatient days / total discharges & deaths from ward census"}, {"id": "NURS-64", "category": "kpis", "section": "3D. Assigned Supplementary Metrics (3 of 5)", "title": "Patient-Reported Outcome Measures (PROMs)", "meta": "Supplementary Metric", "stdRef": "PSQ.4.d", "details": "Administer & log specialty/post-discharge functional outcome questionnaires with clinicians"}, {"id": "NURS-65", "category": "floor", "section": "4A. Bedside Medication & Narcotic Safety (MOM.3–4, MOM.7–9)", "title": "Two-Identifier Verification & 5 Rights", "meta": "Floor & Operational Readiness", "stdRef": "MOM.3–4, MOM.7–9", "details": "Name + UHID verified before every drug/blood/procedure; Right Patient, Drug, Dose, Route, Time on MAR"}, {"id": "NURS-66", "category": "floor", "section": "4A. Bedside Medication & Narcotic Safety (MOM.3–4, MOM.7–9)", "title": "High-Alert & LASA Drug Safeguards", "meta": "Floor & Operational Readiness", "stdRef": "MOM.3–4, MOM.7–9", "details": "High-Alert drugs red-labelled with independent double-check & post-dose effect monitoring (MOM.8.a); LASA separated with Tall Man Lettering"}, {"id": "NURS-67", "category": "floor", "section": "4A. Bedside Medication & Narcotic Safety (MOM.3–4, MOM.7–9)", "title": "Ward Drug Storage & Cold Chain", "meta": "Floor & Operational Readiness", "stdRef": "MOM.3–4, MOM.7–9", "details": "Ward drug fridges strictly 2°C–8°C (twice-daily log, zero food/specimens); multi-dose vials labelled with open date/time & beyond-use date; monthly satellite expiry check"}, {"id": "NURS-68", "category": "floor", "section": "4A. Bedside Medication & Narcotic Safety (MOM.3–4, MOM.7–9)", "title": "NDPS Narcotics Control", "meta": "Floor & Operational Readiness", "stdRef": "MOM.3–4, MOM.7–9", "details": "Double-locked fixed steel cupboard, keys in personal custody of RN/doctor, daily balance reconciliation, empty ampoules retained for audit"}, {"id": "NURS-69", "category": "floor", "section": "4A. Bedside Medication & Narcotic Safety (MOM.3–4, MOM.7–9)", "title": "Verbal Orders & Tubing Safeguards", "meta": "Floor & Operational Readiness", "stdRef": "MOM.3–4, MOM.7–9", "details": "Verbal orders discouraged; immediate read-back & doctor countersignature within 24 hrs; distinct labels on IV vs enteral lines"}, {"id": "NURS-70", "category": "floor", "section": "4B. Clinical Documentation, Assessment & Emergency Readiness (AAC.4/10/12, COP.2/5/9/11)", "title": "Assessment & Re-Assessment Timelines", "meta": "Floor & Operational Readiness", "stdRef": "AAC.4/10/12, COP.2/5/9/11", "details": "Nursing initial assessment on arrival; medical initial assessment within ER ≤ 30 min, OPD ≤ 1 hr, IPD ≤ 24 hrs; ICU hourly & ward 4-hourly re-assessment"}, {"id": "NURS-71", "category": "floor", "section": "4B. Clinical Documentation, Assessment & Emergency Readiness (AAC.4/10/12, COP.2/5/9/11)", "title": "SBAR Shift Handover & Care Plans", "meta": "Floor & Operational Readiness", "stdRef": "AAC.4/10/12, COP.2/5/9/11", "details": "Structured SBAR documented at every shift change & inter-unit transfer; nursing care integrated with doctor care plan"}, {"id": "NURS-72", "category": "floor", "section": "4B. Clinical Documentation, Assessment & Emergency Readiness (AAC.4/10/12, COP.2/5/9/11)", "title": "Discharge & Transfer Readiness", "meta": "Floor & Operational Readiness", "stdRef": "AAC.4/10/12, COP.2/5/9/11", "details": "Discharge summary given within 24 hrs (incl. domiciliary care AAC.12.f); inter-hospital transfer form + trained escort + equipment checklist"}, {"id": "NURS-73", "category": "floor", "section": "4B. Clinical Documentation, Assessment & Emergency Readiness (AAC.4/10/12, COP.2/5/9/11)", "title": "Code Blue & Code Pink Readiness", "meta": "Floor & Operational Readiness", "stdRef": "AAC.4/10/12, COP.2/5/9/11", "details": "Quarterly adult Code Blue, bi-annual paediatric Code Blue, annual Code Pink infant abduction drill + dual baby ID bands (wrist & ankle)"}, {"id": "NURS-74", "category": "floor", "section": "4B. Clinical Documentation, Assessment & Emergency Readiness (AAC.4/10/12, COP.2/5/9/11)", "title": "Blood Transfusion Bedside Protocol", "meta": "Floor & Operational Readiness", "stdRef": "AAC.4/10/12, COP.2/5/9/11", "details": "2-staff bedside verification; stop immediately on reaction, keep IV line open, send untransfused bag + pilot tubes + reaction form to blood centre"}, {"id": "NURS-75", "category": "floor", "section": "4C. Nursing Staff Competency, IPC & Assessor Interview Prep (HRM.3–6, IPC.4/8, FMS.4)", "title": "Verify BLS (all clinical nurses) and ACLS/PALS/NRP (ER/ICU/OT/NICU/LR nurses) certification validity", "meta": "Floor & Operational Readiness", "stdRef": "HRM.3–6, IPC.4/8, FMS.4", "details": "Updated HR training matrix"}, {"id": "NURS-76", "category": "floor", "section": "4C. Nursing Staff Competency, IPC & Assessor Interview Prep (HRM.3–6, IPC.4/8, FMS.4)", "title": "Coach floor nurses for NABH interviews: 5 Moments of Hand Hygiene, Morse/Braden/Pain/Restraint rules, High-Alert double-check, BMW 4-bin segregation, 10-step blood spill cleanup (1% hypochlorite), NSI PEP (< 2 hrs), fear-free incident reporting, and RACE / PASS fire response", "meta": "Floor & Operational Readiness", "stdRef": "HRM.3–6, IPC.4/8, FMS.4", "details": "Mock floor rounds passed"}]}, "signage": {"id": "signage", "password": "rahul", "label": "Signage & Displays", "subtitle": "All NABH 6th Edition Required Hospital Signages, Bilingual Boards, Statutory Licences & Safety Posters", "defaultName": "Rahul", "storageKey": "nabh6_work_rahul_signage_v1", "accent": "#b45309", "accentSoft": "#fef3c7", "accentText": "#92400e", "customCategory": "extra", "tabs": [{"key": "all", "label": "All Signages"}, {"key": "exterior", "label": "Entrance & Public"}, {"key": "statutory", "label": "Statutory Licences"}, {"key": "clinical", "label": "Clinical & Zones"}, {"key": "ipc_bmw", "label": "IPC & BMW"}, {"key": "fire_safety", "label": "Fire & Safety"}, {"key": "extra", "label": "Extra Tasks"}], "sectionLabel": "All Signage Zones", "tasks": [{"id": "SIGN-01", "category": "exterior", "section": "Entrance, Wayfinding & Public Boards", "title": "External Hospital Name & Emergency Wayfinding Signage", "meta": "Location: Main Gate, Approach Road & Casualty Entry", "stdRef": "FMS.1.c, COP.2", "details": "Illuminated hospital main board + visible Emergency / Casualty directional arrows from approach road."}, {"id": "SIGN-02", "category": "exterior", "section": "Entrance, Wayfinding & Public Boards", "title": "Internal Bilingual Floor Directories & Directional Signage", "meta": "Location: Lobby, Corridors, Stairwells & Elevators", "stdRef": "FMS.1.c", "details": "Clear bilingual (English + local language) signage guiding to OPD, IPD, ICU, OT, Lab, Radiology, Pharmacy, Billing & Restrooms (wheelchair accessible)."}, {"id": "SIGN-03", "category": "exterior", "section": "Entrance, Wayfinding & Public Boards", "title": "Scope of Healthcare Services Permanent Bilingual Board", "meta": "Location: Main Entrance / Reception / OPD", "stdRef": "AAC.1.d", "details": "Prominently displayed permanent bilingual board listing all clinical, diagnostic & support services available (and services not available)."}, {"id": "SIGN-04", "category": "exterior", "section": "Entrance, Wayfinding & Public Boards", "title": "Patient Rights & Responsibilities Bilingual Charter", "meta": "Location: Reception, OPD, IPD & Emergency", "stdRef": "PRE.1.a", "details": "Prominent permanent bilingual display at all patient entry points explaining patient & family rights and responsibilities."}, {"id": "SIGN-05", "category": "exterior", "section": "Entrance, Wayfinding & Public Boards", "title": "Schedule of Charges / Tariff List & Billing Transparency Notice", "meta": "Location: Registration, Admission & Billing Counters", "stdRef": "PRE.6.b, ROM.5", "details": "Displayed/accessible tariff schedule for OPD, IPD, ICU, diagnostics & packages with financial counselling notice."}, {"id": "SIGN-06", "category": "exterior", "section": "Entrance, Wayfinding & Public Boards", "title": "Grievance Redressal Mechanism, Complaint Box & Officer Contact Board", "meta": "Location: Lobby, OPD, IPD & Emergency", "stdRef": "PRE.7.d", "details": "Displayed procedure for feedback/complaints, designated Grievance Officer name/phone, and locked complaint boxes."}, {"id": "SIGN-07", "category": "exterior", "section": "Entrance, Wayfinding & Public Boards", "title": "Mission, Vision, Values & Quality Policy Board", "meta": "Location: Main Lobby & Admin Corridor", "stdRef": "ROM.1, ROM.5", "details": "Formally approved Mission, Vision, Values & Quality Policy displayed prominently for patients, visitors & staff."}, {"id": "SIGN-08", "category": "exterior", "section": "Entrance, Wayfinding & Public Boards", "title": "Hospital Organogram Display", "meta": "Location: Admin / Reception / Nursing Admin", "stdRef": "ROM.1", "details": "Documented organizational hierarchy chart displaying reporting lines and key leadership roles."}, {"id": "SIGN-09", "category": "exterior", "section": "Entrance, Wayfinding & Public Boards", "title": "No Smoking (COTPA), Silence Zone & Save Water/Electricity (ESG) Signs", "meta": "Location: Campus-Wide, Entrances, Wards & Washrooms", "stdRef": "FMS.2, ROM.3.b", "details": "Mandatory 'No Smoking Area — Hospital Premises' signs per COTPA, 'Silence Please' near ICU/wards, and energy/water conservation notices."}, {"id": "SIGN-10", "category": "statutory", "section": "Statutory Licences & Mandatory Displays", "title": "Hospital / Clinical Establishment Registration Certificate", "meta": "Location: Reception / Medical Admin", "stdRef": "ROM.2", "details": "Valid state/municipal Hospital / Clinical Establishment registration displayed prominently."}, {"id": "SIGN-11", "category": "statutory", "section": "Statutory Licences & Mandatory Displays", "title": "Valid Fire NOC / Fire Safety Certificate Display", "meta": "Location: Main Lobby / Fire Control Room", "stdRef": "FMS.4", "details": "Current State Fire & Emergency Services NOC displayed (or valid third-party audit compliance dossier)."}, {"id": "SIGN-12", "category": "statutory", "section": "Statutory Licences & Mandatory Displays", "title": "Pharmacy Retail/Wholesale Drug Licences & Registered Pharmacist Name", "meta": "Location: Main Pharmacy & Satellite Stores", "stdRef": "MOM.1", "details": "Valid Form 20/21 drug licences and name/registration number of the Registered Pharmacist displayed at pharmacy counter."}, {"id": "SIGN-13", "category": "statutory", "section": "Statutory Licences & Mandatory Displays", "title": "AERB Licences & Radiation Safety Officer (RSO) Name Board", "meta": "Location: Radiology / CT / X-Ray / OT (C-Arm)", "stdRef": "AAC.8, AAC.9", "details": "Valid AERB equipment licences displayed for Fixed/Mobile X-Ray, C-Arm, CT, OPG along with RSO designation notice."}, {"id": "SIGN-14", "category": "statutory", "section": "Statutory Licences & Mandatory Displays", "title": "PCPNDT Mandatory Bilingual Notice & Form B Certificate", "meta": "Location: USG / Radiology / OBG", "stdRef": "ROM.2, AAC.8", "details": "Mandatory statutory 'Pre-natal Sex Determination is Punishable by Law' bilingual notice + valid PCPNDT registration displayed."}, {"id": "SIGN-15", "category": "statutory", "section": "Statutory Licences & Mandatory Displays", "title": "Blood Centre Licence / Valid Outsourced Blood Bank MoU Copy", "meta": "Location: Blood Bank / Blood Storage Unit", "stdRef": "COP.8", "details": "Valid Blood Centre licence (or active MoU + valid licence copy of linked Blood Centre) displayed."}, {"id": "SIGN-16", "category": "statutory", "section": "Statutory Licences & Mandatory Displays", "title": "FSSAI Food Business Operating Licence Display", "meta": "Location: Kitchen / Dietary / Canteen", "stdRef": "COP.19", "details": "Valid FSSAI registration/licence displayed prominently in the hospital kitchen & food service area."}, {"id": "SIGN-17", "category": "statutory", "section": "Statutory Licences & Mandatory Displays", "title": "Bio-Medical Waste (SPCB) Authorization Certificate Display", "meta": "Location: Central BMW Room / Admin", "stdRef": "IPC.4", "details": "Valid State Pollution Control Board Authorization under BMW Management Rules 2016 + CBWTF agreement."}, {"id": "SIGN-18", "category": "statutory", "section": "Statutory Licences & Mandatory Displays", "title": "Valid Lift Licence, Load Capacity & Emergency Rescue Instructions", "meta": "Location: Inside & Outside All Elevators", "stdRef": "FMS.1, FMS.3", "details": "Annual Lift Inspector licence, max passenger/weight capacity, emergency alarm instructions & 'Do Not Use in Fire' sign."}, {"id": "SIGN-19", "category": "clinical", "section": "Clinical, Emergency, ICU, OT & CSSD Zones", "title": "Emergency Triage Color-Code & Resuscitation Bay Boards", "meta": "Location: Emergency & Casualty Entrance", "stdRef": "COP.2", "details": "Demarcated Triage Zone signs: Red (Immediate), Yellow (Urgent), Green (Non-urgent) + Resuscitation / Minor OT signage."}, {"id": "SIGN-20", "category": "clinical", "section": "Clinical, Emergency, ICU, OT & CSSD Zones", "title": "Hospital Emergency Color Codes & Emergency Helpline Poster", "meta": "Location: All Nursing Stations, Reception, OT & ICU", "stdRef": "FMS.4, FMS.7.b, COP.4", "details": "Standardized chart showing Code Red (Fire), Code Blue (Cardiac), Code Pink (Infant Abduction), Code Yellow (Disaster), Code Black (Bomb), Code Grey (Violence) + extension numbers."}, {"id": "SIGN-21", "category": "clinical", "section": "Clinical, Emergency, ICU, OT & CSSD Zones", "title": "ICU / NICU / OT Restricted Entry, Visitor Timings & Shoe/Gown Sign", "meta": "Location: ICU, HDU, NICU & OT Entrances", "stdRef": "COP.9, COP.11, COP.14", "details": "'Authorized Personnel Only', visitor timing & dress/shoe-change instructions at ICU, NICU and OT entry doors."}, {"id": "SIGN-22", "category": "clinical", "section": "Clinical, Emergency, ICU, OT & CSSD Zones", "title": "OT 4-Zone Demarcation Boards & Surgical Scrub Technique Poster", "meta": "Location: OT Complex & Scrub Area", "stdRef": "COP.14", "details": "Clear labels for Protective, Clean, Sterile & Disposal (Dirty) zones + illustrated surgical scrub steps above scrub sinks."}, {"id": "SIGN-23", "category": "clinical", "section": "Clinical, Emergency, ICU, OT & CSSD Zones", "title": "CSSD 4-Zone Unidirectional Flow & Positive BI Recall SOP Board", "meta": "Location: CSSD Complex", "stdRef": "IPC.7, IPC.7.e", "details": "Labels for Decontamination -> Packing -> Sterilization -> Sterile Storage + wall-mounted Failed Sterilization Recall SOP."}, {"id": "SIGN-24", "category": "clinical", "section": "Clinical, Emergency, ICU, OT & CSSD Zones", "title": "Blood Transfusion Reaction Emergency Protocol Poster", "meta": "Location: Blood Storage, Wards, ICU & OT", "stdRef": "COP.8", "details": "Displayed step-by-step protocol: stop blood immediately, maintain IV line, notify doctor, return bag + pilot tubes."}, {"id": "SIGN-25", "category": "clinical", "section": "Clinical, Emergency, ICU, OT & CSSD Zones", "title": "High-Alert Drug Red Labels, LASA Tall Man Stickers & Fridge Labels", "meta": "Location: Pharmacy & All Ward Drug Rooms", "stdRef": "MOM.3, MOM.8", "details": "Red High-Alert warning labels, LASA Tall Man Lettering shelf tags, Crash Cart seal tags & '2–8°C Medicines Only — No Food/Specimens' fridge stickers."}, {"id": "SIGN-26", "category": "clinical", "section": "Clinical, Emergency, ICU, OT & CSSD Zones", "title": "Department Scope, OPD Chamber Nameplates & Doctor Roster Boards", "meta": "Location: OPD Chambers & Clinical Units", "stdRef": "AAC.1, COP.2", "details": "Doctor name, qualification & timing outside consultation rooms; departmental clinical scope & on-duty doctor/nurse display."}, {"id": "SIGN-27", "category": "clinical", "section": "Clinical, Emergency, ICU, OT & CSSD Zones", "title": "Patient Safety, Fall Risk, Privacy Curtains & Code Pink Abduction Signs", "meta": "Location: Wards, Toilets, Labour Room & NICU", "stdRef": "COP.1, COP.11, PRE.2", "details": "Call-bell/grab-bar instructions, 'Use Side Rails / Ask Assistance' fall signs, privacy screen notices & Code Pink security notices."}, {"id": "SIGN-28", "category": "ipc_bmw", "section": "IPC, Hand Hygiene, BMW & Spill Displays", "title": "WHO 5 Moments & 6/7-Step Handwash / Handrub Posters", "meta": "Location: Every Washbasin, Alcohol Dispenser & Consultation Room", "stdRef": "IPC.3, IPC.6.d", "details": "Illustrated WHO 5 Moments of Hand Hygiene + Handwash/Handrub technique posters at all clinical & kitchen sinks."}, {"id": "SIGN-29", "category": "ipc_bmw", "section": "IPC, Hand Hygiene, BMW & Spill Displays", "title": "Monthly Department-Wise Hand Hygiene Compliance Display Board", "meta": "Location: Wards, ICU, OT & Quality Notice Board", "stdRef": "IPC.6.d", "details": "Updated monthly department-wise hand hygiene audit compliance % displayed (>= 80% benchmark)."}, {"id": "SIGN-30", "category": "ipc_bmw", "section": "IPC, Hand Hygiene, BMW & Spill Displays", "title": "BMW 4-Color Segregation Charts & Biohazard Symbols", "meta": "Location: All Clinical Rooms, Utility & Central BMW Room", "stdRef": "IPC.4", "details": "Bilingual/pictorial segregation chart above Yellow, Red, White (puncture-proof) & Blue bins + Biohazard symbols on bins/room."}, {"id": "SIGN-31", "category": "ipc_bmw", "section": "IPC, Hand Hygiene, BMW & Spill Displays", "title": "PPE Donning & Doffing Sequence Posters", "meta": "Location: ICU, Isolation Rooms, Lab & CSSD Dirty Zone", "stdRef": "IPC.3", "details": "Step-by-step illustrated PPE donning and doffing sequence posters in designated gowning areas."}, {"id": "SIGN-32", "category": "ipc_bmw", "section": "IPC, Hand Hygiene, BMW & Spill Displays", "title": "Isolation / Transmission-Based Precaution Door Cards", "meta": "Location: Isolation Rooms & ICU Cubicles", "stdRef": "IPC.3", "details": "Color-coded door signages for Contact, Droplet and Airborne precautions with required PPE icons."}, {"id": "SIGN-33", "category": "ipc_bmw", "section": "IPC, Hand Hygiene, BMW & Spill Displays", "title": "Needle-Stick Injury (NSI) First-Aid & PEP (<2 Hrs) Emergency Poster", "meta": "Location: All Nursing Stations, Lab, OT, CSSD & BMW Area", "stdRef": "IPC.8", "details": "Immediate action steps (wash with soap & water, do not squeeze, report to ICN/EMO within 2 hrs for PEP)."}, {"id": "SIGN-34", "category": "ipc_bmw", "section": "IPC, Hand Hygiene, BMW & Spill Displays", "title": "Blood, Chemical & Mercury Spill 10-Step Cleanup SOP Poster", "meta": "Location: Lab, Wards, Pharmacy, CSSD & Sluice Rooms", "stdRef": "IPC.4, FMS.2", "details": "Mounted spill cleanup instructions (1% sodium hypochlorite, PPE, cordoning, disposal) near spill kits."}, {"id": "SIGN-35", "category": "fire_safety", "section": "Fire, Radiation, Electrical & Utility Safety", "title": "Photoluminescent Fire Exit Plans ('You Are Here') on Every Floor", "meta": "Location: All Corridors, Lift Lobbies & Staircases", "stdRef": "FMS.4.c", "details": "Floor-specific evacuation map showing primary/secondary exit routes, fire extinguishers, MCPs & assembly area."}, {"id": "SIGN-36", "category": "fire_safety", "section": "Fire, Radiation, Electrical & Utility Safety", "title": "Illuminated Bilingual 'EMERGENCY EXIT' Signs & Escape Arrows", "meta": "Location: All Fire Exits, Corridors & Stairwells", "stdRef": "FMS.4", "details": "Battery-backed illuminated bilingual exit signs above emergency doors and directional arrows along escape paths."}, {"id": "SIGN-37", "category": "fire_safety", "section": "Fire, Radiation, Electrical & Utility Safety", "title": "External 'EMERGENCY ASSEMBLY AREA' Signboard", "meta": "Location: Safe Open Ground Outside Hospital", "stdRef": "FMS.4", "details": "Clearly demarcated external Emergency Assembly Area board positioned safely away from hospital buildings."}, {"id": "SIGN-38", "category": "fire_safety", "section": "Fire, Radiation, Electrical & Utility Safety", "title": "Fire RACE / PASS Posters & Extinguisher Class Signs", "meta": "Location: Next to Fire Points, Hydrants & Extinguishers", "stdRef": "FMS.4", "details": "Illustrated RACE (Rescue, Alarm, Confine, Extinguish) & PASS (Pull, Aim, Squeeze, Sweep) instructions + ABC/CO2 class guides."}, {"id": "SIGN-39", "category": "fire_safety", "section": "Fire, Radiation, Electrical & Utility Safety", "title": "Radiation Tri-Foil Symbol, Red Light & Bilingual Pregnancy Warning", "meta": "Location: Outside X-Ray, CT, Cath Lab & C-Arm Rooms", "stdRef": "AAC.8.k, AAC.9", "details": "Radiation hazard symbol, functional red warning light above doors, and bilingual 'Inform staff if pregnant' warning."}, {"id": "SIGN-40", "category": "fire_safety", "section": "Fire, Radiation, Electrical & Utility Safety", "title": "MRI Safety Zones (Zone I–IV) & Strong Magnetic Field Warning", "meta": "Location: MRI Suite (if applicable)", "stdRef": "AAC.8.k, AAC.9", "details": "Zone I–IV access restriction signs, ferromagnetic metal screening warning & pacemaker caution."}, {"id": "SIGN-41", "category": "fire_safety", "section": "Fire, Radiation, Electrical & Utility Safety", "title": "Medical Gas Manifold Room — Oxidizing Gas / No Smoking / Cylinder Tags", "meta": "Location: Manifold Room, Cylinder Bank & Bedside Outlets", "stdRef": "FMS.6", "details": "'Danger: Medical Oxygen / No Open Flame / Authorized Entry Only' + 'Full / In-Use / Empty' cylinder status tags & shut-off valve labels."}, {"id": "SIGN-42", "category": "fire_safety", "section": "Fire, Radiation, Electrical & Utility Safety", "title": "Electrical Danger, Hazardous Material/MSDS, Lab Eyewash & Kitchen Signs", "meta": "Location: Electrical Rooms, Lab, Store & Kitchen", "stdRef": "FMS.2, AAC.6, COP.19", "details": "'Danger High Voltage' on LT/HT/DG panels, Hazardous Chemical/Flammable symbols + MSDS binder sign, Lab Eyewash/Safety Shower sign & Kitchen handwash/hygiene signs."}]}, "admin": {"id": "admin", "password": "Krishna", "label": "Admin (Remaining Depts)", "subtitle": "Lead Consultant View — All 21 Remaining Departments, Remaining Checklists/Audits & Cross-Dept/Specialty KPIs", "defaultName": "Krishna", "storageKey": "nabh6_work_krishna_admin_v1", "accent": "#6d28d9", "accentSoft": "#ede9fe", "accentText": "#5b21b6", "customCategory": "extra", "tabs": [{"key": "all", "label": "All Remaining"}, {"key": "registers", "label": "Registers (21 Depts)"}, {"key": "checklists", "label": "Checklists & Audits"}, {"key": "kpis", "label": "KPIs & Metrics"}, {"key": "extra", "label": "Extra Tasks"}], "sectionLabel": "All Remaining Departments & Sections (21 Depts)", "tasks": [{"id": "REG-001", "category": "registers", "section": "Dept 1: Registration, Admission & Billing / Front Office", "title": "OPD Registration Log / EMR Audit", "meta": "Register / Logbook", "stdRef": "AAC.1, AAC.2", "details": "Continuous; unique hospital ID (UHID) generated at first contact, verified demographics"}, {"id": "REG-002", "category": "registers", "section": "Dept 1: Registration, Admission & Billing / Front Office", "title": "IPD Admission Register", "meta": "Register / Logbook", "stdRef": "AAC.1, AAC.2", "details": "Continuous; complete demographic details, admitting doctor authorization, bed allotment"}, {"id": "REG-003", "category": "registers", "section": "Dept 1: Registration, Admission & Billing / Front Office", "title": "Transfer-In / Transfer-Out & Referral Register", "meta": "Register / Logbook", "stdRef": "AAC.3", "details": "Per transfer; inter-hospital transfer SOP, clinical transfer form/notes, trained escort & equipment check, receiving facility acknowledgements"}, {"id": "REG-004", "category": "registers", "section": "Dept 1: Registration, Admission & Billing / Front Office", "title": "Unidentified / Unconscious / Abandoned Patient Register", "meta": "Register / Logbook", "stdRef": "AAC.1, AAC.2", "details": "Per event; police intimation, identification marks, belongings inventory"}, {"id": "REG-005", "category": "registers", "section": "Dept 1: Registration, Admission & Billing / Front Office", "title": "General Consent & Cost Estimate Record File", "meta": "Register / Logbook", "stdRef": "AAC.2.a, PRE.6", "details": "Per admission; signed general consent and documented realistic cost estimates / change-in-plan updates"}, {"id": "REG-006", "category": "registers", "section": "Dept 2: Patient Rights, Advocacy & Grievance Redressal", "title": "Patient Grievance / Complaint Register (with ATR)", "meta": "Register / Logbook", "stdRef": "PRE.7", "details": "Per complaint; designated grievance officer, resolution SLA within 7 days, Action Taken Report (ATR) & monthly management report"}, {"id": "REG-007", "category": "registers", "section": "Dept 2: Patient Rights, Advocacy & Grievance Redressal", "title": "Patient Feedback Register & Monthly Analysis Log", "meta": "Register / Logbook", "stdRef": "PRE.7", "details": "Continuous (OPD & IPD forms); monthly analysis summaries and CAPA"}, {"id": "REG-008", "category": "registers", "section": "Dept 2: Patient Rights, Advocacy & Grievance Redressal", "title": "Patient Rights & Responsibilities Acknowledgement Records", "meta": "Register / Logbook", "stdRef": "PRE.1", "details": "Per IPD/OPD intake; signed acknowledgement in sample medical records"}, {"id": "REG-009", "category": "registers", "section": "Dept 2: Patient Rights, Advocacy & Grievance Redressal", "title": "Patient & Family Education Record / Log", "meta": "Register / Logbook", "stdRef": "PRE.5", "details": "Per admission; documented patient/family education covering diagnosis, medications, diet, and follow-up"}, {"id": "REG-010", "category": "registers", "section": "Dept 3: Outpatient Department (OPD)", "title": "OPD Attendance Register / EMR Consultation Logs", "meta": "Register / Logbook", "stdRef": "AAC.4", "details": "Continuous; arrival time and consultant start time (feeds KPI #22)"}, {"id": "REG-011", "category": "registers", "section": "Dept 3: Outpatient Department (OPD)", "title": "OPD Prescription Audit Files & Compliance Reports", "meta": "Register / Logbook", "stdRef": "AAC.4, MOM.5, PSQ.3d", "details": "Monthly; rational prescribing review and doctor feedback (feeds KPI #32)"}, {"id": "REG-012", "category": "registers", "section": "Dept 3: Outpatient Department (OPD)", "title": "OPD Incident / Patient Fall Reporting Register", "meta": "Register / Logbook", "stdRef": "AAC.4, PSQ.7", "details": "Per event; falls, syncope, or adverse events in OPD"}, {"id": "REG-013", "category": "registers", "section": "Dept 3: Outpatient Department (OPD)", "title": "Preventive & Promotive Health Services Log", "meta": "Register / Logbook", "stdRef": "AAC.11", "details": "Per activity; screening camps, immunization, patient/community education records"}, {"id": "REG-014", "category": "registers", "section": "Dept 4: Day Care & Endoscopy / Minor Procedure Unit", "title": "Day Care & Endoscopy Procedure Register", "meta": "Register / Logbook", "stdRef": "COP.7", "details": "Per procedure; UHID, procedure, operator, sedation details"}, {"id": "REG-015", "category": "registers", "section": "Dept 4: Day Care & Endoscopy / Minor Procedure Unit", "title": "Endoscope High-Level Disinfection (HLD) Logbook", "meta": "Register / Logbook", "stdRef": "COP.7, IPC.7", "details": "Per cycle; leak test, contact time, disinfectant MEC test strip verification"}, {"id": "REG-016", "category": "registers", "section": "Dept 4: Day Care & Endoscopy / Minor Procedure Unit", "title": "Procedural Sedation & Recovery Monitoring Log", "meta": "Register / Logbook", "stdRef": "COP.7, COP.13", "details": "Per procedure; pre-procedure NPO/allergy, vitals, Modified Aldrete Score (≥ 9)"}, {"id": "REG-017", "category": "registers", "section": "Dept 4: Day Care & Endoscopy / Minor Procedure Unit", "title": "Day Care Discharge & Post-Procedure Follow-Up Register", "meta": "Register / Logbook", "stdRef": "COP.7", "details": "Per discharge; written instructions, emergency helpline, adult escort verification"}, {"id": "REG-039", "category": "registers", "section": "Dept 10: Obstetrics & Labour Room", "title": "Delivery / Labour Room Register", "meta": "Register / Logbook", "stdRef": "COP.10", "details": "Per delivery; maternal details, mode of delivery, baby weight, gender, APGAR, spontaneous perineal tears"}, {"id": "REG-040", "category": "registers", "section": "Dept 10: Obstetrics & Labour Room", "title": "Birth Notification & Still-Birth / Perinatal Death Registers", "meta": "Register / Logbook", "stdRef": "COP.10", "details": "Per birth/event; dual baby ID band verification, statutory municipal birth/death reporting"}, {"id": "REG-041", "category": "registers", "section": "Dept 10: Obstetrics & Labour Room", "title": "Partograph & Antenatal Nutritional/Risk Records", "meta": "Register / Logbook", "stdRef": "COP.10", "details": "Per labouring patient; active labour progression, PPH surveillance, birth companion log"}, {"id": "REG-042", "category": "registers", "section": "Dept 10: Obstetrics & Labour Room", "title": "MTP Register & ART Compliance Records (if in scope)", "meta": "Register / Logbook", "stdRef": "COP.10.k", "details": "Per procedure; statutory MTP forms/consents and ART Act compliance records"}, {"id": "REG-046", "category": "registers", "section": "Dept 12: Anaesthesia Services & Procedural Sedation", "title": "Anaesthesia Register", "meta": "Register / Logbook", "stdRef": "COP.13", "details": "Per case; patient, surgery, anaesthetist, technique, drugs, intra/post-op adverse events"}, {"id": "REG-047", "category": "registers", "section": "Dept 12: Anaesthesia Services & Procedural Sedation", "title": "PAC, Pre-Induction Reassessment & Intra-Op Chart", "meta": "Register / Logbook", "stdRef": "COP.13", "details": "Per surgery; PAC form with ASA classification, separate anaesthesia consent, pre-induction note, 5-min vitals/EtCO2/temp chart, PACU Aldrete log"}, {"id": "REG-061", "category": "registers", "section": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "title": "Sample Receipt, Barcode & Sample Rejection Register", "meta": "Register / Logbook", "stdRef": "AAC.6", "details": "Continuous; timestamp, rejection reason (hemolyzed, QNS, mislabeled), redraw notification"}, {"id": "REG-062", "category": "registers", "section": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "title": "Critical Value Communication & Read-Back Register", "meta": "Register / Logbook", "stdRef": "AAC.6", "details": "Per critical value; UHID, test, value, notified clinician, exact time, read-back confirmation"}, {"id": "REG-063", "category": "registers", "section": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "title": "Daily IQC Logbooks (Levey-Jennings) & EQAS File", "meta": "Register / Logbook", "stdRef": "AAC.7.a, AAC.7.c", "details": "Daily IQC (2SD/3SD Westgard action) & periodic EQAS / inter-lab comparison reports"}, {"id": "REG-064", "category": "registers", "section": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "title": "Outsourced Referral Test Register", "meta": "Register / Logbook", "stdRef": "AAC.6", "details": "Per sample; dispatch timestamp, NABL referral lab, report receipt timestamp"}, {"id": "REG-065", "category": "registers", "section": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "title": "POCT Quality Control & Clinical Intervention Log", "meta": "Register / Logbook", "stdRef": "AAC.7.a, PSQ.3a", "details": "Daily QC / per test; blood gases, glucometers, troponin, documented clinical interventions"}, {"id": "REG-066", "category": "registers", "section": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "title": "Lab Reporting Error & Report Recall/Amendment Register", "meta": "Register / Logbook", "stdRef": "AAC.6.i, PSQ.3a", "details": "Per error; post-release amendments & transcription errors (feeds KPI #2)"}, {"id": "REG-067", "category": "registers", "section": "Dept 17: Radiology & Diagnostic Imaging Services", "title": "Imaging Investigation & Critical Findings Alert Register", "meta": "Register / Logbook", "stdRef": "AAC.8", "details": "Continuous; UHID, modality, radiographer, arrival-to-test time (KPI #23), critical alerts"}, {"id": "REG-068", "category": "registers", "section": "Dept 17: Radiology & Diagnostic Imaging Services", "title": "Quarterly TLD Badge Radiation Dose & Replacement Register", "meta": "Register / Logbook", "stdRef": "AAC.9", "details": "Quarterly; radiation worker dose records, AERB limits, badge exchange"}, {"id": "REG-069", "category": "registers", "section": "Dept 17: Radiology & Diagnostic Imaging Services", "title": "Annual Lead Apron Integrity Test Register", "meta": "Register / Logbook", "stdRef": "AAC.9", "details": "Annual; physical & fluoroscopic/radiographic crack check of aprons, thyroid/gonadal shields"}, {"id": "REG-070", "category": "registers", "section": "Dept 17: Radiology & Diagnostic Imaging Services", "title": "Contrast Reaction, Extravasation & Reporting Error Register", "meta": "Register / Logbook", "stdRef": "AAC.8.h, AAC.9, PSQ.3a", "details": "Per event; IV contrast extravasation (Specialty KPI #16), adverse reactions, report amendments (KPI #2)"}, {"id": "REG-071", "category": "registers", "section": "Dept 18: Pharmacy Services & Central Medical Stores", "title": "Pharmacy Purchase, Stock Ledger & Batch Inventory (FIFO/FEFO)", "meta": "Register / Logbook", "stdRef": "MOM.1, MOM.3", "details": "Continuous; batch number, expiry, stock balance, LASA & High-Alert segregation"}, {"id": "REG-072", "category": "registers", "section": "Dept 18: Pharmacy Services & Central Medical Stores", "title": "Near-Expiry (3–6 Months) & Expired Drug Return Register", "meta": "Register / Logbook", "stdRef": "MOM.3", "details": "Monthly / ongoing; near-expiry alerts, vendor return notes, destruction logs"}, {"id": "REG-073", "category": "registers", "section": "Dept 18: Pharmacy Services & Central Medical Stores", "title": "Emergency Medications Stock-Out Register", "meta": "Register / Logbook", "stdRef": "MOM.3, PSQ.3c", "details": "Per instance; pharmacy, central stores, and wards (mandatory for KPI #26)"}, {"id": "REG-074", "category": "registers", "section": "Dept 18: Pharmacy Services & Central Medical Stores", "title": "Pharmacy Room (<25°C) & Refrigerator (2°C–8°C) Temp Logs", "meta": "Register / Logbook", "stdRef": "MOM.3", "details": "Twice daily; room temp/humidity and pharmaceutical refrigerator cold-chain logs"}, {"id": "REG-075", "category": "registers", "section": "Dept 18: Pharmacy Services & Central Medical Stores", "title": "Drug Recall Logbook & Quarantine Register", "meta": "Register / Logbook", "stdRef": "MOM.6.b", "details": "Per recall notice; supplier alerts, quarantined stock, batch retrieval records"}, {"id": "REG-076", "category": "registers", "section": "Dept 18: Pharmacy Services & Central Medical Stores", "title": "Hospital Drug Formulary & P&T Committee Minutes", "meta": "Register / Logbook", "stdRef": "MOM.2", "details": "Annual review / ongoing; P&T approved formulary accessible to prescribers, high-alert red-labelled storage + double-check, LASA Tall Man Lettering & separate bays"}, {"id": "REG-077", "category": "registers", "section": "Dept 18: Pharmacy Services & Central Medical Stores", "title": "Monthly Medication Expiry Check Register (All Locations & Ward Satellites)", "meta": "Register / Logbook", "stdRef": "MOM.3", "details": "Monthly; expiry inspection records across central pharmacy, sub-stores & all ward satellite pharmacies"}, {"id": "REG-078", "category": "registers", "section": "Dept 19: Medication in Clinical Areas & Wards", "title": "Medication Administration Record (MAR)", "meta": "Register / Logbook", "stdRef": "MOM.7, MOM.8", "details": "Per dose; date, time, dose, route, nurse signature, high-alert drug effect monitoring"}, {"id": "REG-079", "category": "registers", "section": "Dept 19: Medication in Clinical Areas & Wards", "title": "Narcotic & Psychotropic Drugs (NDPS) Register", "meta": "Register / Logbook", "stdRef": "MOM.3, MOM.4", "details": "Per dose; NDPS Act compliant, dual-lock storage, daily reconciliation, UHID/prescriber/nurse sign, empty ampoule check"}, {"id": "REG-080", "category": "registers", "section": "Dept 19: Medication in Clinical Areas & Wards", "title": "Ward Drug Refrigerator (2°C–8°C) & Crash Cart Log", "meta": "Register / Logbook", "stdRef": "MOM.3, MOM.4", "details": "Twice daily / daily; no food/specimens, multi-dose vial open/expiry dates, crash cart seal & replenishment"}, {"id": "REG-081", "category": "registers", "section": "Dept 19: Medication in Clinical Areas & Wards", "title": "Verbal Order Register", "meta": "Register / Logbook", "stdRef": "MOM.4, IMS.4", "details": "Per order; immediate read-back log and prescribing doctor countersignature within 24 hours"}, {"id": "REG-082", "category": "registers", "section": "Dept 19: Medication in Clinical Areas & Wards", "title": "Medication Error, Near-Miss & ADR (VigiFlow) Register", "meta": "Register / Logbook", "stdRef": "MOM.9, PSQ.3a", "details": "Per event; NCC-MERP grading, PvPI VigiFlow ADR reporting (feeds KPI #4 & #5)"}, {"id": "REG-090", "category": "registers", "section": "Dept 21: Bio-Medical Waste (BMW) & Housekeeping", "title": "Daily BMW Generation & CBWTF Barcoded Handover Register", "meta": "Register / Logbook", "stdRef": "IPC.4", "details": "Daily; Yellow/Red/White/Blue bag weights, barcode manifest receipts, <48-hr clearance"}, {"id": "REG-091", "category": "registers", "section": "Dept 21: Bio-Medical Waste (BMW) & Housekeeping", "title": "Annual BMW Return (Form IV) & Authorization Dossier", "meta": "Register / Logbook", "stdRef": "IPC.4", "details": "Annual; SPCB Form IV submission and valid BMW Rules 2016 authorization"}, {"id": "REG-092", "category": "registers", "section": "Dept 21: Bio-Medical Waste (BMW) & Housekeeping", "title": "Blood, Chemical & Mercury Spill Incident Register", "meta": "Register / Logbook", "stdRef": "IPC.4, FMS.2", "details": "Per spill; spill kit usage, 1% sodium hypochlorite cleanup, CAPA"}, {"id": "REG-093", "category": "registers", "section": "Dept 21: Bio-Medical Waste (BMW) & Housekeeping", "title": "Housekeeping Cleaning, Disinfection & Pest Control Logs", "meta": "Register / Logbook", "stdRef": "IPC.4", "details": "Daily / scheduled; zone-wise surface sanitization, terminal cleaning, pest control service log"}, {"id": "REG-094", "category": "registers", "section": "Dept 22: Patient Safety & Quality Improvement (PSQ)", "title": "Incident, Near-Miss, Adverse & Sentinel Event Register", "meta": "Register / Logbook", "stdRef": "PSQ.1, PSQ.7", "details": "Continuous; no-blame reporting, mandatory RCA within 45 days for sentinel events, action plan & staff feedback (KPI #29)"}, {"id": "REG-095", "category": "registers", "section": "Dept 22: Patient Safety & Quality Improvement (PSQ)", "title": "CAPA Master Tracker", "meta": "Register / Logbook", "stdRef": "PSQ.2, PSQ.7", "details": "Continuous; open, in-progress, effectiveness review, and verified closed corrective/preventive actions"}, {"id": "REG-096", "category": "registers", "section": "Dept 22: Patient Safety & Quality Improvement (PSQ)", "title": "Clinical Audit Register & Trend Sheets", "meta": "Register / Logbook", "stdRef": "PSQ.5", "details": "Minimum 2 completed clinical audits per year (+ monthly cycle audits); anonymized review, re-audit post-improvement"}, {"id": "REG-097", "category": "registers", "section": "Dept 22: Patient Safety & Quality Improvement (PSQ)", "title": "Monthly KPI Data Verification & Committee Presentation File", "meta": "Register / Logbook", "stdRef": "PSQ.3", "details": "Monthly; numerator/denominator logs, 3+ month trend analysis, quality team verification, run charts"}, {"id": "REG-098", "category": "registers", "section": "Dept 22: Patient Safety & Quality Improvement (PSQ)", "title": "QI Projects, FMEA / HVA Risk & PROMs Registers", "meta": "Register / Logbook", "stdRef": "PSQ.1.e, PSQ.4", "details": "Annual / per project; proactive risk analysis, QI project impact, PROMs tracking (PSQ.4.d)"}, {"id": "REG-099", "category": "registers", "section": "Dept 23: Hospital Governance & Leadership (ROM)", "title": "Governing Body / Board & Apex Committee Minutes", "meta": "Register / Logbook", "stdRef": "ROM.1, ROM.4", "details": "Scheduled; strategic safety goals, annual quality plan quarterly review at QIPSC, clinical governance (ROM.1.g), budget"}, {"id": "REG-100", "category": "registers", "section": "Dept 23: Hospital Governance & Leadership (ROM)", "title": "Legal & Statutory Compliance Renewal Tracker", "meta": "Register / Logbook", "stdRef": "ROM.2", "details": "Ongoing; master register of all licences, NOCs, registrations, MoUs & renewal dates"}, {"id": "REG-101", "category": "registers", "section": "Dept 23: Hospital Governance & Leadership (ROM)", "title": "Ethical Management & Billing Dispute Log", "meta": "Register / Logbook", "stdRef": "ROM.2, ROM.5", "details": "Per event; ethics committee (with external member) reviews, itemized billing disputes"}, {"id": "REG-102", "category": "registers", "section": "Dept 23: Hospital Governance & Leadership (ROM)", "title": "Annual ESG / Sustainability & Energy/Water Audit Register", "meta": "Register / Logbook", "stdRef": "ROM.3", "details": "Annual / monthly; electricity/water conservation, green procurement, CSR logs"}, {"id": "REG-103", "category": "registers", "section": "Dept 23: Hospital Governance & Leadership (ROM)", "title": "7 Mandatory Hospital Committees Charter & Minutes Master Register", "meta": "Register / Logbook", "stdRef": "ROM.1, ROM.4", "details": "Ongoing; formation orders, charters, membership & minutes for QIPSC, P&TC, HICC/ICC, MC, MRC, Ethics (with external member) & BMW Committees"}, {"id": "REG-104", "category": "registers", "section": "Dept 23: Hospital Governance & Leadership (ROM)", "title": "Morbidity & Mortality (M&M) Meeting Register & Monthly Minutes", "meta": "Register / Logbook", "stdRef": "ROM.1.g, PSQ.5", "details": "Monthly; clinical governance M&M case discussions, department medical audits & medical committee credentialing reviews"}, {"id": "REG-105", "category": "registers", "section": "Dept 23: Hospital Governance & Leadership (ROM)", "title": "Leadership Conflict-of-Interest (COI) Declarations Register", "meta": "Register / Logbook", "stdRef": "ROM.2, ROM.5", "details": "Annual; documented COI declarations for hospital leadership & governing body"}, {"id": "REG-106", "category": "registers", "section": "Dept 24: Facility Management & Engineering (FMS)", "title": "Facility Safety Round Reports & Closure Tracker", "meta": "Register / Logbook", "stdRef": "FMS.1, FMS.2", "details": "Daily / monthly; walkthrough findings and action closure"}, {"id": "REG-107", "category": "registers", "section": "Dept 24: Facility Management & Engineering (FMS)", "title": "Potable Water Testing Register", "meta": "Register / Logbook", "stdRef": "FMS.1, FMS.3", "details": "Monthly (bacteriological incl. coliform & Legionella) & 6-monthly (chemical) from NABL-accredited lab"}, {"id": "REG-108", "category": "registers", "section": "Dept 24: Facility Management & Engineering (FMS)", "title": "UPS, Diesel Generator (DG) & Utility Maintenance Logs", "meta": "Register / Logbook", "stdRef": "FMS.3", "details": "Weekly / scheduled; DG auto-changeover test, UPS load test, utility maintenance logs"}, {"id": "REG-109", "category": "registers", "section": "Dept 24: Facility Management & Engineering (FMS)", "title": "Medical Gas Manifold, Cylinder & Alarm Logbook", "meta": "Register / Logbook", "stdRef": "FMS.3", "details": "Daily / per shift; piped medical gas inspection certificate, cylinder manifest, manifold pressure, restricted area & oxygen safety training"}, {"id": "REG-110", "category": "registers", "section": "Dept 24: Facility Management & Engineering (FMS)", "title": "Hazardous Materials Inventory & MSDS Master File", "meta": "Register / Logbook", "stdRef": "FMS.2", "details": "Ongoing; chemical/cytotoxic/radioactive inventory and Safety Data Sheets"}, {"id": "REG-111", "category": "registers", "section": "Dept 24: Facility Management & Engineering (FMS)", "title": "Electrical Earthing Test Certificates & Safety Audit Register", "meta": "Register / Logbook", "stdRef": "FMS.2, FMS.3", "details": "Annual / periodic; valid earthing test certificates, electrical safety audit reports, panel/load compliance"}, {"id": "REG-112", "category": "registers", "section": "Dept 24: Facility Management & Engineering (FMS)", "title": "HVAC, OT Positive Pressure & AC Filter Cleaning Logbook", "meta": "Register / Logbook", "stdRef": "FMS.3, IPC.4", "details": "Scheduled / monthly; OT positive pressure validation reports, AC/AHU filter cleaning records"}, {"id": "REG-113", "category": "registers", "section": "Dept 25: Bio-Medical Engineering (BME)", "title": "Master Medical Equipment Asset Inventory Register", "meta": "Register / Logbook", "stdRef": "FMS.5", "details": "Continuous; asset ID, serial number, purchase date, warranty/AMC/CMC status"}, {"id": "REG-114", "category": "registers", "section": "Dept 25: Bio-Medical Engineering (BME)", "title": "Equipment History Cards, PPM & Calibration Registers", "meta": "Register / Logbook", "stdRef": "FMS.5", "details": "Scheduled / annual; NABL/NPL-traceable calibration certificates & PPM service reports"}, {"id": "REG-115", "category": "registers", "section": "Dept 25: Bio-Medical Engineering (BME)", "title": "Equipment Breakdown, Downtime & MTTR Register", "meta": "Register / Logbook", "stdRef": "FMS.5.g/h", "details": "Per breakdown; reporting time to restoration time, backup deployment, MTTR"}, {"id": "REG-116", "category": "registers", "section": "Dept 25: Bio-Medical Engineering (BME)", "title": "Medical Device Vigilance, Recall & Condemnation Register", "meta": "Register / Logbook", "stdRef": "FMS.5", "details": "Per event; adverse device events, hazard recall notices, safe decommissioning records"}, {"id": "REG-117", "category": "registers", "section": "Dept 26: Fire Safety & Disaster Management", "title": "Fire Extinguisher, Hydrant & FACP Testing Logbooks", "meta": "Register / Logbook", "stdRef": "FMS.4, COP.4", "details": "Monthly (extinguisher gauge/seal) & weekly (fire pump test-run, FACP/smoke detectors)"}, {"id": "REG-118", "category": "registers", "section": "Dept 26: Fire Safety & Disaster Management", "title": "Emergency Mock Drills Master Log (Fire & Non-Fire)", "meta": "Register / Logbook", "stdRef": "FMS.4, FMS.7.b, PSQ.3d", "details": "Fire bi-annual + Non-Fire annual (Day & Night shifts); debrief, photos, variations (KPI #27)"}, {"id": "REG-119", "category": "registers", "section": "Dept 26: Fire Safety & Disaster Management", "title": "Valid Fire NOC, Third-Party Fire & Electrical Safety Audits", "meta": "Register / Logbook", "stdRef": "FMS.2, FMS.4", "details": "Annual / per renewal; State Fire NOC and electrical safety audit reports"}, {"id": "REG-120", "category": "registers", "section": "Dept 27: Human Resource Management (HRM)", "title": "Master Staff Register, Attendance & Leave Records", "meta": "Register / Logbook", "stdRef": "HRM.1, HRM.2", "details": "Continuous; all permanent, contractual, and outsourced staff"}, {"id": "REG-121", "category": "registers", "section": "Dept 27: Human Resource Management (HRM)", "title": "Employee Personal Files & Credentialing/Privileging Register", "meta": "Register / Logbook", "stdRef": "HRM.10, HRM.11, HRM.12", "details": "Per employee; qualification/registration proof, appointment letters, JDs, individual doctor privilege list (renewed every 3 yrs) & nurse privileges"}, {"id": "REG-122", "category": "registers", "section": "Dept 27: Human Resource Management (HRM)", "title": "Annual Training Calendar & Electronic Training Logbooks", "meta": "Register / Logbook", "stdRef": "HRM.3, HRM.4, HRM.10.c", "details": "Continuous; topic, date, duration, trainer, attendance, pre/post-test evaluation"}, {"id": "REG-123", "category": "registers", "section": "Dept 27: Human Resource Management (HRM)", "title": "Annual Performance Appraisal Register", "meta": "Register / Logbook", "stdRef": "HRM.7", "details": "Annual; documented competency and performance appraisals for all staff cadres"}, {"id": "REG-124", "category": "registers", "section": "Dept 27: Human Resource Management (HRM)", "title": "Staff Health, Immunisation & Second-Victim Support Register", "meta": "Register / Logbook", "stdRef": "HRM.6, HRM.9", "details": "On joining & annual; pre-employment/annual medicals, Hep B/vaccination, workplace violence & second-victim logs"}, {"id": "REG-125", "category": "registers", "section": "Dept 27: Human Resource Management (HRM)", "title": "Staff Grievance, Disciplinary & POSH (ICC) Register", "meta": "Register / Logbook", "stdRef": "HRM.8, HRM.9", "details": "Per event / annual; grievance redressal records and ICC POSH annual report"}, {"id": "REG-126", "category": "registers", "section": "Dept 27: Human Resource Management (HRM)", "title": "Training Needs Identification (TNI) & Effectiveness Evaluation Register", "meta": "Register / Logbook", "stdRef": "HRM.4, HRM.7", "details": "Annual / post-training; appraisal-linked training needs identification & post-training effectiveness evaluation"}, {"id": "REG-127", "category": "registers", "section": "Dept 28: Information Management & Medical Records (MRD)", "title": "MRD File Receipt, Issue & Movement Tracking Registers", "meta": "Register / Logbook", "stdRef": "IMS.1, IMS.4, IMS.6", "details": "Continuous; inpatient file receipt, issue/return tracking, retrieval time monitoring"}, {"id": "REG-128", "category": "registers", "section": "Dept 28: Information Management & Medical Records (MRD)", "title": "ICD-10 Disease & Procedure Index Register", "meta": "Register / Logbook", "stdRef": "IMS.1, IMS.4", "details": "Continuous; standardized ICD coding of discharges and deaths"}, {"id": "REG-129", "category": "registers", "section": "Dept 28: Information Management & Medical Records (MRD)", "title": "Medical Record Release & Record Destruction Registers", "meta": "Register / Logbook", "stdRef": "IMS.6, IMS.7", "details": "Per event; authorized third-party/MLC release log; retention-compliant destruction with committee sign-off"}, {"id": "REG-130", "category": "registers", "section": "Dept 28: Information Management & Medical Records (MRD)", "title": "IT/HIS Data Backup, Downtime & Software Inventory Logs", "meta": "Register / Logbook", "stdRef": "IMS.1.e, IMS.6", "details": "Daily / per event; off-site/cloud backup verification, HIS downtime duration (IMS.1.e), licensed software & audit trails"}, {"id": "REG-131", "category": "registers", "section": "Dept 29: Dialysis Department (Haemodialysis Unit)", "title": "Haemodialysis Procedure Register & Patient Flow Sheets", "meta": "Register / Logbook", "stdRef": "COP.19", "details": "Per session; pre-dialysis weight/vitals/access, 30-min intra-dialysis monitoring"}, {"id": "REG-132", "category": "registers", "section": "Dept 29: Dialysis Department (Haemodialysis Unit)", "title": "Dialysis RO Plant Maintenance, TDS & Water Culture Log", "meta": "Register / Logbook", "stdRef": "COP.19", "details": "Daily TDS / monthly culture (<100 CFU/ml) & periodic endotoxin (<0.25 EU/ml) reports"}, {"id": "REG-133", "category": "registers", "section": "Dept 29: Dialysis Department (Haemodialysis Unit)", "title": "Dialyser Reuse & Viral Serology Screening Registers", "meta": "Register / Logbook", "stdRef": "COP.19", "details": "Per reuse / 3–6 monthly; fiber bundle volume test; HBsAg, Anti-HCV, HIV screening"}, {"id": "REG-134", "category": "registers", "section": "Dept 30: Dietary, Food Services & Clinical Nutrition", "title": "Inpatient Diet Requisition & Therapeutic Diet Distribution Logs", "meta": "Register / Logbook", "stdRef": "COP.15, COP.19", "details": "Daily / per admission; nutritional screening records, therapeutic diet orders"}, {"id": "REG-135", "category": "registers", "section": "Dept 30: Dietary, Food Services & Clinical Nutrition", "title": "24-Hour Food Sample Retention & Trolley Temperature Logs", "meta": "Register / Logbook", "stdRef": "COP.19", "details": "Daily; 100g sterile meal samples retained 24h; trolley temps (>65°C hot, <5°C cold)"}, {"id": "REG-136", "category": "registers", "section": "Dept 30: Dietary, Food Services & Clinical Nutrition", "title": "Kitchen Refrigerator / Deep Freezer Temperature Logs", "meta": "Register / Logbook", "stdRef": "COP.19", "details": "Twice daily; veg/non-veg/dairy/perishable cold storage logs & FSSAI licence display"}, {"id": "REG-137", "category": "registers", "section": "Dept 30: Dietary, Food Services & Clinical Nutrition", "title": "Food Handler Medical Fitness & Kitchen Hygiene Logs", "meta": "Register / Logbook", "stdRef": "COP.19", "details": "Bi-annual check-ups (stool, CXR, typhoid vaccine); daily kitchen sanitization & pest logs"}, {"id": "REG-138", "category": "registers", "section": "Dept 31: Physiotherapy & Rehabilitation Services", "title": "Physiotherapy Attendance, Modality & Assessment Logs", "meta": "Register / Logbook", "stdRef": "COP.17, COP.18", "details": "Daily / per session; initial functional assessment, FIM scores (if neurorehab), modality treatment log"}, {"id": "REG-139", "category": "registers", "section": "Dept 31: Physiotherapy & Rehabilitation Services", "title": "Physiotherapy Equipment PPM, Calibration & Incident Register", "meta": "Register / Logbook", "stdRef": "COP.17, FMS.5", "details": "Scheduled / per event; SWD/UST/TENS/IFT/traction calibration & therapy adverse events"}, {"id": "CHK-003", "category": "checklists", "section": "Checklists — 2A. Clinical & Patient Safety", "title": "Pre-Anaesthesia Checkup (PAC) & Pre-Induction Checklist", "meta": "Owner / Area: Anaesthesia / OT", "stdRef": "COP.13", "details": "Prior to surgery & immediately prior to induction in OT; includes documented ASA classification"}, {"id": "CHK-004", "category": "checklists", "section": "Checklists — 2A. Clinical & Patient Safety", "title": "PACU / Day Care Discharge Criteria Checklist", "meta": "Owner / Area: PACU / Endoscopy / Day Care", "stdRef": "COP.7, COP.13", "details": "Prior to transfer/discharge; Modified Aldrete Score ≥ 9, adult escort check"}, {"id": "CHK-005", "category": "checklists", "section": "Checklists — 2A. Clinical & Patient Safety", "title": "Bedside Blood Transfusion Double-Check Checklist", "meta": "Owner / Area: Wards, ICU, OT, ER", "stdRef": "COP.8", "details": "Prior to every unit transfused; 2-staff check of ID, bag no., group, expiry"}, {"id": "CHK-009", "category": "checklists", "section": "Checklists — 2A. Clinical & Patient Safety", "title": "Standardized SBAR Shift Handover Checklist", "meta": "Owner / Area: Wards, ICU, ER (Doctors & Nurses)", "stdRef": "AAC.10, COP.1, PSQ.3d", "details": "Every shift change & transfer; Situation, Background, Assessment, Recommendation (KPI #31)"}, {"id": "CHK-010", "category": "checklists", "section": "Checklists — 2A. Clinical & Patient Safety", "title": "Physical / Chemical Restraint Monitoring Checklist", "meta": "Owner / Area: Wards, ICU, ER", "stdRef": "COP.1, COP.16", "details": "Per order & 2-hourly; doctor authorization, circulation, skin, nutrition/hydration"}, {"id": "CHK-012", "category": "checklists", "section": "Checklists — 2A. Clinical & Patient Safety", "title": "Informed Consent Completeness Checklist", "meta": "Owner / Area: Surgical / Invasive / Blood / Anaesthesia", "stdRef": "PRE.4, PSQ.3c", "details": "Every procedure; procedure-specific, translated, witnessed, patient copy retained, separate anaesthesia consent, dates & signatures"}, {"id": "CHK-013", "category": "checklists", "section": "Checklists — 2A. Clinical & Patient Safety", "title": "Discharge Planning & Summary Completeness Checklist", "meta": "Owner / Area: IPD Wards", "stdRef": "AAC.12, AAC.13", "details": "Every discharge; standardized template completed within 24 hrs, diagnosis, treatment, meds, follow-up, warning signs, domiciliary care"}, {"id": "CHK-015", "category": "checklists", "section": "Checklists — 2A. Clinical & Patient Safety", "title": "Inter-Hospital Transfer Form & Escort Equipment Checklist", "meta": "Owner / Area: ER, ICU, Wards / Ambulance", "stdRef": "AAC.3, COP.3", "details": "Per transfer; Transfer SOP compliance, transfer form, trained escort verification & emergency transport equipment check"}, {"id": "CHK-016", "category": "checklists", "section": "Checklists — 2A. Clinical & Patient Safety", "title": "ICU Daily Goals Sheet & Admission/Discharge Criteria Checklist", "meta": "Owner / Area: ICU / HDU", "stdRef": "COP.9", "details": "Daily & on admission/discharge; multidisciplinary ICU daily goals sheet, admission/discharge criteria & ventilator/CLABSI/VAP bundle check"}, {"id": "CHK-017", "category": "checklists", "section": "Checklists — 2A. Clinical & Patient Safety", "title": "Patient & Family Education Admission Checklist", "meta": "Owner / Area: IPD Wards, OPD", "stdRef": "PRE.5", "details": "Every admission; documented patient/family education on diagnosis, medications, diet & follow-up"}, {"id": "CHK-018", "category": "checklists", "section": "Checklists — 2B. Mandatory Clinical & Quality Audits", "title": "Prescription Audit Checklist (Outpatient & Inpatient)", "meta": "Owner / Area: Quality Team / Pharmacy / Clinicians", "stdRef": "PSQ.5, MOM.4, MOM.5, PSQ.3d", "details": "Monthly; sample size per Slovin's formula / NABH Sample Size Table (feeds KPI #32)"}, {"id": "CHK-019", "category": "checklists", "section": "Checklists — 2B. Mandatory Clinical & Quality Audits", "title": "Informed Consent Audit Checklist (Surgical & Procedural)", "meta": "Owner / Area: Quality Team / MRD", "stdRef": "PSQ.5, PRE.4, PSQ.3c", "details": "Monthly; 100% of surgical/procedure files or discharges & deaths (feeds KPI #25)"}, {"id": "CHK-020", "category": "checklists", "section": "Checklists — 2B. Mandatory Clinical & Quality Audits", "title": "Medical Record (MRD) Review & Completeness Audit Checklist", "meta": "Owner / Area: MRD & Quality Committee", "stdRef": "IMS.7.d, PSQ.5", "details": "Monthly; sample size per Slovin's formula / Sample Size Table (6th Ed. explicitly mandates checklist)"}, {"id": "CHK-022", "category": "checklists", "section": "Checklists — 2B. Mandatory Clinical & Quality Audits", "title": "Nursing Care & Handover (SBAR) Audit Checklist", "meta": "Owner / Area: Nursing Admin / Quality", "stdRef": "COP.1, COP.6, PSQ.3d", "details": "Monthly; 10 nursing files per ward per month (Checklist Part D) + shift handover checks (KPI #31)"}, {"id": "CHK-023", "category": "checklists", "section": "Checklists — 2B. Mandatory Clinical & Quality Audits", "title": "Medication Administration Record (MAR) Audit Checklist", "meta": "Owner / Area: Pharmacy / Nursing / Quality", "stdRef": "MOM.7, MOM.8, PSQ.3a", "details": "Monthly; 50 active inpatient MARs/month (Checklist Part D) & medication error checks (KPI #4)"}, {"id": "CHK-024", "category": "checklists", "section": "Checklists — 2B. Mandatory Clinical & Quality Audits", "title": "Emergency Triage & Assessment Time Audit Checklist", "meta": "Owner / Area: Emergency / Quality", "stdRef": "COP.2, AAC.4, PSQ.3a", "details": "Quarterly (audit week) + Monthly KPI; arrival-to-triage & initial assessment timestamps"}, {"id": "CHK-025", "category": "checklists", "section": "Checklists — 2B. Mandatory Clinical & Quality Audits", "title": "Discharge Summary Timeliness & Completeness Audit Checklist", "meta": "Owner / Area: MRD / Clinical Dept / Quality", "stdRef": "AAC.12, AAC.13, PSQ.3c", "details": "Monthly; sample of all specialty discharges (feeds KPI #24 & completeness)"}, {"id": "CHK-026", "category": "checklists", "section": "Checklists — 2B. Mandatory Clinical & Quality Audits", "title": "Diagnostics Staff Safety Precautions Audit Checklist", "meta": "Owner / Area: Quality / External Auditor", "stdRef": "PSQ.3a", "details": "Monthly; stratified random audit of Lab & Radiology staff by an external individual (feeds KPI #3)"}, {"id": "CHK-027", "category": "checklists", "section": "Checklists — 2B. Mandatory Clinical & Quality Audits", "title": "Prospective WHO Safe Surgery Observational Audit Checklist", "meta": "Owner / Area: OT Anonymized Auditor", "stdRef": "PSQ.3a", "details": "Monthly; stratified random across days & surgeons during live surgery (feeds KPI #7)"}, {"id": "CHK-028", "category": "checklists", "section": "Checklists — 2B. Mandatory Clinical & Quality Audits", "title": "High-Alert & LASA Medication Control Audit Checklist", "meta": "Owner / Area: Pharmacy / P&TC / Quality", "stdRef": "MOM.3, MOM.8", "details": "Monthly; verifies separate red-labelled storage & double-check for high-alert drugs, Tall Man Lettering & separate bays for LASA, and expiry checks incl. ward satellites"}, {"id": "CHK-030", "category": "checklists", "section": "Checklists — 2C. IPC, CSSD, BMW, Kitchen & Dialysis", "title": "Endoscope Reprocessing & MEC Test Strip Checklist", "meta": "Owner / Area: Endoscopy / Day Care", "stdRef": "COP.7, IPC.7", "details": "Every scope use; pre-cleaning, leak test, enzymatic wash, HLD immersion time, MEC test"}, {"id": "CHK-031", "category": "checklists", "section": "Checklists — 2C. IPC, CSSD, BMW, Kitchen & Dialysis", "title": "Daily Housekeeping & Zone-Wise Surface Disinfection Checklists", "meta": "Owner / Area: Housekeeping / IPC", "stdRef": "IPC.4", "details": "Daily / per shift; patient rooms, toilets, corridors, OTs, 3-bucket & color-coded mop compliance"}, {"id": "CHK-032", "category": "checklists", "section": "Checklists — 2C. IPC, CSSD, BMW, Kitchen & Dialysis", "title": "BMW Segregation, Storage & CBWTF Handover Checklist", "meta": "Owner / Area: BMW / Sanitation", "stdRef": "IPC.4", "details": "Daily; Yellow/Red/White/Blue non-chlorinated bags, hub-cutters, barcoding, <48-hr dispatch"}, {"id": "CHK-033", "category": "checklists", "section": "Checklists — 2C. IPC, CSSD, BMW, Kitchen & Dialysis", "title": "Blood, Chemical & Mercury Spill 10-Step Cleanup Checklist", "meta": "Owner / Area: Lab, Wards, Housekeeping, FMS", "stdRef": "IPC.4, FMS.2", "details": "Per spill; PPE, perimeter cordoning, 1% sodium hypochlorite contact time, biomedical disposal"}, {"id": "CHK-034", "category": "checklists", "section": "Checklists — 2C. IPC, CSSD, BMW, Kitchen & Dialysis", "title": "Kitchen Hygiene, Food Temperature & 24-Hr Sample Checklist", "meta": "Owner / Area: Dietary & Kitchen", "stdRef": "COP.19", "details": "Daily; unidirectional flow, >65°C hot / <5°C cold, twice-daily fridge/freezer temp, 100g food sample"}, {"id": "CHK-035", "category": "checklists", "section": "Checklists — 2C. IPC, CSSD, BMW, Kitchen & Dialysis", "title": "Haemodialysis Pre/Intra/Post & RO Plant Daily Checklist", "meta": "Owner / Area: Dialysis Unit", "stdRef": "COP.19", "details": "Daily / per session; RO TDS check, isolated Hep B/C machine check, dialyser bundle volume"}, {"id": "CHK-036", "category": "checklists", "section": "Checklists — 2D. Facility Safety, Inspection Rounds & Mock Drills", "title": "Daily Maintenance & Safety Walkthrough Checklist", "meta": "Owner / Area: Maintenance Supervisor & Nursing In-charge", "stdRef": "FMS.1, FMS.3", "details": "Daily; general cleanliness, lighting, leaks, call bells, unobstructed corridors"}, {"id": "CHK-037", "category": "checklists", "section": "Checklists — 2D. Facility Safety, Inspection Rounds & Mock Drills", "title": "Monthly Comprehensive Safety Inspection Round Checklist", "meta": "Owner / Area: Admin, Maintenance, Quality, ICN", "stdRef": "FMS.1, ROM.6", "details": "Monthly; fire exits, hazardous materials, spill kits, electrical panels, structural safety"}, {"id": "CHK-038", "category": "checklists", "section": "Checklists — 2D. Facility Safety, Inspection Rounds & Mock Drills", "title": "Monthly Infection Control Walkthrough Checklist", "meta": "Owner / Area: ICO, ICN, Housekeeping In-charge", "stdRef": "IPC.1, IPC.4", "details": "Monthly; hand rub levels, BMW bins, OT hygiene, kitchen, laundry"}, {"id": "CHK-039", "category": "checklists", "section": "Checklists — 2D. Facility Safety, Inspection Rounds & Mock Drills", "title": "Quarterly Radiation Safety Inspection Checklist", "meta": "Owner / Area: RSO & Quality Manager", "stdRef": "AAC.9", "details": "Quarterly; lead aprons, warning lights, TLD badges, dark room / digital console safety"}, {"id": "CHK-040", "category": "checklists", "section": "Checklists — 2D. Facility Safety, Inspection Rounds & Mock Drills", "title": "Fire Extinguisher, Hydrant & FACP Inspection Checklist", "meta": "Owner / Area: Fire Safety Officer / FMS", "stdRef": "FMS.4, COP.4", "details": "Monthly (extinguishers) & Weekly (fire pumps, FACP, smoke detectors, MCPs)"}, {"id": "CHK-041", "category": "checklists", "section": "Checklists — 2D. Facility Safety, Inspection Rounds & Mock Drills", "title": "Electrical Safety Audit Checklist", "meta": "Owner / Area: Engineering / External Auditor", "stdRef": "FMS.2, FMS.3", "details": "Periodic / annual; earthing, panels, load balancing, UPS/DG auto-changeover"}, {"id": "CHK-042", "category": "checklists", "section": "Checklists — 2D. Facility Safety, Inspection Rounds & Mock Drills", "title": "Mock Drill Variation Checklists — All 12 Emergency Scenarios", "meta": "Owner / Area: ERT / Quality / Safety Officer", "stdRef": "FMS.4, FMS.7.b, COP.2, COP.5, COP.11, PSQ.3d", "details": "12 Drills Tracked: (1) Code Red Fire [bi-annual, day & night], (2) Code Pink Infant/Child Abduction [annual], (3) Code Blue Adult [quarterly], (4) Code Blue Paediatric/Neonatal [bi-annual], (5) Code Yellow/Orange External Disaster/Mass Casualty [annual], (6) Code Black Bomb Threat [annual], (7) Code Grey/Purple Violence [annual], (8) Chemical/Mercury Spill [annual], (9) Medical Gas Failure [annual], (10) Power/Utility Failure [annual], (11) Earthquake/Flood [annual], (12) Lift Entrapment/Internal Disaster [annual]. Tracks variations for KPI #27."}, {"id": "CHK-043", "category": "checklists", "section": "Checklists — 2E. HR, MRD, Governance & Floor Audits", "title": "Employee Personal File Completeness Checklist", "meta": "Owner / Area: HR Department", "stdRef": "HRM.10, HRM.11, HRM.12", "details": "On joining & annual audit; application, verified degrees, council reg., reference check, JD, privileges, appraisals, vaccination"}, {"id": "CHK-044", "category": "checklists", "section": "Checklists — 2E. HR, MRD, Governance & Floor Audits", "title": "Annual Staff Training Matrix & Competency Log (43 Topics)", "meta": "Owner / Area: HR & Quality", "stdRef": "HRM.3, HRM.4, HRM.5, HRM.6", "details": "On joining / annual / bi-annual / quarterly across 6 domains: Induction & General (6), Patient Care & Safety (13), Medication Safety (4), IPC (8), Facility & Safety (8), Quality & Information (4) (Checklist PDF pp. 104–107)"}, {"id": "CHK-045", "category": "checklists", "section": "Checklists — 2E. HR, MRD, Governance & Floor Audits", "title": "Standardized Medical Record Folder Order & Review Checklist", "meta": "Owner / Area: MRD", "stdRef": "IMS.4, IMS.7.d", "details": "Every IPD file & monthly audit; standardized arrangement, signatures, dates, timestamps, abbreviations"}, {"id": "CHK-046", "category": "checklists", "section": "Checklists — 2E. HR, MRD, Governance & Floor Audits", "title": "Legal & Statutory Compliance Checklist", "meta": "Owner / Area: Governance / Admin", "stdRef": "ROM.2", "details": "Ongoing / quarterly review; Clinical Establishment/Hospital Reg, Fire NOC, BMW Auth, AERB, Pharmacy, Blood Centre, Narcotic, MTP, PCPNDT, FSSAI, Lift, Pollution NOC"}, {"id": "CHK-047", "category": "checklists", "section": "Checklists — 2E. HR, MRD, Governance & Floor Audits", "title": "ESG / Sustainability & Energy/Water Audit Checklist", "meta": "Owner / Area: Governance / FMS", "stdRef": "ROM.3", "details": "Annual; energy conservation, water saving, sustainable procurement, public transport encouragement, CSR"}, {"id": "CHK-048", "category": "checklists", "section": "Checklists — 2E. HR, MRD, Governance & Floor Audits", "title": "IT Data Backup, Downtime & Cybersecurity Checklist", "meta": "Owner / Area: IT / MRD", "stdRef": "IMS.1, IMS.6", "details": "Daily / periodic; off-site/cloud backup test, password/audit trail check, licensed software, downtime protocol"}, {"id": "CHK-049", "category": "checklists", "section": "Checklists — 2E. HR, MRD, Governance & Floor Audits", "title": "31-Department NABH 6th Ed. Floor Audit Checklists (Part B Modules)", "meta": "Owner / Area: Quality / HODs", "stdRef": "All 100 Standards (639 OEs)", "details": "Pre-assessment & quarterly self-assessment across all 31 departments (Checklist PDF pp. 13–103)"}, {"id": "CHK-050", "category": "checklists", "section": "Checklists — 2E. HR, MRD, Governance & Floor Audits", "title": "7 Mandatory Hospital Committees Governance Checklist", "meta": "Owner / Area: Governance / Medical Admin", "stdRef": "ROM.1, ROM.4", "details": "Quarterly / annual; verifies charter, membership (incl. external Ethics member) & meeting minutes for QIPSC, P&TC, HICC/ICC, MC, MRC, Ethics & BMW Committees"}, {"id": "CHK-051", "category": "checklists", "section": "Checklists — 2E. HR, MRD, Governance & Floor Audits", "title": "AAC Key Patient Journey Documents Checklist", "meta": "Owner / Area: Quality / MRD / AAC Leads", "stdRef": "AAC.1–AAC.13", "details": "Pre-assessment & quarterly; verifies Triage SOP/training, Nursing & Medical assessment forms (ER 30m / OPD 1h / IPD 24h), Re-assessment policy, Discharge summary (<24h), Transfer SOP/form, SBAR handover & OPD/IPD registers"}, {"id": "KPI-C02", "category": "kpis", "section": "KPIs — Cross-Dept Core KPIs (4)", "title": "Number of reporting errors / 1000 investigations", "meta": "/1000 tests · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Number of reporting errors / Number of tests performed) × 1000 — Sampling: No. Lab & Radiology. Includes amendments/revisions after signed report release & transcription errors. Count each erroneous test in multi-test reports."}, {"id": "KPI-C22", "category": "kpis", "section": "KPIs — Cross-Dept Core KPIs (4)", "title": "Waiting time for outpatient consultation", "meta": "Minutes · Monthly", "stdRef": "PSQ 3c", "details": "Formula: Sum total time (in minutes) for consultation / Total Number of outpatients — Sampling: No. Arrival at OPD (or scheduled appt time; 0 min if seen early) until concerned consultant (not junior/resident) starts assessment."}, {"id": "KPI-C23", "category": "kpis", "section": "KPIs — Cross-Dept Core KPIs (4)", "title": "Waiting time for diagnostics", "meta": "Minute · Monthly", "stdRef": "PSQ 3c", "details": "Formula: Sum total time (in minutes) / Number of out-patients reported in Diagnostics — Sampling: No. Outpatients only (Lab & Imaging). Requisition presented (or appt time; 0 min if early) until test initiated."}, {"id": "KPI-C32", "category": "kpis", "section": "KPIs — Cross-Dept Core KPIs (4)", "title": "Percentage of safe and rational prescriptions", "meta": "Percentage · Monthly", "stdRef": "PSQ 3d", "details": "Formula: (Total number of safe and rational prescriptions / Total number of prescriptions audited) × 100 — Sampling: Yes (Stratified random). Out-patient prescriptions only; per NABH prescription audit methodology."}, {"id": "KPI-S01", "category": "kpis", "section": "Specialty KPIs — Cardiology", "title": "Percentage of Beta-blocker prescription with a diagnosis of CHF with reduced EF", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Patients discharged with CHF reduced EF prescribed beta-blocker / Patients discharged with CHF) × 100 — Mandatory if specialty in scope. Inpatients only; captured from discharge summary (2022 AHA/ACC/HFSA guidelines)."}, {"id": "KPI-S02", "category": "kpis", "section": "Specialty KPIs — Cardiology", "title": "Percentage of patients with myocardial infarction for whom Door to balloon time of 90 minutes is achieved", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (AMI patients undergoing primary angioplasty with Door-to-Balloon ≤ 90 min / Total AMI patients undergoing primary angioplasty) × 100 — Mandatory if specialty in scope. Start: STEMI diagnosis at 1st ECG & primary angioplasty decision; End: 1st device activation."}, {"id": "KPI-S03", "category": "kpis", "section": "Specialty KPIs — Endocrinology", "title": "Percentage of hospitalized patients with hypoglycemia who achieved targeted blood glucose level", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Patients with hypoglycemic events achieving target glucose post-treatment / Patients with hypoglycemic events) × 100 — Mandatory if specialty in scope. Admitted patients; ADA threshold < 54 mg/dl; target resolution ≥ 70 mg/dl (counts if all episodes resolved)."}, {"id": "KPI-S04", "category": "kpis", "section": "Specialty KPIs — Obstetrics", "title": "Spontaneous Perineal Tear Rate", "meta": "Mandatory · Rate (per 100 vaginal deliveries) · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Cases where spontaneous perineal tear occurs / Total number of vaginal deliveries) × 100 — Mandatory if specialty in scope. Includes all four degrees of spontaneous perineal tear."}, {"id": "KPI-S05", "category": "kpis", "section": "Specialty KPIs — Ophthalmology", "title": "Postoperative Endophthalmitis rate", "meta": "Mandatory · Rate (per 100 ophthalmic surgeries) · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Cases of postoperative endophthalmitis / Total no. of ophthalmic surgeries) × 100 — Mandatory if specialty in scope. Presumed infectious perioperative ocular inflammation."}, {"id": "KPI-S06", "category": "kpis", "section": "Specialty KPIs — Gastroenterology", "title": "Percentage of patients undergoing Colonoscopy who are sedated", "meta": "Optional · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (No. of patients sedated for colonoscopy / Total patients undergoing colonoscopy) × 100 — Optional. Pertains to colonoscopy only (includes out-patients & daycare); minimal/moderate/deep sedation or GA."}, {"id": "KPI-S07", "category": "kpis", "section": "Specialty KPIs — Surgery", "title": "Bile Duct injury rate requiring operative intervention during Laparoscopic Cholecystectomy", "meta": "Optional · Rate · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Laparoscopic cholecystectomy bile duct injuries requiring operative repair / Laparoscopic cholecystectomies performed) × 100 — Optional. Intra-operative or post-operative injuries requiring surgical repair irrespective of severity."}, {"id": "KPI-S08", "category": "kpis", "section": "Specialty KPIs — Biochemistry", "title": "Percentage of POCT results which led to a clinical intervention", "meta": "Optional · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (POCT tests resulting in clinical intervention where indicated / POCT tests where clinical intervention was deemed necessary) × 100 — Optional. Covers non-lab POCT (blood gases, electrolytes, troponin, blood glucose) & documented clinical action."}, {"id": "KPI-S09", "category": "kpis", "section": "Specialty KPIs — Rehabilitation Medicine", "title": "Functional gain following rehabilitation", "meta": "Optional · Rate (per 100 neurorehab patients) · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Sum of functional gain achieved before discharge in neurorehabilitation patients / Total patients undergoing neurorehabilitation) × 100 — Optional. Admitted neurorehabilitation patients only (stroke, trauma, SCI, post-neurosurgery) using FIM scale (18–126)."}, {"id": "KPI-S10", "category": "kpis", "section": "Specialty KPIs — Sepsis Management", "title": "Percentage of sepsis patients who receive care as per the Hour-1 sepsis bundle", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Sepsis patients receiving Hour-1 sepsis bundle / Total number of sepsis cases) × 100 — Mandatory if ICU in scope. Start: arrival at ER/ICU. All 5 components required (lactate, blood culture pre-antibiotic, broad-spectrum antibiotics, fluid, vasopressors). Excludes lactate only if lab capability absent.*"}, {"id": "KPI-S11", "category": "kpis", "section": "Specialty KPIs — Respiratory / Pulmonary Medicine", "title": "Percentage of COPD patients receiving COPD Action plan at the time of discharge", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (COPD patients provided with COPD action plan at discharge / Number of COPD patients discharged) × 100 — Mandatory if specialty in scope. GOLD guidelines (medications, smoking cessation, vaccination advice)."}, {"id": "KPI-S12", "category": "kpis", "section": "Specialty KPIs — Neurology", "title": "Percentage of stroke patients in whom Door-to-Needle Time (DTN) of 60 minutes is achieved", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Stroke patients achieving DTN ≤ 60 min / Stroke patients receiving thrombolytic therapy) × 100 — Mandatory if specialty in scope. Start: arrival at Emergency; End: initiation of thrombolytic therapy."}, {"id": "KPI-S13", "category": "kpis", "section": "Specialty KPIs — Paediatrics", "title": "Percentage of bronchiolitis patients treated inappropriately", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Number of bronchiolitis patients treated inappropriately / Total number of patients with bronchiolitis) × 100 — Mandatory if specialty in scope. AAP guideline (children < 24 months): steroids, bronchodilators & antimicrobials constitute inappropriate treatment."}, {"id": "KPI-S14", "category": "kpis", "section": "Specialty KPIs — Oncology", "title": "Percentage of oncology patients who had treatment initiated following Multidisciplinary meeting (Tumour board)", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (New oncology patients with treatment initiated post-tumour board / New oncology cases across all disciplines in the month) × 100 — Mandatory if specialty in scope. Covers all new oncology disciplines treated in the month."}, {"id": "KPI-S15", "category": "kpis", "section": "Specialty KPIs — Nuclear Medicine", "title": "Percentage of adverse reaction to radiopharmaceutical", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Patients developing adverse reaction(s) to radiopharmaceutical / Patients receiving radiopharmaceutical) × 100 — Mandatory if specialty in scope. Captures nausea, dyspnea, bronchospasm, hypotension, hives, chills, bradycardia, etc."}, {"id": "KPI-S16", "category": "kpis", "section": "Specialty KPIs — Radiology", "title": "Percentage of Intravenous Contrast Media Extravasation", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Number of contrast extravasation / Number of patients receiving contrast) × 100 — Mandatory if CT and/or MRI in scope. Includes all patients receiving IV contrast during CT or MRI."}, {"id": "KPI-S17", "category": "kpis", "section": "Specialty KPIs — Emergency Medicine", "title": "Time taken for triage", "meta": "Mandatory · Minutes · Monthly", "stdRef": "PSQ 3a", "details": "Formula: Sum of time taken (in minutes) for triage / Total number of patients coming to the emergency — Mandatory. Start: arrival at emergency; End: triage completed."}, {"id": "KPI-S18", "category": "kpis", "section": "Specialty KPIs — Nephrology", "title": "Percentage of patients undergoing dialysis able to achieve target hemoglobin levels", "meta": "Mandatory · Percentage · Monthly", "stdRef": "PSQ 3a", "details": "Formula: (Dialysis patients achieving target hemoglobin levels / Total patients undergoing dialysis) × 100 — Mandatory if dialysis in scope. Target hemoglobin range: 11–12 gm/dl."}, {"id": "SUP-05", "category": "kpis", "section": "KPIs — Operational Metrics", "title": "HIS / IT System Downtime", "meta": "Supplementary Operational Metric", "stdRef": "Official Standard IMS.1.e", "details": "Monitored to track system availability and business continuity"}]}}};
+const SESSION_KEY = "nabh6_active_role_v1";
+
+const ui = {
+  cat: "all",
+  section: "ALL",
+  status: "all",
+  search: ""
+};
+
+let currentRole = null;
+let roleState = null;
+
+const el = {
+  loginScreen: document.getElementById("loginScreen"),
+  loginForm: document.getElementById("loginForm"),
+  pwInput: document.getElementById("pwInput"),
+  btnTogglePw: document.getElementById("btnTogglePw"),
+  loginError: document.getElementById("loginError"),
+  appShell: document.getElementById("appShell"),
+  roleHeading: document.getElementById("roleHeading"),
+  rolePill: document.getElementById("rolePill"),
+  progressFill: document.getElementById("progressFill"),
+  progressText: document.getElementById("progressText"),
+  hospitalInput: document.getElementById("hospitalInput"),
+  consultantInput: document.getElementById("consultantInput"),
+  dateInput: document.getElementById("dateInput"),
+  catTabs: document.getElementById("catTabs"),
+  searchInput: document.getElementById("searchInput"),
+  sectionFilter: document.getElementById("sectionFilter"),
+  statusPills: document.getElementById("statusPills"),
+  taskContainer: document.getElementById("taskContainer"),
+  barStats: document.getElementById("barStats"),
+  eodModal: document.getElementById("eodModal"),
+  eodTextarea: document.getElementById("eodTextarea"),
+  optIncludePendingNotes: document.getElementById("optIncludePendingNotes"),
+  optScopeSection: document.getElementById("optScopeSection"),
+  btnWhatsApp: document.getElementById("btnWhatsApp"),
+  toast: document.getElementById("toast")
+};
+
+function todayISO() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function nowTimeStr() {
+  return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function showToast(msg) {
+  el.toast.textContent = msg;
+  el.toast.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.toast.classList.remove("show"), 2600);
+}
+
+function loadRoleState(role) {
+  const fallback = {
+    hospitalName: "",
+    consultantName: role.defaultName || "",
+    reportDate: todayISO(),
+    items: {},
+    customTasks: []
+  };
+  try {
+    const raw = localStorage.getItem(role.storageKey);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    return {
+      hospitalName: parsed.hospitalName ?? "",
+      consultantName: parsed.consultantName ?? (role.defaultName || ""),
+      reportDate: parsed.reportDate || todayISO(),
+      items: parsed.items && typeof parsed.items === "object" ? parsed.items : {},
+      customTasks: Array.isArray(parsed.customTasks) ? parsed.customTasks : []
+    };
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function saveRoleState() {
+  if (!currentRole || !roleState) return;
+  try {
+    localStorage.setItem(currentRole.storageKey, JSON.stringify(roleState));
+  } catch (_) {}
+}
+
+function getAllTasks() {
+  const base = currentRole.tasks;
+  const customCat = currentRole.customCategory || "extra";
+  const custom = (roleState.customTasks || []).map(c => ({
+    id: c.id,
+    category: customCat,
+    section: "Extra / Custom Tasks",
+    title: c.title,
+    meta: "Added Today",
+    stdRef: "Custom",
+    details: "",
+    isCustom: true
+  }));
+  return [...base, ...custom];
+}
+
+function getItemRecord(id) {
+  if (id.startsWith("CUSTOM-")) {
+    return (roleState.customTasks || []).find(c => c.id === id) || { checked: false, assignedTo: "", remarks: "" };
+  }
+  return roleState.items[id] || { checked: false, checkedAt: "", assignedTo: "", remarks: "" };
+}
+
+function setItemRecord(id, patch) {
+  if (id.startsWith("CUSTOM-")) {
+    const item = (roleState.customTasks || []).find(c => c.id === id);
+    if (item) Object.assign(item, patch);
+  } else {
+    const cur = roleState.items[id] || { checked: false, checkedAt: "", assignedTo: "", remarks: "" };
+    roleState.items[id] = { ...cur, ...patch };
+  }
+  saveRoleState();
+}
+
+function applyTheme(role) {
+  document.documentElement.style.setProperty("--accent", role.accent);
+  document.documentElement.style.setProperty("--accent-soft", role.accentSoft);
+  document.documentElement.style.setProperty("--accent-text", role.accentText);
+}
+
+function loginAs(roleId) {
+  const role = APP_DATA.roles[roleId];
+  if (!role) return;
+  currentRole = role;
+  roleState = loadRoleState(role);
+  try { localStorage.setItem(SESSION_KEY, roleId); } catch (_) {}
+
+  applyTheme(role);
+  el.loginScreen.style.display = "none";
+  el.appShell.classList.add("active");
+  el.roleHeading.textContent = `${role.label} — NABH 6th Ed. Checklist`;
+  el.rolePill.textContent = `${role.label} (${role.tasks.length} Items)`;
+
+  el.hospitalInput.value = roleState.hospitalName;
+  el.consultantInput.value = roleState.consultantName;
+  el.dateInput.value = roleState.reportDate || todayISO();
+
+  ui.cat = "all";
+  ui.section = "ALL";
+  ui.status = "all";
+  ui.search = "";
+  el.searchInput.value = "";
+  el.statusPills.querySelectorAll(".status-pill").forEach(b => b.classList.toggle("active", b.dataset.status === "all"));
+
+  renderTabs();
+  populateSectionFilter();
+  updateProgress();
+  renderTasks();
+}
+
+function logout() {
+  currentRole = null;
+  roleState = null;
+  try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
+  el.appShell.classList.remove("active");
+  el.loginScreen.style.display = "flex";
+  el.pwInput.value = "";
+  el.loginError.classList.remove("visible");
+  el.pwInput.focus();
+}
+
+function updateProgress() {
+  const all = getAllTasks();
+  let done = 0;
+  all.forEach(t => { if (getItemRecord(t.id).checked) done++; });
+  const total = all.length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  el.progressFill.style.width = `${pct}%`;
+  el.progressText.textContent = `${done} / ${total} Done (${pct}%)`;
+  el.barStats.innerHTML = `<strong>${done}</strong> completed &middot; ${total - done} pending`;
+}
+
+function renderTabs() {
+  const all = getAllTasks();
+  const counts = { all: all.length };
+  all.forEach(t => { counts[t.category] = (counts[t.category] || 0) + 1; });
+
+  el.catTabs.innerHTML = currentRole.tabs.map(t => {
+    const cnt = counts[t.key] || 0;
+    return `<button type="button" class="tab ${ui.cat === t.key ? "active" : ""}" data-cat="${t.key}">${escapeHtml(t.label)} (${cnt})</button>`;
+  }).join("");
+}
+
+function populateSectionFilter() {
+  const all = getAllTasks().filter(t => ui.cat === "all" || t.category === ui.cat);
+  const counts = new Map();
+  all.forEach(t => counts.set(t.section, (counts.get(t.section) || 0) + 1));
+
+  const prev = ui.section;
+  const defaultLabel = currentRole.sectionLabel || "All Departments / Sections";
+  const opts = [`<option value="ALL">${escapeHtml(defaultLabel)} (${all.length})</option>`];
+  counts.forEach((cnt, sec) => {
+    opts.push(`<option value="${escapeHtml(sec)}">${escapeHtml(sec)} (${cnt})</option>`);
+  });
+  el.sectionFilter.innerHTML = opts.join("");
+
+  if (counts.has(prev)) {
+    el.sectionFilter.value = prev;
+  } else {
+    ui.section = "ALL";
+    el.sectionFilter.value = "ALL";
+  }
+}
+
+function renderTasks() {
+  const all = getAllTasks();
+  const q = ui.search.trim().toLowerCase();
+
+  const filtered = all.filter(t => {
+    const rec = getItemRecord(t.id);
+    if (ui.cat !== "all" && t.category !== ui.cat) return false;
+    if (ui.section !== "ALL" && t.section !== ui.section) return false;
+    if (ui.status === "done" && !rec.checked) return false;
+    if (ui.status === "pending" && rec.checked) return false;
+    if (q) {
+      const hay = [t.id, t.section, t.title, t.meta, t.stdRef, t.details, rec.assignedTo, rec.remarks].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    el.taskContainer.innerHTML = `<div class="task-card" style="text-align:center;color:var(--text-muted);padding:28px;">No matching items found. Try changing the department selector or search filter.</div>`;
+    return;
+  }
+
+  const groups = [];
+  const map = new Map();
+  filtered.forEach(t => {
+    if (!map.has(t.section)) {
+      const arr = [];
+      map.set(t.section, arr);
+      groups.push({ section: t.section, items: arr });
+    }
+    map.get(t.section).push(t);
+  });
+
+  el.taskContainer.innerHTML = groups.map(g => {
+    const cards = g.items.map(t => {
+      const rec = getItemRecord(t.id);
+      const timeBadge = rec.checked && rec.checkedAt ? `<span class="time-pill">Done ${escapeHtml(rec.checkedAt)}</span>` : "";
+      const delBtn = t.isCustom ? `<button type="button" class="btn btn-sm btn-danger" data-del-custom="${t.id}" style="padding:2px 7px;font-size:0.72rem;">Remove</button>` : "";
+      return `
+        <article class="task-card ${rec.checked ? "done" : ""}" data-task-id="${t.id}">
+          <div class="task-top">
+            <input type="checkbox" class="task-check" ${rec.checked ? "checked" : ""} aria-label="Mark ${escapeHtml(t.title)} complete" />
+            <div class="task-content">
+              <div class="task-badges">
+                <span class="id-tag">${escapeHtml(t.id)}</span>
+                ${t.stdRef ? `<span class="std-pill">${escapeHtml(t.stdRef)}</span>` : ""}
+                ${timeBadge}
+                ${delBtn}
+              </div>
+              <h4 class="task-title">${escapeHtml(t.title)}</h4>
+              ${t.meta ? `<div class="task-meta">${escapeHtml(t.meta)}</div>` : ""}
+              ${t.details ? `<p class="task-details">${escapeHtml(t.details)}</p>` : ""}
+            </div>
+          </div>
+          <div class="task-inputs">
+            <div class="task-input-group">
+              <label>Task Given To (Staff Name)</label>
+              <input type="text" class="inp-assigned" data-id="${t.id}" value="${escapeHtml(rec.assignedTo)}" placeholder="e.g. Sister Priya / Ramesh" />
+            </div>
+            <div class="task-input-group">
+              <label>Remarks / Status Notes</label>
+              <input type="text" class="inp-remarks" data-id="${t.id}" value="${escapeHtml(rec.remarks)}" placeholder="e.g. Installed / Verified / Pending print" />
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    return `
+      <div class="section-heading">
+        <span>${escapeHtml(g.section)}</span>
+        <span style="font-size:0.78rem;color:var(--text-light);font-weight:600;">${g.items.length} item${g.items.length === 1 ? "" : "s"}</span>
+      </div>
+      ${cards}
+    `;
+  }).join("");
+}
+
+function buildEodMessage() {
+  const includePendingNotes = el.optIncludePendingNotes.checked;
+  const scopeSection = el.optScopeSection.checked && ui.section !== "ALL";
+  const all = getAllTasks();
+  const hosp = (roleState.hospitalName || "").trim() || "Not specified";
+  const name = (roleState.consultantName || "").trim() || currentRole.label;
+  const dt = roleState.reportDate || todayISO();
+
+  let doneCount = 0;
+  all.forEach(t => { if (getItemRecord(t.id).checked) doneCount++; });
+
+  const lines = [
+    `*NABH 6th Edition — End-of-Day Work Report*`,
+    `Role: ${currentRole.label}`,
+    `Name: ${name}`,
+    `Hospital: ${hosp}`,
+    `Date: ${dt}`,
+    `Completed: ${doneCount} / ${all.length} items`
+  ];
+  if (scopeSection) {
+    lines.push(`Department / Scope: ${ui.section}`);
+  }
+
+  const catGroups = currentRole.tabs.filter(t => t.key !== "all");
+  let exportedCount = 0;
+
+  catGroups.forEach(c => {
+    const sub = all.filter(t => {
+      if (t.category !== c.key) return false;
+      if (scopeSection && t.section !== ui.section) return false;
+      const rec = getItemRecord(t.id);
+      if (rec.checked) return true;
+      if (includePendingNotes && ((rec.assignedTo || "").trim() || (rec.remarks || "").trim())) return true;
+      return false;
+    });
+    if (!sub.length) return;
+
+    lines.push(`\n*${c.label} (${sub.length})*`);
+    sub.forEach((t, idx) => {
+      const rec = getItemRecord(t.id);
+      const icon = rec.checked ? "✅" : "⏳";
+      const ref = t.stdRef ? ` (${t.stdRef})` : "";
+      const secNote = currentRole.id === "admin" && t.category === "registers" && !scopeSection ? ` — ${t.section}` : "";
+      lines.push(`${idx + 1}. ${icon} ${t.title}${secNote}${ref}`);
+      if ((rec.assignedTo || "").trim()) {
+        lines.push(`   • Given to: ${rec.assignedTo.trim()}`);
+      }
+      if ((rec.remarks || "").trim()) {
+        lines.push(`   • Remarks: ${rec.remarks.trim()}`);
+      }
+      exportedCount++;
+    });
+  });
+
+  if (exportedCount === 0) {
+    lines.push(`\n(No items checked yet${scopeSection ? " in this department/section" : ""}. Tick completed items to include them here.)`);
+  }
+
+  return { text: lines.join("\n"), count: exportedCount };
+}
+
+function updateEodPreview() {
+  const { text } = buildEodMessage();
+  el.eodTextarea.value = text;
+  el.btnWhatsApp.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
+async function copyText(text) {
+  let ok = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (_) {}
+  }
+  if (!ok) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+  if (ok) {
+    showToast("Copied EOD message! Ready to paste in WhatsApp or Chat.");
+  } else {
+    showToast("Select text in the preview box and press Ctrl+C / Cmd+C.");
+  }
+}
+
+// Event Listeners
+el.btnTogglePw.addEventListener("click", () => {
+  const isPw = el.pwInput.type === "password";
+  el.pwInput.type = isPw ? "text" : "password";
+  el.btnTogglePw.textContent = isPw ? "Hide" : "Show";
+});
+
+el.loginForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const pw = el.pwInput.value.trim();
+  const match = Object.values(APP_DATA.roles).find(r => r.password === pw);
+  if (match) {
+    el.loginError.classList.remove("visible");
+    loginAs(match.id);
+  } else {
+    el.loginError.classList.add("visible");
+    el.pwInput.select();
+  }
+});
+
+document.getElementById("btnLogout").addEventListener("click", logout);
+
+el.hospitalInput.addEventListener("input", () => {
+  roleState.hospitalName = el.hospitalInput.value;
+  saveRoleState();
+});
+el.consultantInput.addEventListener("input", () => {
+  roleState.consultantName = el.consultantInput.value;
+  saveRoleState();
+});
+el.dateInput.addEventListener("change", () => {
+  roleState.reportDate = el.dateInput.value;
+  saveRoleState();
+});
+
+el.catTabs.addEventListener("click", e => {
+  const btn = e.target.closest("[data-cat]");
+  if (!btn) return;
+  ui.cat = btn.dataset.cat;
+  renderTabs();
+  populateSectionFilter();
+  renderTasks();
+});
+
+el.sectionFilter.addEventListener("change", () => {
+  ui.section = el.sectionFilter.value;
+  renderTasks();
+});
+
+el.statusPills.addEventListener("click", e => {
+  const btn = e.target.closest("[data-status]");
+  if (!btn) return;
+  ui.status = btn.dataset.status;
+  el.statusPills.querySelectorAll(".status-pill").forEach(b => b.classList.toggle("active", b === btn));
+  renderTasks();
+});
+
+el.searchInput.addEventListener("input", () => {
+  ui.search = el.searchInput.value;
+  renderTasks();
+});
+
+el.taskContainer.addEventListener("click", e => {
+  const delBtn = e.target.closest("[data-del-custom]");
+  if (delBtn) {
+    const cid = delBtn.dataset.delCustom;
+    roleState.customTasks = (roleState.customTasks || []).filter(c => c.id !== cid);
+    saveRoleState();
+    renderTabs();
+    populateSectionFilter();
+    updateProgress();
+    renderTasks();
+    return;
+  }
+
+  const card = e.target.closest(".task-card");
+  if (!card) return;
+  if (e.target.tagName === "INPUT" && e.target.type !== "checkbox") return;
+
+  const isCheckbox = e.target.classList.contains("task-check");
+  const isTitle = e.target.classList.contains("task-title");
+  if (!isCheckbox && !isTitle) return;
+
+  const id = card.dataset.taskId;
+  const cur = getItemRecord(id);
+  const nextChecked = isCheckbox ? e.target.checked : !cur.checked;
+  setItemRecord(id, {
+    checked: nextChecked,
+    checkedAt: nextChecked ? nowTimeStr() : ""
+  });
+  updateProgress();
+  renderTasks();
+});
+
+el.taskContainer.addEventListener("input", e => {
+  const id = e.target.dataset.id;
+  if (!id) return;
+  if (e.target.classList.contains("inp-assigned")) {
+    setItemRecord(id, { assignedTo: e.target.value });
+  } else if (e.target.classList.contains("inp-remarks")) {
+    setItemRecord(id, { remarks: e.target.value });
+  }
+});
+
+document.getElementById("addTaskForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const titleEl = document.getElementById("customTitle");
+  const assignedEl = document.getElementById("customAssigned");
+  const remarksEl = document.getElementById("customRemarks");
+  const title = titleEl.value.trim();
+  if (!title) return;
+
+  const custom = {
+    id: `CUSTOM-${Date.now()}`,
+    title,
+    checked: true,
+    checkedAt: nowTimeStr(),
+    assignedTo: assignedEl.value.trim(),
+    remarks: remarksEl.value.trim()
+  };
+  roleState.customTasks = roleState.customTasks || [];
+  roleState.customTasks.push(custom);
+  saveRoleState();
+
+  titleEl.value = "";
+  assignedEl.value = "";
+  remarksEl.value = "";
+  renderTabs();
+  populateSectionFilter();
+  updateProgress();
+  renderTasks();
+  showToast("Extra task added & marked done.");
+});
+
+function openEodModal() {
+  updateEodPreview();
+  el.eodModal.classList.add("open");
+}
+function closeEodModal() {
+  el.eodModal.classList.remove("open");
+}
+
+document.getElementById("btnHdrEod").addEventListener("click", openEodModal);
+document.getElementById("btnPreviewEod").addEventListener("click", openEodModal);
+document.getElementById("btnCloseModal").addEventListener("click", closeEodModal);
+el.eodModal.addEventListener("click", e => { if (e.target === el.eodModal) closeEodModal(); });
+el.optIncludePendingNotes.addEventListener("change", updateEodPreview);
+el.optScopeSection.addEventListener("change", updateEodPreview);
+
+document.getElementById("btnCopyEod").addEventListener("click", () => {
+  const { text, count } = buildEodMessage();
+  if (count === 0) {
+    openEodModal();
+    showToast("No items checked yet — review options in preview.");
+    return;
+  }
+  copyText(text);
+});
+
+document.getElementById("btnModalCopy").addEventListener("click", () => {
+  copyText(el.eodTextarea.value);
+});
+
+document.getElementById("btnResetDay").addEventListener("click", () => {
+  if (!confirm(`Clear all checkboxes, staff names, and remarks for ${currentRole.label}?`)) return;
+  roleState.items = {};
+  roleState.customTasks = [];
+  saveRoleState();
+  renderTabs();
+  populateSectionFilter();
+  updateProgress();
+  renderTasks();
+  updateEodPreview();
+  showToast("Checklist reset for a new day.");
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && el.eodModal.classList.contains("open")) {
+    closeEodModal();
+  }
+});
+
+// Restore session if already logged in
+try {
+  const savedRole = localStorage.getItem(SESSION_KEY);
+  if (savedRole && APP_DATA.roles[savedRole]) {
+    loginAs(savedRole);
+  }
+} catch (_) {}
+</script>
+</body>
+</html>

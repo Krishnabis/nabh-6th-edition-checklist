@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NABH 6th Edition Explorer — Registers, Checklists &amp; KPIs</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --accent: #0f766e;
+    --accent-hover: #0d5e57;
+    --accent-soft: #ccfbf1;
+    --accent-text: #115e59;
+
+    --reg-bg: #dcfce7; --reg-fg: #166534;
+    --chk-bg: #ede9fe; --chk-fg: #5b21b6;
+    --kpic-bg: #dbeafe; --kpic-fg: #1e40af;
+    --kpis-bg: #fef3c7; --kpis-fg: #92400e;
+    --sup-bg: #e2e8f0; --sup-fg: #334155;
+    --new-bg: #ffe4e6; --new-fg: #be123c;
+
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 92px;
+  }
+
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .edition-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  }
+
+  .btn:hover { background: var(--surface-2); }
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .btn-danger {
+    color: #b91c1c;
+    border-color: #fecaca;
+    background: #fef2f2;
+  }
+  .btn-danger:hover { background: #fee2e2; }
+
+  .btn-toggle.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .btn-new-toggle.active {
+    background: var(--new-bg);
+    border-color: #fda4af;
+    color: var(--new-fg);
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 20px;
+  }
+
+  /* Category Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+
+  .tab {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.15s;
+  }
+
+  .tab:hover { border-color: var(--border-strong); color: var(--text); }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .tab-count {
+    font-size: 0.74rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+  .tab.active .tab-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+
+  /* Filter Panel */
+  .controls-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr 240px 170px auto auto;
+    gap: 10px;
+    align-items: center;
+  }
+
+  @media (max-width: 1060px) {
+    .search-row {
+      grid-template-columns: 1fr 1fr;
+    }
+    .search-wrap { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .search-row { grid-template-columns: 1fr; }
+  }
+
+  .search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    pointer-events: none;
+  }
+
+  .search-input, .select-input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: var(--text);
+    background: var(--surface);
+    outline: none;
+  }
+
+  .search-input {
+    padding-left: 34px;
+    padding-right: 60px;
+  }
+
+  .search-input:focus, .select-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    border: none;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none;
+  }
+  .search-clear.visible { display: inline-block; }
+
+  .toolbar-row {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .result-summary {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .bulk-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Item Cards */
+  .items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .item-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s, background 0.15s;
+    cursor: pointer;
+  }
+
+  .item-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .item-card.selected {
+    border-color: var(--accent);
+    background: #f0fdfa;
+  }
+
+  .item-check {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.01em;
+  }
+  .badge-register { background: var(--reg-bg); color: var(--reg-fg); }
+  .badge-checklist { background: var(--chk-bg); color: var(--chk-fg); }
+  .badge-core_kpi { background: var(--kpic-bg); color: var(--kpic-fg); }
+  .badge-specialty_kpi { background: var(--kpis-bg); color: var(--kpis-fg); }
+  .badge-supplementary { background: var(--sup-bg); color: var(--sup-fg); }
+
+  .new-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--new-bg);
+    color: var(--new-fg);
+    border: 1px solid #fecdd3;
+  }
+
+  .id-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.73rem;
+    color: var(--text-light);
+    background: var(--surface-2);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  .std-pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .mand-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .mand-yes { background: #fee2e2; color: #991b1b; }
+  .mand-opt { background: #f1f5f9; color: #475569; }
+
+  .item-title {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--text);
+  }
+
+  .item-meta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .item-meta span strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .kpi-formula {
+    background: var(--surface-2);
+    border-left: 3px solid var(--accent);
+    padding: 7px 10px;
+    border-radius: 0 6px 6px 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    color: var(--text);
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .item-details {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  mark {
+    background: #fef08a;
+    color: var(--text);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  /* Chapter Assessor Guide Cards */
+  .guide-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .guide-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .guide-title {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .guide-summary {
+    margin: 0 0 12px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .guide-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .guide-list li {
+    font-size: 0.86rem;
+    padding: 7px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .guide-check {
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .guide-subbox {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 8px;
+  }
+
+  .guide-subbox h4 {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: var(--accent-text);
+  }
+
+  .guide-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .guide-chip {
+    background: var(--surface);
+    border: 1px solid #99f6e4;
+    color: var(--accent-text);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* Sample size widget */
+  .sample-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-top: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .sample-box h2 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+  }
+
+  .sample-box p {
+    margin: 0 0 12px;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+
+  .calc-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border-radius: 8px;
+  }
+
+  .calc-row input {
+    width: 150px;
+    padding: 6px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+
+  .calc-output {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+
+  .sample-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .sample-table th, .sample-table td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: center;
+  }
+  .sample-table th {
+    background: var(--surface-2);
+    font-weight: 600;
+  }
+  .sample-table tr.highlight {
+    background: var(--accent-soft);
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+
+  /* Empty state */
+  .empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  /* Sticky Bottom Selection Bar */
+  .selection-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0f172a;
+    color: #ffffff;
+    z-index: 40;
+    transform: translateY(100%);
+    transition: transform 0.2s ease;
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.2);
+  }
+  .selection-bar.visible {
+    transform: translateY(0);
+  }
+
+  .selection-bar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .sel-summary {
+    font-size: 0.88rem;
+  }
+  .sel-summary strong {
+    font-size: 0.96rem;
+    color: #5eead4;
+  }
+
+  .sel-bar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-bar-ghost {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+  }
+  .btn-bar-ghost:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .modal-header h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 780px) {
+    .modal-body { grid-template-columns: 1fr; }
+  }
+
+  .selected-chips-panel {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    max-height: 430px;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+
+  .selected-chips-panel h3 {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .chip-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 9px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+  .chip-remove {
+    border: none;
+    background: transparent;
+    color: #dc2626;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0 3px;
+  }
+
+  .format-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .format-tab {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .format-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .preview-textarea {
+    width: 100%;
+    height: 360px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    resize: vertical;
+    color: var(--text);
+    background: #fcfcfd;
+  }
+
+  .modal-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--bg);
+  }
+
+  .toast {
+    position: fixed;
+    top: 76px;
+    right: 20px;
+    background: #065f46;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 80;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.18s, transform 0.18s;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <h1>NABH 6th Edition Explorer <span class="edition-pill" id="editionPill">Jan 2025 · 245 Items</span></h1>
+      <p id="headerSub">Browse, search, select Registers (139), Checklists &amp; Audits (51), Core KPIs (32), Specialty KPIs (18) &amp; Operational Metrics (5), plus Chapter Assessor Guide.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="btnSampleRef" title="View Official Monthly Sample Size Table">Sample Size Table</button>
+      <button class="btn btn-primary" id="btnOpenModal" disabled>Review &amp; Copy Selected (<span id="hdrSelCount">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tabs" id="categoryTabs" aria-label="Categories"></nav>
+
+  <section class="controls-card">
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search registers, checklists, KPIs, formulas, chapters, assessor points (press /)"
+          autocomplete="off"
+        />
+        <button class="search-clear" id="btnClearSearch" type="button">Clear</button>
+      </div>
+
+      <select id="groupFilter" class="select-input" aria-label="Filter by Department or Specialty">
+        <option value="ALL">All Departments / Groups</option>
+      </select>
+
+      <select id="chapterFilter" class="select-input" aria-label="Filter by NABH Chapter">
+        <option value="ALL">All NABH Chapters</option>
+      </select>
+
+      <button class="btn btn-toggle btn-new-toggle" id="btnNewOnly" type="button">Newly Added (16)</button>
+      <button class="btn btn-toggle" id="btnSelectedOnly" type="button">Selected Only (0)</button>
+    </div>
+
+    <div class="toolbar-row" id="toolbarRow">
+      <div class="result-summary" id="resultSummary">Showing 0 items</div>
+      <div class="bulk-actions">
+        <button class="btn btn-sm" id="btnResetShortlist" type="button" title="Restore your 79-item preset shortlist">Reset to My 79 Shortlist</button>
+        <button class="btn btn-sm" id="btnSelectVisible" type="button">Select All Visible</button>
+        <button class="btn btn-sm" id="btnDeselectVisible" type="button">Deselect Visible</button>
+        <button class="btn btn-sm btn-danger" id="btnClearAllSel" type="button">Clear Selection</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="items-list" id="itemsList"></section>
+
+  <section class="sample-box" id="sampleSizeSection" style="display:none;">
+    <h2>Official Monthly Sample Size Calculation Table (NABH 6th Ed., Book p. 230)</h2>
+    <p>Applies whenever an indicator or audit specifies <strong>Sampling: Yes</strong> (e.g., Initial Assessment Time, Diagnostics Safety Precautions, Medication Errors, WHO Safe Surgery Audit, Hand Hygiene, Prescription Audit). Base = average monthly volume of the preceding 3 months; collect continuously across the month.</p>
+    <div class="calc-row">
+      <label for="popInput"><strong>Quick Lookup — 3-Month Avg Volume:</strong></label>
+      <input type="number" id="popInput" min="1" placeholder="e.g. 350" />
+      <span class="calc-output" id="calcOutput">Enter a monthly volume to see the nearest bracket sample size.</span>
+    </div>
+    <table class="sample-table" id="sampleTable">
+      <thead>
+        <tr>
+          <th>Screening Population (3-Month Avg Base)</th>
+          <th>Minimum Monthly Sample Size</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<div class="selection-bar" id="selectionBar">
+  <div class="selection-bar-inner">
+    <div class="sel-summary" id="barSummary"><strong>0</strong> items selected</div>
+    <div class="sel-bar-actions">
+      <button class="btn btn-sm btn-bar-ghost" id="btnBarClear" type="button">Clear</button>
+      <button class="btn btn-sm btn-bar-ghost" id="btnBarReview" type="button">Preview &amp; Formats</button>
+      <button class="btn btn-sm btn-primary" id="btnQuickCopy" type="button">Copy for Chat</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Selected Items — Review &amp; Copy (<span id="modalCount">0</span>)</h2>
+      <button class="btn btn-sm" id="btnCloseModal" type="button">Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="selected-chips-panel">
+        <h3>Selected Items (click &times; to remove)</h3>
+        <div id="selectedChips"></div>
+      </div>
+      <div>
+        <div class="format-tabs" id="formatTabs">
+          <button class="format-tab active" data-fmt="chat" type="button">Paste in Chat (Grouped)</button>
+          <button class="format-tab" data-fmt="md_table" type="button">Markdown Tables</button>
+          <button class="format-tab" data-fmt="tsv" type="button">Excel / Sheets (TSV)</button>
+          <button class="format-tab" data-fmt="names" type="button">Compact Names Only</button>
+        </div>
+        <textarea class="preview-textarea" id="previewText" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm" id="btnDownloadMd" type="button">Download .md</button>
+        <button class="btn btn-sm" id="btnDownloadCsv" type="button">Download .csv</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-danger" id="btnModalClear" type="button">Clear All</button>
+        <button class="btn btn-primary" id="btnModalCopy" type="button">Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"items": [{"id": "REG-001", "type": "register", "typeLabel": "Register", "sno": 1, "name": "OPD Registration Log / EMR Audit", "group": "Dept 1: Registration, Admission & Billing / Front Office", "stdRef": "AAC.1, AAC.2", "chapters": ["AAC"], "details": "Continuous; unique hospital ID (UHID) generated at first contact, verified demographics", "isNew": false}, {"id": "REG-002", "type": "register", "typeLabel": "Register", "sno": 2, "name": "IPD Admission Register", "group": "Dept 1: Registration, Admission & Billing / Front Office", "stdRef": "AAC.1, AAC.2", "chapters": ["AAC"], "details": "Continuous; complete demographic details, admitting doctor authorization, bed allotment", "isNew": false}, {"id": "REG-003", "type": "register", "typeLabel": "Register", "sno": 3, "name": "Transfer-In / Transfer-Out & Referral Register", "group": "Dept 1: Registration, Admission & Billing / Front Office", "stdRef": "AAC.3", "chapters": ["AAC"], "details": "Per transfer; inter-hospital transfer SOP, clinical transfer form/notes, trained escort & equipment check, receiving facility acknowledgements", "isNew": false}, {"id": "REG-004", "type": "register", "typeLabel": "Register", "sno": 4, "name": "Unidentified / Unconscious / Abandoned Patient Register", "group": "Dept 1: Registration, Admission & Billing / Front Office", "stdRef": "AAC.1, AAC.2", "chapters": ["AAC"], "details": "Per event; police intimation, identification marks, belongings inventory", "isNew": false}, {"id": "REG-005", "type": "register", "typeLabel": "Register", "sno": 5, "name": "General Consent & Cost Estimate Record File", "group": "Dept 1: Registration, Admission & Billing / Front Office", "stdRef": "AAC.2.a, PRE.6", "chapters": ["AAC", "PRE"], "details": "Per admission; signed general consent and documented realistic cost estimates / change-in-plan updates", "isNew": false}, {"id": "REG-006", "type": "register", "typeLabel": "Register", "sno": 6, "name": "Patient Grievance / Complaint Register (with ATR)", "group": "Dept 2: Patient Rights, Advocacy & Grievance Redressal", "stdRef": "PRE.7", "chapters": ["PRE"], "details": "Per complaint; designated grievance officer, resolution SLA within 7 days, Action Taken Report (ATR) & monthly management report", "isNew": false}, {"id": "REG-007", "type": "register", "typeLabel": "Register", "sno": 7, "name": "Patient Feedback Register & Monthly Analysis Log", "group": "Dept 2: Patient Rights, Advocacy & Grievance Redressal", "stdRef": "PRE.7", "chapters": ["PRE"], "details": "Continuous (OPD & IPD forms); monthly analysis summaries and CAPA", "isNew": false}, {"id": "REG-008", "type": "register", "typeLabel": "Register", "sno": 8, "name": "Patient Rights & Responsibilities Acknowledgement Records", "group": "Dept 2: Patient Rights, Advocacy & Grievance Redressal", "stdRef": "PRE.1", "chapters": ["PRE"], "details": "Per IPD/OPD intake; signed acknowledgement in sample medical records", "isNew": false}, {"id": "REG-009", "type": "register", "typeLabel": "Register", "sno": 9, "name": "Patient & Family Education Record / Log", "group": "Dept 2: Patient Rights, Advocacy & Grievance Redressal", "stdRef": "PRE.5", "chapters": ["PRE"], "details": "Per admission; documented patient/family education covering diagnosis, medications, diet, and follow-up", "isNew": true}, {"id": "REG-010", "type": "register", "typeLabel": "Register", "sno": 10, "name": "OPD Attendance Register / EMR Consultation Logs", "group": "Dept 3: Outpatient Department (OPD)", "stdRef": "AAC.4", "chapters": ["AAC"], "details": "Continuous; arrival time and consultant start time (feeds KPI #22)", "isNew": false}, {"id": "REG-011", "type": "register", "typeLabel": "Register", "sno": 11, "name": "OPD Prescription Audit Files & Compliance Reports", "group": "Dept 3: Outpatient Department (OPD)", "stdRef": "AAC.4, MOM.5, PSQ.3d", "chapters": ["AAC", "MOM", "PSQ"], "details": "Monthly; rational prescribing review and doctor feedback (feeds KPI #32)", "isNew": false}, {"id": "REG-012", "type": "register", "typeLabel": "Register", "sno": 12, "name": "OPD Incident / Patient Fall Reporting Register", "group": "Dept 3: Outpatient Department (OPD)", "stdRef": "AAC.4, PSQ.7", "chapters": ["AAC", "PSQ"], "details": "Per event; falls, syncope, or adverse events in OPD", "isNew": false}, {"id": "REG-013", "type": "register", "typeLabel": "Register", "sno": 13, "name": "Preventive & Promotive Health Services Log", "group": "Dept 3: Outpatient Department (OPD)", "stdRef": "AAC.11", "chapters": ["AAC"], "details": "Per activity; screening camps, immunization, patient/community education records", "isNew": false}, {"id": "REG-014", "type": "register", "typeLabel": "Register", "sno": 14, "name": "Day Care & Endoscopy Procedure Register", "group": "Dept 4: Day Care & Endoscopy / Minor Procedure Unit", "stdRef": "COP.7", "chapters": ["COP"], "details": "Per procedure; UHID, procedure, operator, sedation details", "isNew": false}, {"id": "REG-015", "type": "register", "typeLabel": "Register", "sno": 15, "name": "Endoscope High-Level Disinfection (HLD) Logbook", "group": "Dept 4: Day Care & Endoscopy / Minor Procedure Unit", "stdRef": "COP.7, IPC.7", "chapters": ["COP", "IPC"], "details": "Per cycle; leak test, contact time, disinfectant MEC test strip verification", "isNew": false}, {"id": "REG-016", "type": "register", "typeLabel": "Register", "sno": 16, "name": "Procedural Sedation & Recovery Monitoring Log", "group": "Dept 4: Day Care & Endoscopy / Minor Procedure Unit", "stdRef": "COP.7, COP.13", "chapters": ["COP"], "details": "Per procedure; pre-procedure NPO/allergy, vitals, Modified Aldrete Score (≥ 9)", "isNew": false}, {"id": "REG-017", "type": "register", "typeLabel": "Register", "sno": 17, "name": "Day Care Discharge & Post-Procedure Follow-Up Register", "group": "Dept 4: Day Care & Endoscopy / Minor Procedure Unit", "stdRef": "COP.7", "chapters": ["COP"], "details": "Per discharge; written instructions, emergency helpline, adult escort verification", "isNew": false}, {"id": "REG-018", "type": "register", "typeLabel": "Register", "sno": 18, "name": "Emergency / Casualty Register", "group": "Dept 5: Emergency Services & Casualty", "stdRef": "COP.2, PSQ.3a", "chapters": ["COP", "PSQ"], "details": "Continuous; documented 5-level triage protocol, trained triage nurses, arrival/triage timestamps, color code, diagnosis, disposition, 72-hr return flag", "isNew": false}, {"id": "REG-019", "type": "register", "typeLabel": "Register", "sno": 19, "name": "Medico-Legal Case (MLC) Register", "group": "Dept 5: Emergency Services & Casualty", "stdRef": "COP.2", "chapters": ["COP"], "details": "Per MLC; police intimation slips, chain of custody, wound certificate copies", "isNew": false}, {"id": "REG-020", "type": "register", "typeLabel": "Register", "sno": 20, "name": "Code Blue Register", "group": "Dept 5: Emergency Services & Casualty", "stdRef": "COP.5", "chapters": ["COP"], "details": "Per event; activation time, team response time, resuscitation outcome, post-event debrief", "isNew": false}, {"id": "REG-021", "type": "register", "typeLabel": "Register", "sno": 21, "name": "Brought Dead on Arrival (BDOA) / Emergency Death Register", "group": "Dept 5: Emergency Services & Casualty", "stdRef": "COP.2", "chapters": ["COP"], "details": "Per event; death notification records, cause of death, police/MLC formalities if applicable", "isNew": false}, {"id": "REG-022", "type": "register", "typeLabel": "Register", "sno": 22, "name": "Emergency Crash Cart & Defibrillator Test Logbook", "group": "Dept 5: Emergency Services & Casualty", "stdRef": "COP.2, COP.5", "chapters": ["COP"], "details": "Daily / per shift; seal integrity, drug expiry, defibrillator shock/battery check", "isNew": false}, {"id": "REG-023", "type": "register", "typeLabel": "Register", "sno": 23, "name": "Ambulance Trip Log Book", "group": "Dept 6: Ambulance & Patient Transport Services", "stdRef": "COP.3", "chapters": ["COP"], "details": "Per trip; date, patient name, origin/destination, departure/arrival times, EMT name, handover", "isNew": false}, {"id": "REG-024", "type": "register", "typeLabel": "Register", "sno": 24, "name": "Ambulance Daily Mechanical, Equipment & Drug Log", "group": "Dept 6: Ambulance & Patient Transport Services", "stdRef": "COP.3", "chapters": ["COP"], "details": "Daily; vehicle readiness, oxygen pressure, suction, monitor/defib, sealed drug kit expiry", "isNew": false}, {"id": "REG-025", "type": "register", "typeLabel": "Register", "sno": 25, "name": "Ambulance Statutory & Outsourced MoU File", "group": "Dept 6: Ambulance & Patient Transport Services", "stdRef": "COP.3", "chapters": ["COP"], "details": "Ongoing; RC, fitness, insurance, PUC, commercial driving licences, SLA MoU", "isNew": false}, {"id": "REG-026", "type": "register", "typeLabel": "Register", "sno": 26, "name": "Ward Admission / Bed Census Register", "group": "Dept 7: Inpatient Department (IPD / General Wards)", "stdRef": "AAC.10", "chapters": ["AAC"], "details": "Daily / continuous; bed occupancy, transfers, discharges (feeds KPI #21, #12, #28, #30 denominators)", "isNew": false}, {"id": "REG-027", "type": "register", "typeLabel": "Register", "sno": 27, "name": "LAMA / DAMA Register & Signed Refusal Forms", "group": "Dept 7: Inpatient Department (IPD / General Wards)", "stdRef": "AAC.12.c", "chapters": ["AAC"], "details": "Per event; counselling documentation and signed refusal of medical advice", "isNew": false}, {"id": "REG-028", "type": "register", "typeLabel": "Register", "sno": 28, "name": "Discharge Summary & Domiciliary Care Register", "group": "Dept 7: Inpatient Department (IPD / General Wards)", "stdRef": "AAC.12, AAC.13", "chapters": ["AAC"], "details": "Per discharge; standardized template completed within 24 hours, copy given to patient, exit time (KPI #24), home-care guidance", "isNew": false}, {"id": "REG-029", "type": "register", "typeLabel": "Register", "sno": 29, "name": "Doctor Order Sheets, TPR & Intake-Output Charts", "group": "Dept 7: Inpatient Department (IPD / General Wards)", "stdRef": "AAC.10, IMS.4", "chapters": ["AAC", "IMS"], "details": "Continuous per patient; dated, timed, signed orders with reg. no.", "isNew": false}, {"id": "REG-030", "type": "register", "typeLabel": "Register", "sno": 30, "name": "Initial Assessment & Re-Assessment Timeframe Compliance Log", "group": "Dept 7: Inpatient Department (IPD / General Wards)", "stdRef": "AAC.4, AAC.5", "chapters": ["AAC"], "details": "Continuous; structured nursing & medical initial assessments (ER ≤ 30 min, OPD ≤ 1 hr, IPD ≤ 24 hrs) and re-assessment schedules (ICU hourly, ward 4-hourly)", "isNew": true}, {"id": "REG-031", "type": "register", "typeLabel": "Register", "sno": 31, "name": "Nursing Duty Roster & Shift Nurse-Patient Ratio Log", "group": "Dept 8: Nursing Administration & Ward Clinical Protocols", "stdRef": "COP.6, PSQ.3c", "chapters": ["COP", "PSQ"], "details": "Every shift; documented unit ratios (e.g., general ward 1:6, ICU 1:1–1:2) & actual staffing vs occupied beds (excludes in-charge; feeds KPI #21)", "isNew": false}, {"id": "REG-032", "type": "register", "typeLabel": "Register", "sno": 32, "name": "Restraint Monitoring Flow Sheets / Register", "group": "Dept 8: Nursing Administration & Ward Clinical Protocols", "stdRef": "COP.1, COP.16", "chapters": ["COP"], "details": "Per restrained patient; doctor order, 2-hourly limb/circulation/skin checks", "isNew": false}, {"id": "REG-033", "type": "register", "typeLabel": "Register", "sno": 33, "name": "Pain Assessment & Post-Analgesic Reassessment Log", "group": "Dept 8: Nursing Administration & Ward Clinical Protocols", "stdRef": "COP.1, COP.17", "chapters": ["COP"], "details": "Per shift & post-intervention; standardized pain scale score", "isNew": false}, {"id": "REG-034", "type": "register", "typeLabel": "Register", "sno": 34, "name": "Fall Risk, Pressure Ulcer & Nursing Incident Register", "group": "Dept 8: Nursing Administration & Ward Clinical Protocols", "stdRef": "COP.1, PSQ.3a/3d", "chapters": ["COP", "PSQ"], "details": "Per admission/shift/event; Morse & Humpty Dumpty fall risk scales, Braden/EPUAP-NPUAP staging, infiltration/errors", "isNew": false}, {"id": "REG-035", "type": "register", "typeLabel": "Register", "sno": 35, "name": "ICU Admission & Discharge Register", "group": "Dept 9: Intensive Care Units (ICU / HDU)", "stdRef": "COP.9, PSQ.3a", "chapters": ["COP", "PSQ"], "details": "Continuous; APACHE/SOFA/SAPS/MPM predicted mortality (KPI #9) & 48-hr ICU return (KPI #10)", "isNew": false}, {"id": "REG-036", "type": "register", "typeLabel": "Register", "sno": 36, "name": "24-Hour ICU Nursing Flow Sheets", "group": "Dept 9: Intensive Care Units (ICU / HDU)", "stdRef": "COP.9", "chapters": ["COP"], "details": "Hourly; vitals, ventilator settings, invasive lines, I/O, nutrition, end-of-life care", "isNew": false}, {"id": "REG-037", "type": "register", "typeLabel": "Register", "sno": 37, "name": "ICU Family Counseling Register / Notes", "group": "Dept 9: Intensive Care Units (ICU / HDU)", "stdRef": "COP.9.g", "chapters": ["COP"], "details": "At defined intervals; signed by doctor and relative (and/or video counselling log)", "isNew": false}, {"id": "REG-038", "type": "register", "typeLabel": "Register", "sno": 38, "name": "ICU Device-Days & Sepsis Hour-1 Bundle Register", "group": "Dept 9: Intensive Care Units (ICU / HDU)", "stdRef": "COP.9, IPC.6, PSQ.3a/3b", "chapters": ["COP", "IPC", "PSQ"], "details": "Daily; ventilator-days, central line-days, urinary catheter-days, Hour-1 sepsis bundle compliance", "isNew": false}, {"id": "REG-039", "type": "register", "typeLabel": "Register", "sno": 39, "name": "Delivery / Labour Room Register", "group": "Dept 10: Obstetrics & Labour Room", "stdRef": "COP.10", "chapters": ["COP"], "details": "Per delivery; maternal details, mode of delivery, baby weight, gender, APGAR, spontaneous perineal tears", "isNew": false}, {"id": "REG-040", "type": "register", "typeLabel": "Register", "sno": 40, "name": "Birth Notification & Still-Birth / Perinatal Death Registers", "group": "Dept 10: Obstetrics & Labour Room", "stdRef": "COP.10", "chapters": ["COP"], "details": "Per birth/event; dual baby ID band verification, statutory municipal birth/death reporting", "isNew": false}, {"id": "REG-041", "type": "register", "typeLabel": "Register", "sno": 41, "name": "Partograph & Antenatal Nutritional/Risk Records", "group": "Dept 10: Obstetrics & Labour Room", "stdRef": "COP.10", "chapters": ["COP"], "details": "Per labouring patient; active labour progression, PPH surveillance, birth companion log", "isNew": false}, {"id": "REG-042", "type": "register", "typeLabel": "Register", "sno": 42, "name": "MTP Register & ART Compliance Records (if in scope)", "group": "Dept 10: Obstetrics & Labour Room", "stdRef": "COP.10.k", "chapters": ["COP"], "details": "Per procedure; statutory MTP forms/consents and ART Act compliance records", "isNew": false}, {"id": "REG-043", "type": "register", "typeLabel": "Register", "sno": 43, "name": "NICU / Paediatric Admission Register", "group": "Dept 11: Paediatrics & Neonatal Care (NICU)", "stdRef": "COP.11", "chapters": ["COP"], "details": "Continuous; gestational/birth details, bronchiolitis (<24m) appropriateness tracking", "isNew": false}, {"id": "REG-044", "type": "register", "typeLabel": "Register", "sno": 44, "name": "Paediatric Immunisation Register & Growth Charts", "group": "Dept 11: Paediatrics & Neonatal Care (NICU)", "stdRef": "COP.11", "chapters": ["COP"], "details": "Per child; national immunisation schedule, growth & developmental milestones", "isNew": false}, {"id": "REG-045", "type": "register", "typeLabel": "Register", "sno": 45, "name": "Phototherapy & Radiant Warmer Monitoring Logs", "group": "Dept 11: Paediatrics & Neonatal Care (NICU)", "stdRef": "COP.11", "chapters": ["COP"], "details": "Per use / shift; irradiance checks, skin probe calibration, baby temperature", "isNew": false}, {"id": "REG-046", "type": "register", "typeLabel": "Register", "sno": 46, "name": "Anaesthesia Register", "group": "Dept 12: Anaesthesia Services & Procedural Sedation", "stdRef": "COP.13", "chapters": ["COP"], "details": "Per case; patient, surgery, anaesthetist, technique, drugs, intra/post-op adverse events", "isNew": false}, {"id": "REG-047", "type": "register", "typeLabel": "Register", "sno": 47, "name": "PAC, Pre-Induction Reassessment & Intra-Op Chart", "group": "Dept 12: Anaesthesia Services & Procedural Sedation", "stdRef": "COP.13", "chapters": ["COP"], "details": "Per surgery; PAC form with ASA classification, separate anaesthesia consent, pre-induction note, 5-min vitals/EtCO2/temp chart, PACU Aldrete log", "isNew": false}, {"id": "REG-048", "type": "register", "typeLabel": "Register", "sno": 48, "name": "Operating Theatre (OT) Register", "group": "Dept 13: Operating Theatre Complex (OT)", "stdRef": "COP.14, PSQ.3a/3c", "chapters": ["COP", "PSQ"], "details": "Per surgery; surgeon, scrub nurse, sponge/instrument/needle counts, rescheduling, unplanned returns", "isNew": false}, {"id": "REG-049", "type": "register", "typeLabel": "Register", "sno": 49, "name": "OT Temperature & Relative Humidity Log", "group": "Dept 13: Operating Theatre Complex (OT)", "stdRef": "COP.14, IPC.4", "chapters": ["COP", "IPC"], "details": "Daily; Temp 20°C–24°C, RH 40%–60%, positive pressure differential", "isNew": false}, {"id": "REG-050", "type": "register", "typeLabel": "Register", "sno": 50, "name": "OT Swab Culture & Air Quality Surveillance Register", "group": "Dept 13: Operating Theatre Complex (OT)", "stdRef": "COP.14, IPC.6", "chapters": ["COP", "IPC"], "details": "Scheduled / post-fumigation; settle plate, air particle/HEPA validation, surface swab cultures", "isNew": false}, {"id": "REG-051", "type": "register", "typeLabel": "Register", "sno": 51, "name": "Histopathology Tissue Specimen Dispatch Register", "group": "Dept 13: Operating Theatre Complex (OT)", "stdRef": "COP.14", "chapters": ["COP"], "details": "Per specimen; patient UHID, tissue sent, requisition & lab receipt acknowledgement", "isNew": false}, {"id": "REG-052", "type": "register", "typeLabel": "Register", "sno": 52, "name": "Master Implantable Prosthesis & Medical Device Logbook", "group": "Dept 13: Operating Theatre Complex (OT)", "stdRef": "MOM.10.e, COP.14", "chapters": ["COP", "MOM"], "details": "Per implant; manufacturer, batch sticker, expiry, UHID, surgeon (linked to patient file & recall log)", "isNew": false}, {"id": "REG-053", "type": "register", "typeLabel": "Register", "sno": 53, "name": "Autoclave / ETO Sterilizer Cycle Logbook", "group": "Dept 14: Central Sterile Supply Department (CSSD)", "stdRef": "IPC.7", "chapters": ["IPC"], "details": "Per cycle; physical printout strips, load contents, chemical indicator Class 4/5/6, operator code", "isNew": false}, {"id": "REG-054", "type": "register", "typeLabel": "Register", "sno": 54, "name": "Daily Bowie-Dick Test Logbook", "group": "Dept 14: Central Sterile Supply Department (CSSD)", "stdRef": "IPC.7", "chapters": ["IPC"], "details": "Daily (before first pre-vacuum steam load); retained physical Bowie-Dick test sheets", "isNew": false}, {"id": "REG-055", "type": "register", "typeLabel": "Register", "sno": 55, "name": "Biological Indicator (BI) Incubation & Result Register", "group": "Dept 14: Central Sterile Supply Department (CSSD)", "stdRef": "IPC.7", "chapters": ["IPC"], "details": "Weekly (and daily/every load for implants); Geobacillus stearothermophilus test & control results", "isNew": false}, {"id": "REG-056", "type": "register", "typeLabel": "Register", "sno": 56, "name": "CSSD Pack Issue & Return Register", "group": "Dept 14: Central Sterile Supply Department (CSSD)", "stdRef": "IPC.7", "chapters": ["IPC"], "details": "Continuous; tracking sterile sets issued to and returned from OT, ER, ICU, wards", "isNew": false}, {"id": "REG-057", "type": "register", "typeLabel": "Register", "sno": 57, "name": "Sterilization Failure Recall Register & Mock Drill Log", "group": "Dept 14: Central Sterile Supply Department (CSSD)", "stdRef": "IPC.7.e", "chapters": ["IPC"], "details": "Per failure / annual mock drill; batch traceability, quarantine, mock recall timing & CAPA", "isNew": false}, {"id": "REG-058", "type": "register", "typeLabel": "Register", "sno": 58, "name": "Blood Storage Refrigerator Temperature Log (2°C–6°C)", "group": "Dept 15: Blood Bank & Transfusion Services", "stdRef": "COP.8", "chapters": ["COP"], "details": "Continuous / digital alarm log; 2°C–6°C verification, UPS/DG backup log", "isNew": false}, {"id": "REG-059", "type": "register", "typeLabel": "Register", "sno": 59, "name": "Blood Requisition, Issue, Receipt & Return Register", "group": "Dept 15: Blood Bank & Transfusion Services", "stdRef": "COP.8, PSQ.3c", "chapters": ["COP", "PSQ"], "details": "Per unit; bag no., blood group, source, expiry, request-to-available TAT (KPI #20), 30-min unused return", "isNew": false}, {"id": "REG-060", "type": "register", "typeLabel": "Register", "sno": 60, "name": "Blood Transfusion Monitoring & Reaction Register", "group": "Dept 15: Blood Bank & Transfusion Services", "stdRef": "COP.8, PSQ.3a", "chapters": ["COP", "PSQ"], "details": "Per transfusion / reaction; vitals (pre, 15 min, hourly, post), reaction workup & BTC review (KPI #8)", "isNew": false}, {"id": "REG-061", "type": "register", "typeLabel": "Register", "sno": 61, "name": "Sample Receipt, Barcode & Sample Rejection Register", "group": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "stdRef": "AAC.6", "chapters": ["AAC"], "details": "Continuous; timestamp, rejection reason (hemolyzed, QNS, mislabeled), redraw notification", "isNew": false}, {"id": "REG-062", "type": "register", "typeLabel": "Register", "sno": 62, "name": "Critical Value Communication & Read-Back Register", "group": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "stdRef": "AAC.6", "chapters": ["AAC"], "details": "Per critical value; UHID, test, value, notified clinician, exact time, read-back confirmation", "isNew": false}, {"id": "REG-063", "type": "register", "typeLabel": "Register", "sno": 63, "name": "Daily IQC Logbooks (Levey-Jennings) & EQAS File", "group": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "stdRef": "AAC.7.a, AAC.7.c", "chapters": ["AAC"], "details": "Daily IQC (2SD/3SD Westgard action) & periodic EQAS / inter-lab comparison reports", "isNew": false}, {"id": "REG-064", "type": "register", "typeLabel": "Register", "sno": 64, "name": "Outsourced Referral Test Register", "group": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "stdRef": "AAC.6", "chapters": ["AAC"], "details": "Per sample; dispatch timestamp, NABL referral lab, report receipt timestamp", "isNew": false}, {"id": "REG-065", "type": "register", "typeLabel": "Register", "sno": 65, "name": "POCT Quality Control & Clinical Intervention Log", "group": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "stdRef": "AAC.7.a, PSQ.3a", "chapters": ["AAC", "PSQ"], "details": "Daily QC / per test; blood gases, glucometers, troponin, documented clinical interventions", "isNew": false}, {"id": "REG-066", "type": "register", "typeLabel": "Register", "sno": 66, "name": "Lab Reporting Error & Report Recall/Amendment Register", "group": "Dept 16: Laboratory Medicine & Diagnostic Pathology", "stdRef": "AAC.6.i, PSQ.3a", "chapters": ["AAC", "PSQ"], "details": "Per error; post-release amendments & transcription errors (feeds KPI #2)", "isNew": false}, {"id": "REG-067", "type": "register", "typeLabel": "Register", "sno": 67, "name": "Imaging Investigation & Critical Findings Alert Register", "group": "Dept 17: Radiology & Diagnostic Imaging Services", "stdRef": "AAC.8", "chapters": ["AAC"], "details": "Continuous; UHID, modality, radiographer, arrival-to-test time (KPI #23), critical alerts", "isNew": false}, {"id": "REG-068", "type": "register", "typeLabel": "Register", "sno": 68, "name": "Quarterly TLD Badge Radiation Dose & Replacement Register", "group": "Dept 17: Radiology & Diagnostic Imaging Services", "stdRef": "AAC.9", "chapters": ["AAC"], "details": "Quarterly; radiation worker dose records, AERB limits, badge exchange", "isNew": false}, {"id": "REG-069", "type": "register", "typeLabel": "Register", "sno": 69, "name": "Annual Lead Apron Integrity Test Register", "group": "Dept 17: Radiology & Diagnostic Imaging Services", "stdRef": "AAC.9", "chapters": ["AAC"], "details": "Annual; physical & fluoroscopic/radiographic crack check of aprons, thyroid/gonadal shields", "isNew": false}, {"id": "REG-070", "type": "register", "typeLabel": "Register", "sno": 70, "name": "Contrast Reaction, Extravasation & Reporting Error Register", "group": "Dept 17: Radiology & Diagnostic Imaging Services", "stdRef": "AAC.8.h, AAC.9, PSQ.3a", "chapters": ["AAC", "PSQ"], "details": "Per event; IV contrast extravasation (Specialty KPI #16), adverse reactions, report amendments (KPI #2)", "isNew": false}, {"id": "REG-071", "type": "register", "typeLabel": "Register", "sno": 71, "name": "Pharmacy Purchase, Stock Ledger & Batch Inventory (FIFO/FEFO)", "group": "Dept 18: Pharmacy Services & Central Medical Stores", "stdRef": "MOM.1, MOM.3", "chapters": ["MOM"], "details": "Continuous; batch number, expiry, stock balance, LASA & High-Alert segregation", "isNew": false}, {"id": "REG-072", "type": "register", "typeLabel": "Register", "sno": 72, "name": "Near-Expiry (3–6 Months) & Expired Drug Return Register", "group": "Dept 18: Pharmacy Services & Central Medical Stores", "stdRef": "MOM.3", "chapters": ["MOM"], "details": "Monthly / ongoing; near-expiry alerts, vendor return notes, destruction logs", "isNew": false}, {"id": "REG-073", "type": "register", "typeLabel": "Register", "sno": 73, "name": "Emergency Medications Stock-Out Register", "group": "Dept 18: Pharmacy Services & Central Medical Stores", "stdRef": "MOM.3, PSQ.3c", "chapters": ["MOM", "PSQ"], "details": "Per instance; pharmacy, central stores, and wards (mandatory for KPI #26)", "isNew": false}, {"id": "REG-074", "type": "register", "typeLabel": "Register", "sno": 74, "name": "Pharmacy Room (<25°C) & Refrigerator (2°C–8°C) Temp Logs", "group": "Dept 18: Pharmacy Services & Central Medical Stores", "stdRef": "MOM.3", "chapters": ["MOM"], "details": "Twice daily; room temp/humidity and pharmaceutical refrigerator cold-chain logs", "isNew": false}, {"id": "REG-075", "type": "register", "typeLabel": "Register", "sno": 75, "name": "Drug Recall Logbook & Quarantine Register", "group": "Dept 18: Pharmacy Services & Central Medical Stores", "stdRef": "MOM.6.b", "chapters": ["MOM"], "details": "Per recall notice; supplier alerts, quarantined stock, batch retrieval records", "isNew": false}, {"id": "REG-076", "type": "register", "typeLabel": "Register", "sno": 76, "name": "Hospital Drug Formulary & P&T Committee Minutes", "group": "Dept 18: Pharmacy Services & Central Medical Stores", "stdRef": "MOM.2", "chapters": ["MOM"], "details": "Annual review / ongoing; P&T approved formulary accessible to prescribers, high-alert red-labelled storage + double-check, LASA Tall Man Lettering & separate bays", "isNew": false}, {"id": "REG-077", "type": "register", "typeLabel": "Register", "sno": 77, "name": "Monthly Medication Expiry Check Register (All Locations & Ward Satellites)", "group": "Dept 18: Pharmacy Services & Central Medical Stores", "stdRef": "MOM.3", "chapters": ["MOM"], "details": "Monthly; expiry inspection records across central pharmacy, sub-stores & all ward satellite pharmacies", "isNew": true}, {"id": "REG-078", "type": "register", "typeLabel": "Register", "sno": 78, "name": "Medication Administration Record (MAR)", "group": "Dept 19: Medication in Clinical Areas & Wards", "stdRef": "MOM.7, MOM.8", "chapters": ["MOM"], "details": "Per dose; date, time, dose, route, nurse signature, high-alert drug effect monitoring", "isNew": false}, {"id": "REG-079", "type": "register", "typeLabel": "Register", "sno": 79, "name": "Narcotic & Psychotropic Drugs (NDPS) Register", "group": "Dept 19: Medication in Clinical Areas & Wards", "stdRef": "MOM.3, MOM.4", "chapters": ["MOM"], "details": "Per dose; NDPS Act compliant, dual-lock storage, daily reconciliation, UHID/prescriber/nurse sign, empty ampoule check", "isNew": false}, {"id": "REG-080", "type": "register", "typeLabel": "Register", "sno": 80, "name": "Ward Drug Refrigerator (2°C–8°C) & Crash Cart Log", "group": "Dept 19: Medication in Clinical Areas & Wards", "stdRef": "MOM.3, MOM.4", "chapters": ["MOM"], "details": "Twice daily / daily; no food/specimens, multi-dose vial open/expiry dates, crash cart seal & replenishment", "isNew": false}, {"id": "REG-081", "type": "register", "typeLabel": "Register", "sno": 81, "name": "Verbal Order Register", "group": "Dept 19: Medication in Clinical Areas & Wards", "stdRef": "MOM.4, IMS.4", "chapters": ["MOM", "IMS"], "details": "Per order; immediate read-back log and prescribing doctor countersignature within 24 hours", "isNew": false}, {"id": "REG-082", "type": "register", "typeLabel": "Register", "sno": 82, "name": "Medication Error, Near-Miss & ADR (VigiFlow) Register", "group": "Dept 19: Medication in Clinical Areas & Wards", "stdRef": "MOM.9, PSQ.3a", "chapters": ["MOM", "PSQ"], "details": "Per event; NCC-MERP grading, PvPI VigiFlow ADR reporting (feeds KPI #4 & #5)", "isNew": false}, {"id": "REG-083", "type": "register", "typeLabel": "Register", "sno": 83, "name": "HAI Surveillance Registers (CAUTI, VAP, CLABSI, SSI)", "group": "Dept 20: Infection Prevention & Control (IPC)", "stdRef": "IPC.6, PSQ.3a/3b", "chapters": ["IPC", "PSQ"], "details": "Daily / monthly (minimum 3 months data at assessment); CDC/NHSN criteria, NABH benchmark comparison, SSI 30- & 90-day follow-up (KPI #13–#16)", "isNew": false}, {"id": "REG-084", "type": "register", "typeLabel": "Register", "sno": 84, "name": "MDRO Surveillance Register & Hospital Antibiogram", "group": "Dept 20: Infection Prevention & Control (IPC)", "stdRef": "IPC.6.e, IPC.3", "chapters": ["IPC"], "details": "Monthly / annual; multi-drug resistant organism tracking & susceptibility trends", "isNew": false}, {"id": "REG-085", "type": "register", "typeLabel": "Register", "sno": 85, "name": "Antimicrobial Stewardship / Restricted Antibiotic Register", "group": "Dept 20: Infection Prevention & Control (IPC)", "stdRef": "IPC.3, HRM.5.f", "chapters": ["IPC", "HRM"], "details": "Per restricted prescription; justification, ID/ICO approval, prophylactic antibiotic audit (KPI #18)", "isNew": false}, {"id": "REG-086", "type": "register", "typeLabel": "Register", "sno": 86, "name": "Hand Hygiene Observational Audit Register", "group": "Dept 20: Infection Prevention & Control (IPC)", "stdRef": "IPC.6.d, PSQ.3b", "chapters": ["IPC", "PSQ"], "details": "Monthly (≥ 200 opportunities); WHO 5 Moments across cadres, target compliance ≥ 80%, monthly dept-wise reports displayed (KPI #17)", "isNew": false}, {"id": "REG-087", "type": "register", "typeLabel": "Register", "sno": 87, "name": "Needle-Stick Injury (NSI) & PEP Register", "group": "Dept 20: Infection Prevention & Control (IPC)", "stdRef": "IPC.8, PSQ.3d", "chapters": ["IPC", "PSQ"], "details": "Per exposure; incident details, source testing, PEP within 2 hrs, YTD cumulative rate (KPI #30)", "isNew": false}, {"id": "REG-088", "type": "register", "typeLabel": "Register", "sno": 88, "name": "HICC Monthly Meeting Minutes & ATR Register", "group": "Dept 20: Infection Prevention & Control (IPC)", "stdRef": "IPC.1", "chapters": ["IPC"], "details": "Monthly / quarterly; committee formation order, annual IPC plan with budget, surveillance review, housekeeping/laundry monitoring", "isNew": false}, {"id": "REG-089", "type": "register", "typeLabel": "Register", "sno": 89, "name": "Outbreak Identification, Response & Public Health Reporting Register", "group": "Dept 20: Infection Prevention & Control (IPC)", "stdRef": "IPC.6", "chapters": ["IPC"], "details": "Per outbreak; outbreak SOP activation, reporting to public health authorities, containment & post-outbreak RCA", "isNew": true}, {"id": "REG-090", "type": "register", "typeLabel": "Register", "sno": 90, "name": "Daily BMW Generation & CBWTF Barcoded Handover Register", "group": "Dept 21: Bio-Medical Waste (BMW) & Housekeeping", "stdRef": "IPC.4", "chapters": ["IPC"], "details": "Daily; Yellow/Red/White/Blue bag weights, barcode manifest receipts, <48-hr clearance", "isNew": false}, {"id": "REG-091", "type": "register", "typeLabel": "Register", "sno": 91, "name": "Annual BMW Return (Form IV) & Authorization Dossier", "group": "Dept 21: Bio-Medical Waste (BMW) & Housekeeping", "stdRef": "IPC.4", "chapters": ["IPC"], "details": "Annual; SPCB Form IV submission and valid BMW Rules 2016 authorization", "isNew": false}, {"id": "REG-092", "type": "register", "typeLabel": "Register", "sno": 92, "name": "Blood, Chemical & Mercury Spill Incident Register", "group": "Dept 21: Bio-Medical Waste (BMW) & Housekeeping", "stdRef": "IPC.4, FMS.2", "chapters": ["IPC", "FMS"], "details": "Per spill; spill kit usage, 1% sodium hypochlorite cleanup, CAPA", "isNew": false}, {"id": "REG-093", "type": "register", "typeLabel": "Register", "sno": 93, "name": "Housekeeping Cleaning, Disinfection & Pest Control Logs", "group": "Dept 21: Bio-Medical Waste (BMW) & Housekeeping", "stdRef": "IPC.4", "chapters": ["IPC"], "details": "Daily / scheduled; zone-wise surface sanitization, terminal cleaning, pest control service log", "isNew": false}, {"id": "REG-094", "type": "register", "typeLabel": "Register", "sno": 94, "name": "Incident, Near-Miss, Adverse & Sentinel Event Register", "group": "Dept 22: Patient Safety & Quality Improvement (PSQ)", "stdRef": "PSQ.1, PSQ.7", "chapters": ["PSQ"], "details": "Continuous; no-blame reporting, mandatory RCA within 45 days for sentinel events, action plan & staff feedback (KPI #29)", "isNew": false}, {"id": "REG-095", "type": "register", "typeLabel": "Register", "sno": 95, "name": "CAPA Master Tracker", "group": "Dept 22: Patient Safety & Quality Improvement (PSQ)", "stdRef": "PSQ.2, PSQ.7", "chapters": ["PSQ"], "details": "Continuous; open, in-progress, effectiveness review, and verified closed corrective/preventive actions", "isNew": false}, {"id": "REG-096", "type": "register", "typeLabel": "Register", "sno": 96, "name": "Clinical Audit Register & Trend Sheets", "group": "Dept 22: Patient Safety & Quality Improvement (PSQ)", "stdRef": "PSQ.5", "chapters": ["PSQ"], "details": "Minimum 2 completed clinical audits per year (+ monthly cycle audits); anonymized review, re-audit post-improvement", "isNew": false}, {"id": "REG-097", "type": "register", "typeLabel": "Register", "sno": 97, "name": "Monthly KPI Data Verification & Committee Presentation File", "group": "Dept 22: Patient Safety & Quality Improvement (PSQ)", "stdRef": "PSQ.3", "chapters": ["PSQ"], "details": "Monthly; numerator/denominator logs, 3+ month trend analysis, quality team verification, run charts", "isNew": false}, {"id": "REG-098", "type": "register", "typeLabel": "Register", "sno": 98, "name": "QI Projects, FMEA / HVA Risk & PROMs Registers", "group": "Dept 22: Patient Safety & Quality Improvement (PSQ)", "stdRef": "PSQ.1.e, PSQ.4", "chapters": ["PSQ"], "details": "Annual / per project; proactive risk analysis, QI project impact, PROMs tracking (PSQ.4.d)", "isNew": false}, {"id": "REG-099", "type": "register", "typeLabel": "Register", "sno": 99, "name": "Governing Body / Board & Apex Committee Minutes", "group": "Dept 23: Hospital Governance & Leadership (ROM)", "stdRef": "ROM.1, ROM.4", "chapters": ["ROM"], "details": "Scheduled; strategic safety goals, annual quality plan quarterly review at QIPSC, clinical governance (ROM.1.g), budget", "isNew": false}, {"id": "REG-100", "type": "register", "typeLabel": "Register", "sno": 100, "name": "Legal & Statutory Compliance Renewal Tracker", "group": "Dept 23: Hospital Governance & Leadership (ROM)", "stdRef": "ROM.2", "chapters": ["ROM"], "details": "Ongoing; master register of all licences, NOCs, registrations, MoUs & renewal dates", "isNew": false}, {"id": "REG-101", "type": "register", "typeLabel": "Register", "sno": 101, "name": "Ethical Management & Billing Dispute Log", "group": "Dept 23: Hospital Governance & Leadership (ROM)", "stdRef": "ROM.2, ROM.5", "chapters": ["ROM"], "details": "Per event; ethics committee (with external member) reviews, itemized billing disputes", "isNew": false}, {"id": "REG-102", "type": "register", "typeLabel": "Register", "sno": 102, "name": "Annual ESG / Sustainability & Energy/Water Audit Register", "group": "Dept 23: Hospital Governance & Leadership (ROM)", "stdRef": "ROM.3", "chapters": ["ROM"], "details": "Annual / monthly; electricity/water conservation, green procurement, CSR logs", "isNew": false}, {"id": "REG-103", "type": "register", "typeLabel": "Register", "sno": 103, "name": "7 Mandatory Hospital Committees Charter & Minutes Master Register", "group": "Dept 23: Hospital Governance & Leadership (ROM)", "stdRef": "ROM.1, ROM.4", "chapters": ["ROM"], "details": "Ongoing; formation orders, charters, membership & minutes for QIPSC, P&TC, HICC/ICC, MC, MRC, Ethics (with external member) & BMW Committees", "isNew": true}, {"id": "REG-104", "type": "register", "typeLabel": "Register", "sno": 104, "name": "Morbidity & Mortality (M&M) Meeting Register & Monthly Minutes", "group": "Dept 23: Hospital Governance & Leadership (ROM)", "stdRef": "ROM.1.g, PSQ.5", "chapters": ["PSQ", "ROM"], "details": "Monthly; clinical governance M&M case discussions, department medical audits & medical committee credentialing reviews", "isNew": true}, {"id": "REG-105", "type": "register", "typeLabel": "Register", "sno": 105, "name": "Leadership Conflict-of-Interest (COI) Declarations Register", "group": "Dept 23: Hospital Governance & Leadership (ROM)", "stdRef": "ROM.2, ROM.5", "chapters": ["ROM"], "details": "Annual; documented COI declarations for hospital leadership & governing body", "isNew": true}, {"id": "REG-106", "type": "register", "typeLabel": "Register", "sno": 106, "name": "Facility Safety Round Reports & Closure Tracker", "group": "Dept 24: Facility Management & Engineering (FMS)", "stdRef": "FMS.1, FMS.2", "chapters": ["FMS"], "details": "Daily / monthly; walkthrough findings and action closure", "isNew": false}, {"id": "REG-107", "type": "register", "typeLabel": "Register", "sno": 107, "name": "Potable Water Testing Register", "group": "Dept 24: Facility Management & Engineering (FMS)", "stdRef": "FMS.1, FMS.3", "chapters": ["FMS"], "details": "Monthly (bacteriological incl. coliform & Legionella) & 6-monthly (chemical) from NABL-accredited lab", "isNew": false}, {"id": "REG-108", "type": "register", "typeLabel": "Register", "sno": 108, "name": "UPS, Diesel Generator (DG) & Utility Maintenance Logs", "group": "Dept 24: Facility Management & Engineering (FMS)", "stdRef": "FMS.3", "chapters": ["FMS"], "details": "Weekly / scheduled; DG auto-changeover test, UPS load test, utility maintenance logs", "isNew": false}, {"id": "REG-109", "type": "register", "typeLabel": "Register", "sno": 109, "name": "Medical Gas Manifold, Cylinder & Alarm Logbook", "group": "Dept 24: Facility Management & Engineering (FMS)", "stdRef": "FMS.3", "chapters": ["FMS"], "details": "Daily / per shift; piped medical gas inspection certificate, cylinder manifest, manifold pressure, restricted area & oxygen safety training", "isNew": false}, {"id": "REG-110", "type": "register", "typeLabel": "Register", "sno": 110, "name": "Hazardous Materials Inventory & MSDS Master File", "group": "Dept 24: Facility Management & Engineering (FMS)", "stdRef": "FMS.2", "chapters": ["FMS"], "details": "Ongoing; chemical/cytotoxic/radioactive inventory and Safety Data Sheets", "isNew": false}, {"id": "REG-111", "type": "register", "typeLabel": "Register", "sno": 111, "name": "Electrical Earthing Test Certificates & Safety Audit Register", "group": "Dept 24: Facility Management & Engineering (FMS)", "stdRef": "FMS.2, FMS.3", "chapters": ["FMS"], "details": "Annual / periodic; valid earthing test certificates, electrical safety audit reports, panel/load compliance", "isNew": true}, {"id": "REG-112", "type": "register", "typeLabel": "Register", "sno": 112, "name": "HVAC, OT Positive Pressure & AC Filter Cleaning Logbook", "group": "Dept 24: Facility Management & Engineering (FMS)", "stdRef": "FMS.3, IPC.4", "chapters": ["IPC", "FMS"], "details": "Scheduled / monthly; OT positive pressure validation reports, AC/AHU filter cleaning records", "isNew": true}, {"id": "REG-113", "type": "register", "typeLabel": "Register", "sno": 113, "name": "Master Medical Equipment Asset Inventory Register", "group": "Dept 25: Bio-Medical Engineering (BME)", "stdRef": "FMS.5", "chapters": ["FMS"], "details": "Continuous; asset ID, serial number, purchase date, warranty/AMC/CMC status", "isNew": false}, {"id": "REG-114", "type": "register", "typeLabel": "Register", "sno": 114, "name": "Equipment History Cards, PPM & Calibration Registers", "group": "Dept 25: Bio-Medical Engineering (BME)", "stdRef": "FMS.5", "chapters": ["FMS"], "details": "Scheduled / annual; NABL/NPL-traceable calibration certificates & PPM service reports", "isNew": false}, {"id": "REG-115", "type": "register", "typeLabel": "Register", "sno": 115, "name": "Equipment Breakdown, Downtime & MTTR Register", "group": "Dept 25: Bio-Medical Engineering (BME)", "stdRef": "FMS.5.g/h", "chapters": ["FMS"], "details": "Per breakdown; reporting time to restoration time, backup deployment, MTTR", "isNew": false}, {"id": "REG-116", "type": "register", "typeLabel": "Register", "sno": 116, "name": "Medical Device Vigilance, Recall & Condemnation Register", "group": "Dept 25: Bio-Medical Engineering (BME)", "stdRef": "FMS.5", "chapters": ["FMS"], "details": "Per event; adverse device events, hazard recall notices, safe decommissioning records", "isNew": false}, {"id": "REG-117", "type": "register", "typeLabel": "Register", "sno": 117, "name": "Fire Extinguisher, Hydrant & FACP Testing Logbooks", "group": "Dept 26: Fire Safety & Disaster Management", "stdRef": "FMS.4, COP.4", "chapters": ["COP", "FMS"], "details": "Monthly (extinguisher gauge/seal) & weekly (fire pump test-run, FACP/smoke detectors)", "isNew": false}, {"id": "REG-118", "type": "register", "typeLabel": "Register", "sno": 118, "name": "Emergency Mock Drills Master Log (Fire & Non-Fire)", "group": "Dept 26: Fire Safety & Disaster Management", "stdRef": "FMS.4, FMS.7.b, PSQ.3d", "chapters": ["PSQ", "FMS"], "details": "Fire bi-annual + Non-Fire annual (Day & Night shifts); debrief, photos, variations (KPI #27)", "isNew": false}, {"id": "REG-119", "type": "register", "typeLabel": "Register", "sno": 119, "name": "Valid Fire NOC, Third-Party Fire & Electrical Safety Audits", "group": "Dept 26: Fire Safety & Disaster Management", "stdRef": "FMS.2, FMS.4", "chapters": ["FMS"], "details": "Annual / per renewal; State Fire NOC and electrical safety audit reports", "isNew": false}, {"id": "REG-120", "type": "register", "typeLabel": "Register", "sno": 120, "name": "Master Staff Register, Attendance & Leave Records", "group": "Dept 27: Human Resource Management (HRM)", "stdRef": "HRM.1, HRM.2", "chapters": ["HRM"], "details": "Continuous; all permanent, contractual, and outsourced staff", "isNew": false}, {"id": "REG-121", "type": "register", "typeLabel": "Register", "sno": 121, "name": "Employee Personal Files & Credentialing/Privileging Register", "group": "Dept 27: Human Resource Management (HRM)", "stdRef": "HRM.10, HRM.11, HRM.12", "chapters": ["HRM"], "details": "Per employee; qualification/registration proof, appointment letters, JDs, individual doctor privilege list (renewed every 3 yrs) & nurse privileges", "isNew": false}, {"id": "REG-122", "type": "register", "typeLabel": "Register", "sno": 122, "name": "Annual Training Calendar & Electronic Training Logbooks", "group": "Dept 27: Human Resource Management (HRM)", "stdRef": "HRM.3, HRM.4, HRM.10.c", "chapters": ["HRM"], "details": "Continuous; topic, date, duration, trainer, attendance, pre/post-test evaluation", "isNew": false}, {"id": "REG-123", "type": "register", "typeLabel": "Register", "sno": 123, "name": "Annual Performance Appraisal Register", "group": "Dept 27: Human Resource Management (HRM)", "stdRef": "HRM.7", "chapters": ["HRM"], "details": "Annual; documented competency and performance appraisals for all staff cadres", "isNew": false}, {"id": "REG-124", "type": "register", "typeLabel": "Register", "sno": 124, "name": "Staff Health, Immunisation & Second-Victim Support Register", "group": "Dept 27: Human Resource Management (HRM)", "stdRef": "HRM.6, HRM.9", "chapters": ["HRM"], "details": "On joining & annual; pre-employment/annual medicals, Hep B/vaccination, workplace violence & second-victim logs", "isNew": false}, {"id": "REG-125", "type": "register", "typeLabel": "Register", "sno": 125, "name": "Staff Grievance, Disciplinary & POSH (ICC) Register", "group": "Dept 27: Human Resource Management (HRM)", "stdRef": "HRM.8, HRM.9", "chapters": ["HRM"], "details": "Per event / annual; grievance redressal records and ICC POSH annual report", "isNew": false}, {"id": "REG-126", "type": "register", "typeLabel": "Register", "sno": 126, "name": "Training Needs Identification (TNI) & Effectiveness Evaluation Register", "group": "Dept 27: Human Resource Management (HRM)", "stdRef": "HRM.4, HRM.7", "chapters": ["HRM"], "details": "Annual / post-training; appraisal-linked training needs identification & post-training effectiveness evaluation", "isNew": true}, {"id": "REG-127", "type": "register", "typeLabel": "Register", "sno": 127, "name": "MRD File Receipt, Issue & Movement Tracking Registers", "group": "Dept 28: Information Management & Medical Records (MRD)", "stdRef": "IMS.1, IMS.4, IMS.6", "chapters": ["IMS"], "details": "Continuous; inpatient file receipt, issue/return tracking, retrieval time monitoring", "isNew": false}, {"id": "REG-128", "type": "register", "typeLabel": "Register", "sno": 128, "name": "ICD-10 Disease & Procedure Index Register", "group": "Dept 28: Information Management & Medical Records (MRD)", "stdRef": "IMS.1, IMS.4", "chapters": ["IMS"], "details": "Continuous; standardized ICD coding of discharges and deaths", "isNew": false}, {"id": "REG-129", "type": "register", "typeLabel": "Register", "sno": 129, "name": "Medical Record Release & Record Destruction Registers", "group": "Dept 28: Information Management & Medical Records (MRD)", "stdRef": "IMS.6, IMS.7", "chapters": ["IMS"], "details": "Per event; authorized third-party/MLC release log; retention-compliant destruction with committee sign-off", "isNew": false}, {"id": "REG-130", "type": "register", "typeLabel": "Register", "sno": 130, "name": "IT/HIS Data Backup, Downtime & Software Inventory Logs", "group": "Dept 28: Information Management & Medical Records (MRD)", "stdRef": "IMS.1.e, IMS.6", "chapters": ["IMS"], "details": "Daily / per event; off-site/cloud backup verification, HIS downtime duration (IMS.1.e), licensed software & audit trails", "isNew": false}, {"id": "REG-131", "type": "register", "typeLabel": "Register", "sno": 131, "name": "Haemodialysis Procedure Register & Patient Flow Sheets", "group": "Dept 29: Dialysis Department (Haemodialysis Unit)", "stdRef": "COP.19", "chapters": ["COP"], "details": "Per session; pre-dialysis weight/vitals/access, 30-min intra-dialysis monitoring", "isNew": false}, {"id": "REG-132", "type": "register", "typeLabel": "Register", "sno": 132, "name": "Dialysis RO Plant Maintenance, TDS & Water Culture Log", "group": "Dept 29: Dialysis Department (Haemodialysis Unit)", "stdRef": "COP.19", "chapters": ["COP"], "details": "Daily TDS / monthly culture (<100 CFU/ml) & periodic endotoxin (<0.25 EU/ml) reports", "isNew": false}, {"id": "REG-133", "type": "register", "typeLabel": "Register", "sno": 133, "name": "Dialyser Reuse & Viral Serology Screening Registers", "group": "Dept 29: Dialysis Department (Haemodialysis Unit)", "stdRef": "COP.19", "chapters": ["COP"], "details": "Per reuse / 3–6 monthly; fiber bundle volume test; HBsAg, Anti-HCV, HIV screening", "isNew": false}, {"id": "REG-134", "type": "register", "typeLabel": "Register", "sno": 134, "name": "Inpatient Diet Requisition & Therapeutic Diet Distribution Logs", "group": "Dept 30: Dietary, Food Services & Clinical Nutrition", "stdRef": "COP.15, COP.19", "chapters": ["COP"], "details": "Daily / per admission; nutritional screening records, therapeutic diet orders", "isNew": false}, {"id": "REG-135", "type": "register", "typeLabel": "Register", "sno": 135, "name": "24-Hour Food Sample Retention & Trolley Temperature Logs", "group": "Dept 30: Dietary, Food Services & Clinical Nutrition", "stdRef": "COP.19", "chapters": ["COP"], "details": "Daily; 100g sterile meal samples retained 24h; trolley temps (>65°C hot, <5°C cold)", "isNew": false}, {"id": "REG-136", "type": "register", "typeLabel": "Register", "sno": 136, "name": "Kitchen Refrigerator / Deep Freezer Temperature Logs", "group": "Dept 30: Dietary, Food Services & Clinical Nutrition", "stdRef": "COP.19", "chapters": ["COP"], "details": "Twice daily; veg/non-veg/dairy/perishable cold storage logs & FSSAI licence display", "isNew": false}, {"id": "REG-137", "type": "register", "typeLabel": "Register", "sno": 137, "name": "Food Handler Medical Fitness & Kitchen Hygiene Logs", "group": "Dept 30: Dietary, Food Services & Clinical Nutrition", "stdRef": "COP.19", "chapters": ["COP"], "details": "Bi-annual check-ups (stool, CXR, typhoid vaccine); daily kitchen sanitization & pest logs", "isNew": false}, {"id": "REG-138", "type": "register", "typeLabel": "Register", "sno": 138, "name": "Physiotherapy Attendance, Modality & Assessment Logs", "group": "Dept 31: Physiotherapy & Rehabilitation Services", "stdRef": "COP.17, COP.18", "chapters": ["COP"], "details": "Daily / per session; initial functional assessment, FIM scores (if neurorehab), modality treatment log", "isNew": false}, {"id": "REG-139", "type": "register", "typeLabel": "Register", "sno": 139, "name": "Physiotherapy Equipment PPM, Calibration & Incident Register", "group": "Dept 31: Physiotherapy & Rehabilitation Services", "stdRef": "COP.17, FMS.5", "chapters": ["COP", "FMS"], "details": "Scheduled / per event; SWD/UST/TENS/IFT/traction calibration & therapy adverse events", "isNew": false}, {"id": "CHK-001", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 1, "name": "WHO Surgical Safety Checklist", "group": "OT Complex (Surgeon, Anaesthetist, Scrub Nurse)", "stdRef": "COP.14, PSQ.1, PSQ.3a", "chapters": ["COP", "PSQ"], "details": "Every surgery (3 phases: Sign-In, Time-Out, Sign-Out); feeds KPI #7", "isNew": false}, {"id": "CHK-002", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 2, "name": "Surgical Site Marking & Pre-Op Verification Checklist", "group": "Ward & OT Receiving", "stdRef": "COP.14, PSQ.1", "chapters": ["COP", "PSQ"], "details": "Before shifting to OT; permanent skin marker by operating surgeon", "isNew": false}, {"id": "CHK-003", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 3, "name": "Pre-Anaesthesia Checkup (PAC) & Pre-Induction Checklist", "group": "Anaesthesia / OT", "stdRef": "COP.13", "chapters": ["COP"], "details": "Prior to surgery & immediately prior to induction in OT; includes documented ASA classification", "isNew": false}, {"id": "CHK-004", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 4, "name": "PACU / Day Care Discharge Criteria Checklist", "group": "PACU / Endoscopy / Day Care", "stdRef": "COP.7, COP.13", "chapters": ["COP"], "details": "Prior to transfer/discharge; Modified Aldrete Score ≥ 9, adult escort check", "isNew": false}, {"id": "CHK-005", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 5, "name": "Bedside Blood Transfusion Double-Check Checklist", "group": "Wards, ICU, OT, ER", "stdRef": "COP.8", "chapters": ["COP"], "details": "Prior to every unit transfused; 2-staff check of ID, bag no., group, expiry", "isNew": false}, {"id": "CHK-006", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 6, "name": "Emergency Crash Cart Daily Inspection Checklist", "group": "ER, ICU, Wards, OT, Day Care, Radiology", "stdRef": "COP.2, COP.5, MOM.4", "chapters": ["COP", "MOM"], "details": "Daily & after every use; breakable seal, standardized drug/equipment list, expiry", "isNew": false}, {"id": "CHK-007", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 7, "name": "Ambulance Daily Mechanical, Equipment & Drug Checklist", "group": "Ambulance / Emergency", "stdRef": "COP.3", "chapters": ["COP"], "details": "Daily; vehicle mechanicals, oxygen, suction, defib/monitor, sealed emergency drug kit", "isNew": false}, {"id": "CHK-008", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 8, "name": "Morse Fall Risk & Braden / EPUAP-NPUAP Pressure Ulcer Checklists", "group": "IPD Wards, ICU", "stdRef": "AAC.10, COP.1, PSQ.3a/3d", "chapters": ["AAC", "COP", "PSQ"], "details": "On admission & periodic reassessment; Morse / Humpty Dumpty fall risk tools, side rails, call bell, air mattress, 2-hr turning", "isNew": false}, {"id": "CHK-009", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 9, "name": "Standardized SBAR Shift Handover Checklist", "group": "Wards, ICU, ER (Doctors & Nurses)", "stdRef": "AAC.10, COP.1, PSQ.3d", "chapters": ["AAC", "COP", "PSQ"], "details": "Every shift change & transfer; Situation, Background, Assessment, Recommendation (KPI #31)", "isNew": false}, {"id": "CHK-010", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 10, "name": "Physical / Chemical Restraint Monitoring Checklist", "group": "Wards, ICU, ER", "stdRef": "COP.1, COP.16", "chapters": ["COP"], "details": "Per order & 2-hourly; doctor authorization, circulation, skin, nutrition/hydration", "isNew": false}, {"id": "CHK-011", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 11, "name": "Care Bundle Checklists (CAUTI, VAP, CLABSI, SSI, Sepsis Hour-1)", "group": "ICU, Wards, OT, ER", "stdRef": "IPC.5, COP.9, PSQ.3a/3b", "chapters": ["COP", "IPC", "PSQ"], "details": "Daily / per insertion / per case; CDC/NHSN & IHI bundle elements (IPC.5.d SSI bundle)", "isNew": false}, {"id": "CHK-012", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 12, "name": "Informed Consent Completeness Checklist", "group": "Surgical / Invasive / Blood / Anaesthesia", "stdRef": "PRE.4, PSQ.3c", "chapters": ["PRE", "PSQ"], "details": "Every procedure; procedure-specific, translated, witnessed, patient copy retained, separate anaesthesia consent, dates & signatures", "isNew": false}, {"id": "CHK-013", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 13, "name": "Discharge Planning & Summary Completeness Checklist", "group": "IPD Wards", "stdRef": "AAC.12, AAC.13", "chapters": ["AAC"], "details": "Every discharge; standardized template completed within 24 hrs, diagnosis, treatment, meds, follow-up, warning signs, domiciliary care", "isNew": false}, {"id": "CHK-014", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 14, "name": "Nutritional, Pain & Vulnerable Patient Screening Checklists", "group": "IPD, ICU, Paediatrics, Labour Room", "stdRef": "AAC.4, COP.1, COP.11, COP.19", "chapters": ["AAC", "COP"], "details": "On admission; malnutrition risk, pain score, dual baby ID bands / child abduction safeguards", "isNew": false}, {"id": "CHK-015", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 15, "name": "Inter-Hospital Transfer Form & Escort Equipment Checklist", "group": "ER, ICU, Wards / Ambulance", "stdRef": "AAC.3, COP.3", "chapters": ["AAC", "COP"], "details": "Per transfer; Transfer SOP compliance, transfer form, trained escort verification & emergency transport equipment check", "isNew": true}, {"id": "CHK-016", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 16, "name": "ICU Daily Goals Sheet & Admission/Discharge Criteria Checklist", "group": "ICU / HDU", "stdRef": "COP.9", "chapters": ["COP"], "details": "Daily & on admission/discharge; multidisciplinary ICU daily goals sheet, admission/discharge criteria & ventilator/CLABSI/VAP bundle check", "isNew": true}, {"id": "CHK-017", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2A. Clinical & Patient Safety", "sno": 17, "name": "Patient & Family Education Admission Checklist", "group": "IPD Wards, OPD", "stdRef": "PRE.5", "chapters": ["PRE"], "details": "Every admission; documented patient/family education on diagnosis, medications, diet & follow-up", "isNew": true}, {"id": "CHK-018", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 18, "name": "Prescription Audit Checklist (Outpatient & Inpatient)", "group": "Quality Team / Pharmacy / Clinicians", "stdRef": "PSQ.5, MOM.4, MOM.5, PSQ.3d", "chapters": ["MOM", "PSQ"], "details": "Monthly; sample size per Slovin's formula / NABH Sample Size Table (feeds KPI #32)", "isNew": false}, {"id": "CHK-019", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 19, "name": "Informed Consent Audit Checklist (Surgical & Procedural)", "group": "Quality Team / MRD", "stdRef": "PSQ.5, PRE.4, PSQ.3c", "chapters": ["PRE", "PSQ"], "details": "Monthly; 100% of surgical/procedure files or discharges & deaths (feeds KPI #25)", "isNew": false}, {"id": "CHK-020", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 20, "name": "Medical Record (MRD) Review & Completeness Audit Checklist", "group": "MRD & Quality Committee", "stdRef": "IMS.7.d, PSQ.5", "chapters": ["PSQ", "IMS"], "details": "Monthly; sample size per Slovin's formula / Sample Size Table (6th Ed. explicitly mandates checklist)", "isNew": false}, {"id": "CHK-021", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 21, "name": "Hand Hygiene Compliance Audit (WHO 5 Moments Observation Form)", "group": "ICN / IPC Team", "stdRef": "PSQ.5, IPC.6.d, PSQ.3b", "chapters": ["IPC", "PSQ"], "details": "Monthly; minimum 200 opportunities/month covering all staff cadres quarterly (feeds KPI #17)", "isNew": false}, {"id": "CHK-022", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 22, "name": "Nursing Care & Handover (SBAR) Audit Checklist", "group": "Nursing Admin / Quality", "stdRef": "COP.1, COP.6, PSQ.3d", "chapters": ["COP", "PSQ"], "details": "Monthly; 10 nursing files per ward per month (Checklist Part D) + shift handover checks (KPI #31)", "isNew": false}, {"id": "CHK-023", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 23, "name": "Medication Administration Record (MAR) Audit Checklist", "group": "Pharmacy / Nursing / Quality", "stdRef": "MOM.7, MOM.8, PSQ.3a", "chapters": ["MOM", "PSQ"], "details": "Monthly; 50 active inpatient MARs/month (Checklist Part D) & medication error checks (KPI #4)", "isNew": false}, {"id": "CHK-024", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 24, "name": "Emergency Triage & Assessment Time Audit Checklist", "group": "Emergency / Quality", "stdRef": "COP.2, AAC.4, PSQ.3a", "chapters": ["AAC", "COP", "PSQ"], "details": "Quarterly (audit week) + Monthly KPI; arrival-to-triage & initial assessment timestamps", "isNew": false}, {"id": "CHK-025", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 25, "name": "Discharge Summary Timeliness & Completeness Audit Checklist", "group": "MRD / Clinical Dept / Quality", "stdRef": "AAC.12, AAC.13, PSQ.3c", "chapters": ["AAC", "PSQ"], "details": "Monthly; sample of all specialty discharges (feeds KPI #24 & completeness)", "isNew": false}, {"id": "CHK-026", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 26, "name": "Diagnostics Staff Safety Precautions Audit Checklist", "group": "Quality / External Auditor", "stdRef": "PSQ.3a", "chapters": ["PSQ"], "details": "Monthly; stratified random audit of Lab & Radiology staff by an external individual (feeds KPI #3)", "isNew": false}, {"id": "CHK-027", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 27, "name": "Prospective WHO Safe Surgery Observational Audit Checklist", "group": "OT Anonymized Auditor", "stdRef": "PSQ.3a", "chapters": ["PSQ"], "details": "Monthly; stratified random across days & surgeons during live surgery (feeds KPI #7)", "isNew": false}, {"id": "CHK-028", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2B. Mandatory Clinical & Quality Audits", "sno": 28, "name": "High-Alert & LASA Medication Control Audit Checklist", "group": "Pharmacy / P&TC / Quality", "stdRef": "MOM.3, MOM.8", "chapters": ["MOM"], "details": "Monthly; verifies separate red-labelled storage & double-check for high-alert drugs, Tall Man Lettering & separate bays for LASA, and expiry checks incl. ward satellites", "isNew": true}, {"id": "CHK-029", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2C. IPC, CSSD, BMW, Kitchen & Dialysis", "sno": 29, "name": "CSSD Sterilization Load, Bowie-Dick & BI Verification Checklist", "group": "CSSD", "stdRef": "IPC.7", "chapters": ["IPC"], "details": "Daily / per load / weekly; physical parameters, Class 4/5/6 chemical indicators, BI, recall drill (IPC.7.e)", "isNew": false}, {"id": "CHK-030", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2C. IPC, CSSD, BMW, Kitchen & Dialysis", "sno": 30, "name": "Endoscope Reprocessing & MEC Test Strip Checklist", "group": "Endoscopy / Day Care", "stdRef": "COP.7, IPC.7", "chapters": ["COP", "IPC"], "details": "Every scope use; pre-cleaning, leak test, enzymatic wash, HLD immersion time, MEC test", "isNew": false}, {"id": "CHK-031", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2C. IPC, CSSD, BMW, Kitchen & Dialysis", "sno": 31, "name": "Daily Housekeeping & Zone-Wise Surface Disinfection Checklists", "group": "Housekeeping / IPC", "stdRef": "IPC.4", "chapters": ["IPC"], "details": "Daily / per shift; patient rooms, toilets, corridors, OTs, 3-bucket & color-coded mop compliance", "isNew": false}, {"id": "CHK-032", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2C. IPC, CSSD, BMW, Kitchen & Dialysis", "sno": 32, "name": "BMW Segregation, Storage & CBWTF Handover Checklist", "group": "BMW / Sanitation", "stdRef": "IPC.4", "chapters": ["IPC"], "details": "Daily; Yellow/Red/White/Blue non-chlorinated bags, hub-cutters, barcoding, <48-hr dispatch", "isNew": false}, {"id": "CHK-033", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2C. IPC, CSSD, BMW, Kitchen & Dialysis", "sno": 33, "name": "Blood, Chemical & Mercury Spill 10-Step Cleanup Checklist", "group": "Lab, Wards, Housekeeping, FMS", "stdRef": "IPC.4, FMS.2", "chapters": ["IPC", "FMS"], "details": "Per spill; PPE, perimeter cordoning, 1% sodium hypochlorite contact time, biomedical disposal", "isNew": false}, {"id": "CHK-034", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2C. IPC, CSSD, BMW, Kitchen & Dialysis", "sno": 34, "name": "Kitchen Hygiene, Food Temperature & 24-Hr Sample Checklist", "group": "Dietary & Kitchen", "stdRef": "COP.19", "chapters": ["COP"], "details": "Daily; unidirectional flow, >65°C hot / <5°C cold, twice-daily fridge/freezer temp, 100g food sample", "isNew": false}, {"id": "CHK-035", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2C. IPC, CSSD, BMW, Kitchen & Dialysis", "sno": 35, "name": "Haemodialysis Pre/Intra/Post & RO Plant Daily Checklist", "group": "Dialysis Unit", "stdRef": "COP.19", "chapters": ["COP"], "details": "Daily / per session; RO TDS check, isolated Hep B/C machine check, dialyser bundle volume", "isNew": false}, {"id": "CHK-036", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2D. Facility Safety, Inspection Rounds & Mock Drills", "sno": 36, "name": "Daily Maintenance & Safety Walkthrough Checklist", "group": "Maintenance Supervisor & Nursing In-charge", "stdRef": "FMS.1, FMS.3", "chapters": ["FMS"], "details": "Daily; general cleanliness, lighting, leaks, call bells, unobstructed corridors", "isNew": false}, {"id": "CHK-037", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2D. Facility Safety, Inspection Rounds & Mock Drills", "sno": 37, "name": "Monthly Comprehensive Safety Inspection Round Checklist", "group": "Admin, Maintenance, Quality, ICN", "stdRef": "FMS.1, ROM.6", "chapters": ["ROM", "FMS"], "details": "Monthly; fire exits, hazardous materials, spill kits, electrical panels, structural safety", "isNew": false}, {"id": "CHK-038", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2D. Facility Safety, Inspection Rounds & Mock Drills", "sno": 38, "name": "Monthly Infection Control Walkthrough Checklist", "group": "ICO, ICN, Housekeeping In-charge", "stdRef": "IPC.1, IPC.4", "chapters": ["IPC"], "details": "Monthly; hand rub levels, BMW bins, OT hygiene, kitchen, laundry", "isNew": false}, {"id": "CHK-039", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2D. Facility Safety, Inspection Rounds & Mock Drills", "sno": 39, "name": "Quarterly Radiation Safety Inspection Checklist", "group": "RSO & Quality Manager", "stdRef": "AAC.9", "chapters": ["AAC"], "details": "Quarterly; lead aprons, warning lights, TLD badges, dark room / digital console safety", "isNew": false}, {"id": "CHK-040", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2D. Facility Safety, Inspection Rounds & Mock Drills", "sno": 40, "name": "Fire Extinguisher, Hydrant & FACP Inspection Checklist", "group": "Fire Safety Officer / FMS", "stdRef": "FMS.4, COP.4", "chapters": ["COP", "FMS"], "details": "Monthly (extinguishers) & Weekly (fire pumps, FACP, smoke detectors, MCPs)", "isNew": false}, {"id": "CHK-041", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2D. Facility Safety, Inspection Rounds & Mock Drills", "sno": 41, "name": "Electrical Safety Audit Checklist", "group": "Engineering / External Auditor", "stdRef": "FMS.2, FMS.3", "chapters": ["FMS"], "details": "Periodic / annual; earthing, panels, load balancing, UPS/DG auto-changeover", "isNew": false}, {"id": "CHK-042", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2D. Facility Safety, Inspection Rounds & Mock Drills", "sno": 42, "name": "Mock Drill Variation Checklists — All 12 Emergency Scenarios", "group": "ERT / Quality / Safety Officer", "stdRef": "FMS.4, FMS.7.b, COP.2, COP.5, COP.11, PSQ.3d", "chapters": ["COP", "PSQ", "FMS"], "details": "12 Drills Tracked: (1) Code Red Fire [bi-annual, day & night], (2) Code Pink Infant/Child Abduction [annual], (3) Code Blue Adult [quarterly], (4) Code Blue Paediatric/Neonatal [bi-annual], (5) Code Yellow/Orange External Disaster/Mass Casualty [annual], (6) Code Black Bomb Threat [annual], (7) Code Grey/Purple Violence [annual], (8) Chemical/Mercury Spill [annual], (9) Medical Gas Failure [annual], (10) Power/Utility Failure [annual], (11) Earthquake/Flood [annual], (12) Lift Entrapment/Internal Disaster [annual]. Tracks variations for KPI #27.", "isNew": false}, {"id": "CHK-043", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2E. HR, MRD, Governance & Floor Audits", "sno": 43, "name": "Employee Personal File Completeness Checklist", "group": "HR Department", "stdRef": "HRM.10, HRM.11, HRM.12", "chapters": ["HRM"], "details": "On joining & annual audit; application, verified degrees, council reg., reference check, JD, privileges, appraisals, vaccination", "isNew": false}, {"id": "CHK-044", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2E. HR, MRD, Governance & Floor Audits", "sno": 44, "name": "Annual Staff Training Matrix & Competency Log (43 Topics)", "group": "HR & Quality", "stdRef": "HRM.3, HRM.4, HRM.5, HRM.6", "chapters": ["HRM"], "details": "On joining / annual / bi-annual / quarterly across 6 domains: Induction & General (6), Patient Care & Safety (13), Medication Safety (4), IPC (8), Facility & Safety (8), Quality & Information (4) (Checklist PDF pp. 104–107)", "isNew": false}, {"id": "CHK-045", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2E. HR, MRD, Governance & Floor Audits", "sno": 45, "name": "Standardized Medical Record Folder Order & Review Checklist", "group": "MRD", "stdRef": "IMS.4, IMS.7.d", "chapters": ["IMS"], "details": "Every IPD file & monthly audit; standardized arrangement, signatures, dates, timestamps, abbreviations", "isNew": false}, {"id": "CHK-046", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2E. HR, MRD, Governance & Floor Audits", "sno": 46, "name": "Legal & Statutory Compliance Checklist", "group": "Governance / Admin", "stdRef": "ROM.2", "chapters": ["ROM"], "details": "Ongoing / quarterly review; Clinical Establishment/Hospital Reg, Fire NOC, BMW Auth, AERB, Pharmacy, Blood Centre, Narcotic, MTP, PCPNDT, FSSAI, Lift, Pollution NOC", "isNew": false}, {"id": "CHK-047", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2E. HR, MRD, Governance & Floor Audits", "sno": 47, "name": "ESG / Sustainability & Energy/Water Audit Checklist", "group": "Governance / FMS", "stdRef": "ROM.3", "chapters": ["ROM"], "details": "Annual; energy conservation, water saving, sustainable procurement, public transport encouragement, CSR", "isNew": false}, {"id": "CHK-048", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2E. HR, MRD, Governance & Floor Audits", "sno": 48, "name": "IT Data Backup, Downtime & Cybersecurity Checklist", "group": "IT / MRD", "stdRef": "IMS.1, IMS.6", "chapters": ["IMS"], "details": "Daily / periodic; off-site/cloud backup test, password/audit trail check, licensed software, downtime protocol", "isNew": false}, {"id": "CHK-049", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2E. HR, MRD, Governance & Floor Audits", "sno": 49, "name": "31-Department NABH 6th Ed. Floor Audit Checklists (Part B Modules)", "group": "Quality / HODs", "stdRef": "All 100 Standards (639 OEs)", "chapters": ["AAC", "COP", "MOM", "PRE", "IPC", "PSQ", "ROM", "FMS", "HRM", "IMS"], "details": "Pre-assessment & quarterly self-assessment across all 31 departments (Checklist PDF pp. 13–103)", "isNew": false}, {"id": "CHK-050", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2E. HR, MRD, Governance & Floor Audits", "sno": 50, "name": "7 Mandatory Hospital Committees Governance Checklist", "group": "Governance / Medical Admin", "stdRef": "ROM.1, ROM.4", "chapters": ["ROM"], "details": "Quarterly / annual; verifies charter, membership (incl. external Ethics member) & meeting minutes for QIPSC, P&TC, HICC/ICC, MC, MRC, Ethics & BMW Committees", "isNew": true}, {"id": "CHK-051", "type": "checklist", "typeLabel": "Checklist / Audit", "subCategory": "2E. HR, MRD, Governance & Floor Audits", "sno": 51, "name": "AAC Key Patient Journey Documents Checklist", "group": "Quality / MRD / AAC Leads", "stdRef": "AAC.1–AAC.13", "chapters": ["AAC"], "details": "Pre-assessment & quarterly; verifies Triage SOP/training, Nursing & Medical assessment forms (ER 30m / OPD 1h / IPD 24h), Re-assessment policy, Discharge summary (<24h), Transfer SOP/form, SBAR handover & OPD/IPD registers", "isNew": true}, {"id": "KPI-C01", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 1, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Time for initial assessment of indoor patients", "formula": "Sum of time taken for the assessment (in minutes) / Total number of admissions", "unit": "Minutes", "frequency": "Monthly", "details": "Sampling: Yes (Stratified random) if audit; No if HIS. Arrival at ward bed to doctor completing chief complaint, history, exam & diagnosis. Excludes daycare.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C02", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 2, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Number of reporting errors / 1000 investigations", "formula": "(Number of reporting errors / Number of tests performed) × 1000", "unit": "/1000 tests", "frequency": "Monthly", "details": "Sampling: No. Lab & Radiology. Includes amendments/revisions after signed report release & transcription errors. Count each erroneous test in multi-test reports.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C03", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 3, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Percentage of adherence to safety precautions by staff working in diagnostics", "formula": "(Number of staff adhering to safety precautions / Number of staff audited) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: Yes (Stratified random). Lab & Radiology audited by an individual outside the department. Non-adherence to any 1 requirement = non-adherent.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C04", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 4, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Incidence of medication errors", "formula": "(Total number of medication errors / Total number of opportunities) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: Yes (Stratified random). Admitted patients only; NCC-MERP definition; per NABH medication error methodology.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C05", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 5, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Percentage of in-patients developing adverse drug reaction(s)", "formula": "(Number of adverse drug reactions / Number of inpatients) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: No. Captured via incident reporting module / PvPI VigiFlow; denominator = total inpatients till midnight of last calendar day.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C06", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 6, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Percentage of unplanned return to OT", "formula": "(Number of unplanned returns to OT / Number of patients who underwent surgeries in the OT) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: No. Secondary procedure for direct complication during same admission. Collated with 30-day delay. Excludes LA (unless unplanned OT return -> incident form).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C07", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 7, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Percentage of surgeries where procedure to prevent wrong site, wrong patient, and wrong surgery adhered to", "formula": "(Number of surgeries where the WHO safe surgery checklist was followed / Number of surgeries that were audited) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: Yes (Stratified random across days & surgeons). Prospective, preferably anonymized audit performed during live surgery.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C08", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 8, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Percentage of transfusion reactions", "formula": "(Number of transfusion reactions / Number of units transfused) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: No. Whole blood & components; includes mild allergic to TRALI/GVHD. Denominator is units transfused, not issued.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C09", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 9, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Standardized Mortality Ratio for ICU", "formula": "Actual deaths in ICU / Predicted deaths in ICU", "unit": "Ratio", "frequency": "Monthly", "details": "Sampling: No. Predicted deaths calculated via APACHE, SOFA, SAPS, MPM, etc.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C10", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 10, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Return to ICU within 48 hours", "formula": "(Number of returns to ICU within 48 hours / Number of discharges/transfers from the ICU) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: No. Includes all ICUs within the organization; excludes HDUs.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C11", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 11, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Return to the emergency department within 72 hours with similar presenting complaints", "formula": "(Number of returns to emergency within 72 hours with similar presenting complaints / Number of patients who have come to the emergency) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: No. Capture 72-hr prior visit during initial emergency assessment.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C12", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 12, "stdRef": "PSQ 3a", "group": "PSQ 3a — Clinical", "name": "Incidence of hospital-associated pressure ulcers after admission", "formula": "(Number of patients who develop new/worsening of pressure ulcer / Total number of inpatient days) × 1000", "unit": "/1000 Patient days", "frequency": "Monthly", "details": "Sampling: No. Use EPUAP and NPUAP staging system to detect new/worsening ulcers.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C13", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 13, "stdRef": "PSQ 3b", "group": "PSQ 3b — Infection Prevention & Control", "name": "Catheter-associated Urinary tract infection (CAUTI) rate", "formula": "(Number of urinary catheter-associated UTIs in a month / Number of urinary catheter days in that month) × 1000", "unit": "/1000 urinary catheter-days", "frequency": "Monthly", "details": "Sampling: No. As per latest CDC/NHSN definition.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C14", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 14, "stdRef": "PSQ 3b", "group": "PSQ 3b — Infection Prevention & Control", "name": "Ventilator-associated Pneumonia (VAP) rate", "formula": "(Number of \"Ventilator-Associated Pneumonia\" in a month / Number of ventilator days in that month) × 1000", "unit": "/1000 ventilator-days", "frequency": "Monthly", "details": "Sampling: No. As per latest CDC/NHSN definition.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C15", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 15, "stdRef": "PSQ 3b", "group": "PSQ 3b — Infection Prevention & Control", "name": "Central line-associated bloodstream infection (CLABSI) rate", "formula": "(Number of central line-associated bloodstream infections in a month / Number of central line days in that month) × 1000", "unit": "/1000 central line days", "frequency": "Monthly", "details": "Sampling: No. As per latest CDC/NHSN definition.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C16", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 16, "stdRef": "PSQ 3a*", "group": "PSQ 3a — Clinical / IPC", "name": "Surgical site infection (SSI) rate", "formula": "(Number of surgical site infections in a given month / Number of surgeries performed in that month) × 100", "unit": "/100 procedures", "frequency": "Monthly", "details": "Sampling: No. Per latest CDC/NHSN definition. Numerator updated continually over 30-day and 90-day surveillance periods. (Printed under PSQ 3a in 6th Ed. book).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C17", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 17, "stdRef": "PSQ 3b", "group": "PSQ 3b — Infection Prevention & Control", "name": "Compliance to hand hygiene practices", "formula": "(Total number of actions performed / Total number of hand hygiene opportunities) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: Yes (Stratified random; all relevant staff cadres covered at least once per quarter). Direct observation via WHO tool.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C18", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 18, "stdRef": "PSQ 3b", "group": "PSQ 3b — Infection Prevention & Control", "name": "Percentage of cases receiving appropriate prophylactic antibiotics within specified time frame", "formula": "(Number of patients who did receive appropriate prophylactic antibiotic(s) / Number of patients who underwent surgeries) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: No. Per hospital policy (drug, dose & timing). Clean surgeries not given unnecessary prophylaxis count in numerator; unnecessary prophylaxis = non-compliant.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C19", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 19, "stdRef": "PSQ 3c", "group": "PSQ 3c — Managerial & Operational", "name": "Percentage of rescheduling of surgeries", "formula": "(Number of cases re-scheduled / Number of surgeries planned) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: No. Includes cancellations & postponements (>4 hours) of any case on OT list (including tentative/provisional).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C20", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 20, "stdRef": "PSQ 3c", "group": "PSQ 3c — Managerial & Operational", "name": "Turnaround time for the issue of blood and blood components", "formula": "Sum of time taken (in minutes) / Total number of blood and blood components cross-matched/reserved", "unit": "Minutes", "frequency": "Monthly", "details": "Sampling: No. Request received in blood bank until cross-matched/reserved & available. Includes outsourced blood.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C21", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 21, "stdRef": "PSQ 3c", "group": "PSQ 3c — Managerial & Operational", "name": "Nurse-patient ratio for ICUs and wards", "formula": "Number of nursing staff / Number of occupied beds", "unit": "Ratio", "frequency": "Continuous", "details": "Sampling: No. Separate for ICUs (preferably ventilated vs non-ventilated) & wards, per shift. Excludes nursing in-charge/supervisor.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C22", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 22, "stdRef": "PSQ 3c", "group": "PSQ 3c — Managerial & Operational", "name": "Waiting time for outpatient consultation", "formula": "Sum total time (in minutes) for consultation / Total Number of outpatients", "unit": "Minutes", "frequency": "Monthly", "details": "Sampling: No. Arrival at OPD (or scheduled appt time; 0 min if seen early) until concerned consultant (not junior/resident) starts assessment.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C23", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 23, "stdRef": "PSQ 3c", "group": "PSQ 3c — Managerial & Operational", "name": "Waiting time for diagnostics", "formula": "Sum total time (in minutes) / Number of out-patients reported in Diagnostics", "unit": "Minute", "frequency": "Monthly", "details": "Sampling: No. Outpatients only (Lab & Imaging). Requisition presented (or appt time; 0 min if early) until test initiated.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C24", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 24, "stdRef": "PSQ 3c", "group": "PSQ 3c — Managerial & Operational", "name": "Time taken for discharge", "formula": "Sum of time taken for discharge (in minutes) / Number of patients discharged", "unit": "Minute", "frequency": "Monthly", "details": "Sampling: No. Consultant formal discharge approval until patient leaves clinical unit (excludes daycare & patient-requested extra stay).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C25", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 25, "stdRef": "PSQ 3c", "group": "PSQ 3c — Managerial & Operational", "name": "Percentage of medical records having incomplete and/or improper consent", "formula": "(Number of medical records having incomplete and/or improper consent / Number of discharges and deaths) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: No. Incomplete = missing required elements; Improper = invalid/void (wrong person giving or obtaining consent).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C26", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 26, "stdRef": "PSQ 3c", "group": "PSQ 3c — Managerial & Operational", "name": "Number of stock-outs of emergency medications", "formula": "Number of stock-outs of emergency drugs", "unit": "Number", "frequency": "Monthly", "details": "Sampling: No. Maintain stock-out register in pharmacy, stores, and wards; counts number of stock-out instances.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C27", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 27, "stdRef": "PSQ 3d", "group": "PSQ 3d — Patient Safety", "name": "Number of variations observed in mock drills", "formula": "Total number of variations in a mock drill", "unit": "Number", "frequency": "Monthly", "details": "Sampling: No. Use mock drill checklist; includes tabletop exercises (fire, disaster, Code Blue, etc.).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C28", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 28, "stdRef": "PSQ 3d", "group": "PSQ 3d — Patient Safety", "name": "Incidence of patient falls", "formula": "(Number of patient falls / Total number of inpatient days) × 1000", "unit": "/1000 patient days", "frequency": "Monthly", "details": "Sampling: No. Includes all falls (different level, same level, below ground, physiological, environmental, assisted falls; NDNQI).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C29", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 29, "stdRef": "PSQ 3d", "group": "PSQ 3d — Patient Safety", "name": "Percentage of near misses", "formula": "(Number of near misses reported / Number of incidents reported) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: No. Emphasizes documenting \"lesson learned\" and factors that prevented harm.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C30", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 30, "stdRef": "PSQ 3d", "group": "PSQ 3d — Patient Safety", "name": "Rate of needlestick injuries", "formula": "(Number of needlestick injuries / Average occupied beds) × 1000", "unit": "Rate", "frequency": "Monthly (cumulative)", "details": "Sampling: No. Monitored monthly and reported cumulatively Year-to-Date (YTD) (Jan, Jan+Feb, ..., Jan–Dec).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C31", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 31, "stdRef": "PSQ 3d", "group": "PSQ 3d — Patient Safety", "name": "Appropriate handovers during shift change", "formula": "(Total number of handovers done appropriately / Total number of handover opportunities) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: No. Captured separately for doctors and nurses. All-or-none compliance with standardized template (e.g., SBAR).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-C32", "type": "core_kpi", "typeLabel": "Core KPI", "sno": 32, "stdRef": "PSQ 3d", "group": "PSQ 3d — Patient Safety", "name": "Percentage of safe and rational prescriptions", "formula": "(Total number of safe and rational prescriptions / Total number of prescriptions audited) × 100", "unit": "Percentage", "frequency": "Monthly", "details": "Sampling: Yes (Stratified random). Out-patient prescriptions only; per NABH prescription audit methodology.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S01", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 1, "group": "Cardiology", "stdRef": "PSQ 3a", "name": "Percentage of Beta-blocker prescription with a diagnosis of CHF with reduced EF", "formula": "(Patients discharged with CHF reduced EF prescribed beta-blocker / Patients discharged with CHF) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if specialty in scope. Inpatients only; captured from discharge summary (2022 AHA/ACC/HFSA guidelines).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S02", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 2, "group": "Cardiology", "stdRef": "PSQ 3a", "name": "Percentage of patients with myocardial infarction for whom Door to balloon time of 90 minutes is achieved", "formula": "(AMI patients undergoing primary angioplasty with Door-to-Balloon ≤ 90 min / Total AMI patients undergoing primary angioplasty) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if specialty in scope. Start: STEMI diagnosis at 1st ECG & primary angioplasty decision; End: 1st device activation.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S03", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 3, "group": "Endocrinology", "stdRef": "PSQ 3a", "name": "Percentage of hospitalized patients with hypoglycemia who achieved targeted blood glucose level", "formula": "(Patients with hypoglycemic events achieving target glucose post-treatment / Patients with hypoglycemic events) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if specialty in scope. Admitted patients; ADA threshold < 54 mg/dl; target resolution ≥ 70 mg/dl (counts if all episodes resolved).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S04", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 4, "group": "Obstetrics", "stdRef": "PSQ 3a", "name": "Spontaneous Perineal Tear Rate", "formula": "(Cases where spontaneous perineal tear occurs / Total number of vaginal deliveries) × 100", "unit": "Rate (per 100 vaginal deliveries)", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if specialty in scope. Includes all four degrees of spontaneous perineal tear.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S05", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 5, "group": "Ophthalmology", "stdRef": "PSQ 3a", "name": "Postoperative Endophthalmitis rate", "formula": "(Cases of postoperative endophthalmitis / Total no. of ophthalmic surgeries) × 100", "unit": "Rate (per 100 ophthalmic surgeries)", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if specialty in scope. Presumed infectious perioperative ocular inflammation.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S06", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 6, "group": "Gastroenterology", "stdRef": "PSQ 3a", "name": "Percentage of patients undergoing Colonoscopy who are sedated", "formula": "(No. of patients sedated for colonoscopy / Total patients undergoing colonoscopy) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Optional", "details": "Optional. Pertains to colonoscopy only (includes out-patients & daycare); minimal/moderate/deep sedation or GA.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S07", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 7, "group": "Surgery", "stdRef": "PSQ 3a", "name": "Bile Duct injury rate requiring operative intervention during Laparoscopic Cholecystectomy", "formula": "(Laparoscopic cholecystectomy bile duct injuries requiring operative repair / Laparoscopic cholecystectomies performed) × 100", "unit": "Rate", "frequency": "Monthly", "mandatory": "Optional", "details": "Optional. Intra-operative or post-operative injuries requiring surgical repair irrespective of severity.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S08", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 8, "group": "Biochemistry", "stdRef": "PSQ 3a", "name": "Percentage of POCT results which led to a clinical intervention", "formula": "(POCT tests resulting in clinical intervention where indicated / POCT tests where clinical intervention was deemed necessary) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Optional", "details": "Optional. Covers non-lab POCT (blood gases, electrolytes, troponin, blood glucose) & documented clinical action.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S09", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 9, "group": "Rehabilitation Medicine", "stdRef": "PSQ 3a", "name": "Functional gain following rehabilitation", "formula": "(Sum of functional gain achieved before discharge in neurorehabilitation patients / Total patients undergoing neurorehabilitation) × 100", "unit": "Rate (per 100 neurorehab patients)", "frequency": "Monthly", "mandatory": "Optional", "details": "Optional. Admitted neurorehabilitation patients only (stroke, trauma, SCI, post-neurosurgery) using FIM scale (18–126).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S10", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 10, "group": "Sepsis Management", "stdRef": "PSQ 3a", "name": "Percentage of sepsis patients who receive care as per the Hour-1 sepsis bundle", "formula": "(Sepsis patients receiving Hour-1 sepsis bundle / Total number of sepsis cases) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if ICU in scope. Start: arrival at ER/ICU. All 5 components required (lactate, blood culture pre-antibiotic, broad-spectrum antibiotics, fluid, vasopressors). Excludes lactate only if lab capability absent.*", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S11", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 11, "group": "Respiratory / Pulmonary Medicine", "stdRef": "PSQ 3a", "name": "Percentage of COPD patients receiving COPD Action plan at the time of discharge", "formula": "(COPD patients provided with COPD action plan at discharge / Number of COPD patients discharged) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if specialty in scope. GOLD guidelines (medications, smoking cessation, vaccination advice).", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S12", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 12, "group": "Neurology", "stdRef": "PSQ 3a", "name": "Percentage of stroke patients in whom Door-to-Needle Time (DTN) of 60 minutes is achieved", "formula": "(Stroke patients achieving DTN ≤ 60 min / Stroke patients receiving thrombolytic therapy) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if specialty in scope. Start: arrival at Emergency; End: initiation of thrombolytic therapy.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S13", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 13, "group": "Paediatrics", "stdRef": "PSQ 3a", "name": "Percentage of bronchiolitis patients treated inappropriately", "formula": "(Number of bronchiolitis patients treated inappropriately / Total number of patients with bronchiolitis) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if specialty in scope. AAP guideline (children < 24 months): steroids, bronchodilators & antimicrobials constitute inappropriate treatment.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S14", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 14, "group": "Oncology", "stdRef": "PSQ 3a", "name": "Percentage of oncology patients who had treatment initiated following Multidisciplinary meeting (Tumour board)", "formula": "(New oncology patients with treatment initiated post-tumour board / New oncology cases across all disciplines in the month) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if specialty in scope. Covers all new oncology disciplines treated in the month.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S15", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 15, "group": "Nuclear Medicine", "stdRef": "PSQ 3a", "name": "Percentage of adverse reaction to radiopharmaceutical", "formula": "(Patients developing adverse reaction(s) to radiopharmaceutical / Patients receiving radiopharmaceutical) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if specialty in scope. Captures nausea, dyspnea, bronchospasm, hypotension, hives, chills, bradycardia, etc.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S16", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 16, "group": "Radiology", "stdRef": "PSQ 3a", "name": "Percentage of Intravenous Contrast Media Extravasation", "formula": "(Number of contrast extravasation / Number of patients receiving contrast) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if CT and/or MRI in scope. Includes all patients receiving IV contrast during CT or MRI.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S17", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 17, "group": "Emergency Medicine", "stdRef": "PSQ 3a", "name": "Time taken for triage", "formula": "Sum of time taken (in minutes) for triage / Total number of patients coming to the emergency", "unit": "Minutes", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory. Start: arrival at emergency; End: triage completed.", "chapters": ["PSQ"], "isNew": false}, {"id": "KPI-S18", "type": "specialty_kpi", "typeLabel": "Specialty KPI", "sno": 18, "group": "Nephrology", "stdRef": "PSQ 3a", "name": "Percentage of patients undergoing dialysis able to achieve target hemoglobin levels", "formula": "(Dialysis patients achieving target hemoglobin levels / Total patients undergoing dialysis) × 100", "unit": "Percentage", "frequency": "Monthly", "mandatory": "Mandatory", "details": "Mandatory if dialysis in scope. Target hemoglobin range: 11–12 gm/dl.", "chapters": ["PSQ"], "isNew": false}, {"id": "SUP-01", "type": "supplementary", "typeLabel": "Supplementary Metric", "sno": 1, "name": "Hospital Mortality Rate", "stdRef": "Departmental Checklist p. 108", "group": "Operational Metrics", "details": "Tracked monthly on the 14-item Quality Surveillance Dashboard", "chapters": [], "isNew": false}, {"id": "SUP-02", "type": "supplementary", "typeLabel": "Supplementary Metric", "sno": 2, "name": "Average Length of Stay (ALOS)", "stdRef": "Departmental Checklist p. 108", "group": "Operational Metrics", "details": "Tracked monthly on the 14-item Quality Surveillance Dashboard", "chapters": [], "isNew": false}, {"id": "SUP-03", "type": "supplementary", "typeLabel": "Supplementary Metric", "sno": 3, "name": "Patient-Reported Outcome Measures (PROMs)", "stdRef": "Official Standard PSQ.4.d", "group": "Operational Metrics", "details": "Mechanism to capture patient-reported clinical outcomes (Achievement OE)", "chapters": ["PSQ"], "isNew": false}, {"id": "SUP-04", "type": "supplementary", "typeLabel": "Supplementary Metric", "sno": 4, "name": "Critical Equipment Breakdown Downtime / MTTR", "stdRef": "Official Standard FMS.5.g/h", "group": "Operational Metrics", "details": "Monitored from breakdown reporting to restoration of function", "chapters": ["FMS"], "isNew": false}, {"id": "SUP-05", "type": "supplementary", "typeLabel": "Supplementary Metric", "sno": 5, "name": "HIS / IT System Downtime", "stdRef": "Official Standard IMS.1.e", "group": "Operational Metrics", "details": "Monitored to track system availability and business continuity", "chapters": ["IMS"], "isNew": false}], "sampleSizes": [{"population": 50, "populationLabel": "50", "sampleSize": 44}, {"population": 100, "populationLabel": "100", "sampleSize": 79}, {"population": 150, "populationLabel": "150", "sampleSize": 108}, {"population": 200, "populationLabel": "200", "sampleSize": 132}, {"population": 500, "populationLabel": "500", "sampleSize": 217}, {"population": 1000, "populationLabel": "1,000", "sampleSize": 278}, {"population": 2000, "populationLabel": "2,000", "sampleSize": 322}, {"population": 5000, "populationLabel": "5,000", "sampleSize": 357}, {"population": 10000, "populationLabel": "10,000", "sampleSize": 370}, {"population": 20000, "populationLabel": "20,000", "sampleSize": 377}], "chapters": ["AAC", "COP", "MOM", "PRE", "IPC", "PSQ", "ROM", "FMS", "HRM", "IMS"], "chapterGuide": [{"chapter": "AAC", "title": "AAC — Access, Assessment and Continuity of Care", "summary": "First chapter and one of the most OE-dense, covering the patient's journey from arrival to discharge or transfer.", "checks": ["Triage system — documented 5-level triage protocol, trained triage nurses, triage register with time stamps", "Initial assessment — structured nursing and medical assessment forms completed within defined timeframes (ER: 30 min, OPD: 1 hr, IPD: 24 hrs)", "Re-assessment frequency — documented re-assessment schedules per patient category (ICU hourly, ward 4-hourly, etc.)", "Discharge summary — standardised discharge summary template completed within 24 hours, copy given to patient", "Transfer protocol — SOP for inter-hospital transfer, transfer form, trained escort, equipment checklist", "Continuity of care — documented handover (SBAR format), referral letters, follow-up appointment system"], "keyDocsTitle": "AAC — Key Documents Checklist", "keyDocs": ["Triage SOP & training records", "Nursing assessment form", "Medical assessment form", "Discharge summary template", "Transfer SOP + transfer form", "SBAR handover format", "Re-assessment frequency policy", "OPD / IPD admission register"]}, {"chapter": "COP", "title": "COP — Care of Patients", "summary": "Covers clinical management across all care settings, with heavy assessor focus on surgical care, ICU, anaesthesia, and blood transfusion.", "checks": ["Surgical safety checklist — WHO Surgical Safety Checklist implemented and signed for every procedure: Sign-In, Time-Out, Sign-Out", "Anaesthesia assessment — pre-anaesthesia check form, ASA classification documented, post-anaesthesia monitoring sheet", "ICU protocols — ICU admission/discharge criteria, ventilator bundle checklist (CLABSI, VAP prevention), daily goals sheet", "Blood transfusion — pre-transfusion checklist, bedside verification protocol, transfusion reaction management SOP", "High-risk patients — documented protocols for paediatric, obstetric, elderly, and immunocompromised patients", "Resuscitation — CPR SOP, crash cart checklist (daily check signed), mock code drill records (quarterly)"]}, {"chapter": "MOM", "title": "MOM — Management of Medications", "summary": "Frequent source of CORE OE failures; high-alert medications and look-alike/sound-alike (LASA) drug controls are the most scrutinised areas.", "checks": ["Formulary — hospital formulary approved by P&T Committee, reviewed annually, accessible to prescribers", "High-alert drugs — list defined, stored separately with red labelling, double-check protocol documented and practised", "LASA drugs — list displayed in pharmacy, \"Tall Man Lettering\" used, separate storage bays", "Medication error reporting — near-miss and error reporting system, monthly analysis, RCA for serious errors", "Narcotic/psychotropic control — register maintained as per NDPS Act, dual-lock storage, daily reconciliation", "Expiry checks — monthly expiry check records for all stock locations including ward satellite pharmacies"]}, {"chapter": "PRE", "title": "PRE — Patient Rights and Education", "summary": "Protects patient rights, informed consent, grievance redressal, privacy, and structured patient/family education.", "checks": ["Patient rights charter — displayed in local language at all entry points, explained to patients on admission", "Informed consent — procedure-specific consent forms, translated, witnessed, patient copy retained; consent for anaesthesia separate", "Grievance mechanism — designated grievance officer, register maintained, resolution within 7 days, monthly report to management", "Patient education — documented patient/family education for each admission: diagnosis, medications, diet, follow-up", "Privacy and confidentiality — curtained examination areas, data protection SOP, no unauthorised sharing of records"]}, {"chapter": "IPC", "title": "IPC — Infection Prevention and Control", "summary": "Closely watched because it directly impacts patient outcomes; at least 3 months of surveillance data must be available at assessment.", "checks": ["Hand hygiene programme — WHO 5 Moments training, compliance audit data >= 80%, monthly department-wise reports displayed", "HAI surveillance — CLABSI, CAUTI, VAP, SSI rates tracked monthly with NABH benchmark comparison", "Sterilisation records — CSSD autoclave cycle logs, biological indicator results (weekly), Bowie Dick test (daily)", "Biomedical waste — colour-coded segregation at source, BMW manifest records, MOU with authorised agency, SPCB authorisation", "Outbreak management — SOP for outbreak identification, response, reporting to public health authorities, post-outbreak RCA", "IPC committee — formation order, meeting minutes (quarterly), annual IPC plan with budget"]}, {"chapter": "PSQ", "title": "PSQ — Patient Safety and Quality Improvement", "summary": "Establishes KPI monitoring, non-punitive incident reporting, sentinel event RCA, CAPA tracking, clinical audits, and fall prevention.", "checks": ["KPI dashboard — minimum 10 mandatory NABH quality indicators tracked monthly, trended over 3+ months, shared with management", "Incident reporting — no-blame reporting system, near-miss classification, monthly trend analysis, feedback to reporting staff", "Sentinel event policy — defined list of sentinel events, mandatory RCA within 45 days, action plan with timeline", "CAPA system — formal Corrective and Preventive Action process, tracking register, effectiveness review", "Clinical audit — minimum 2 completed clinical audits per year, re-audit after improvement actions", "Patient fall prevention — fall risk assessment tool (Morse/Humpty Dumpty), mitigation actions, fall rate tracked as KPI"]}, {"chapter": "ROM", "title": "ROM — Responsibilities of Management", "summary": "Covers hospital governance, mandatory committees, ethics framework, conflict-of-interest declarations, and clinical governance.", "checks": ["Mission and vision — formally approved, displayed, communicated to all staff, reviewed annually", "Hospital committees — 7 mandatory committees constituted with charter, membership, meeting minutes (QIPSC, P&TC, ICC, MC, MRC, Ethics, BMW)", "Annual quality plan — documented quality goals for the year, progress reviewed quarterly at QIPSC", "Ethics framework — ethics policy, documented conflict-of-interest declarations for leadership, ethics committee with external member", "Clinical governance — M&M meetings (monthly), department medical audits, credentialing review by medical committee"]}, {"chapter": "FMS", "title": "FMS — Facility Management and Safety", "summary": "Ensures physical infrastructure safety, fire & disaster preparedness, utilities, medical gases, electrical safety, and biomedical maintenance.", "checks": ["Fire safety — Fire NOC current, fire evacuation drill records (twice yearly), fire extinguisher inspection tags, smoke detectors functional", "Medical gases — piped gas system inspection certificate, cylinder manifest, area restricted, staff trained on oxygen safety", "Electrical safety — earthing test certificate, UPS/generator maintenance log, electrical safety audit records", "Equipment maintenance — Planned Preventive Maintenance (PPM) schedule, equipment log cards, biomedical calibration records", "Disaster preparedness — Hospital Disaster Management Plan (HDMP), code system (Code Red, Blue, Pink, Black), drill records", "HVAC and water — OT positive pressure validation, water quality test reports (Legionella, coliform), AC filter cleaning records"]}, {"chapter": "HRM", "title": "HRM — Human Resource Management", "summary": "Governs credentialing and privileging, personnel files, induction and annual training, performance appraisals, and nurse-patient staffing ratios.", "checks": ["Credentialing and privileging — individual privilege list for each doctor, renewal every 3 years, based on training + outcomes evidence", "Staff files — complete personnel file for every employee: qualification certificates, registration proof, appointment letter, job description", "Orientation training — documented induction for all new staff covering NABH policies, patient safety, IPC, fire safety", "Annual training calendar — department-wise training plan, attendance records, training effectiveness evaluation", "Performance appraisal — annual appraisal for all staff, link to training needs identification", "Nurse-patient ratio — documented ratios per unit (general ward 1:6, ICU 1:2), actual staffing records"]}], "userShortlistIds": ["REG-018", "REG-019", "REG-021", "REG-022", "REG-024", "REG-026", "REG-027", "REG-031", "REG-032", "REG-033", "REG-034", "REG-035", "REG-036", "REG-038", "REG-043", "REG-044", "REG-048", "REG-049", "REG-053", "REG-054", "REG-055", "REG-056", "REG-057", "REG-059", "REG-060", "REG-083", "REG-086", "REG-087", "REG-088", "REG-094", "REG-095", "REG-097", "REG-098", "CHK-001", "CHK-002", "CHK-006", "CHK-007", "CHK-008", "CHK-011", "CHK-014", "CHK-021", "CHK-029", "KPI-C01", "KPI-C02", "KPI-C03", "KPI-C04", "KPI-C05", "KPI-C06", "KPI-C07", "KPI-C08", "KPI-C09", "KPI-C10", "KPI-C11", "KPI-C12", "KPI-C13", "KPI-C14", "KPI-C15", "KPI-C16", "KPI-C17", "KPI-C18", "KPI-C19", "KPI-C20", "KPI-C21", "KPI-C22", "KPI-C23", "KPI-C24", "KPI-C25", "KPI-C26", "KPI-C27", "KPI-C28", "KPI-C29", "KPI-C30", "KPI-C31", "KPI-C32", "SUP-01", "SUP-02", "SUP-03", "SUP-04", "SUP-05"], "counts": {"all": 245, "register": 139, "checklist": 51, "core_kpi": 32, "specialty_kpi": 18, "supplementary": 5, "newItems": 16, "chapterGuide": 9, "shortlist": 79}};
+
+const STORAGE_KEY = "nabh6_selected_v2";
+
+const state = {
+  tab: "all",
+  search: "",
+  group: "ALL",
+  chapter: "ALL",
+  selectedOnly: false,
+  newOnly: false,
+  selected: new Set(),
+  format: "chat"
+};
+
+// Load persisted selection or pre-load user's 79-item shortlist on first visit
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  const validIds = new Set(DATA.items.map(i => i.id));
+  if (raw !== null) {
+    const saved = JSON.parse(raw);
+    if (Array.isArray(saved)) {
+      saved.forEach(id => { if (validIds.has(id)) state.selected.add(id); });
+    }
+  } else if (Array.isArray(DATA.userShortlistIds)) {
+    DATA.userShortlistIds.forEach(id => { if (validIds.has(id)) state.selected.add(id); });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.selected]));
+  }
+} catch (_) {}
+
+function saveSelection() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.selected]));
+  } catch (_) {}
+}
+
+const el = {
+  tabs: document.getElementById("categoryTabs"),
+  searchInput: document.getElementById("searchInput"),
+  btnClearSearch: document.getElementById("btnClearSearch"),
+  groupFilter: document.getElementById("groupFilter"),
+  chapterFilter: document.getElementById("chapterFilter"),
+  btnNewOnly: document.getElementById("btnNewOnly"),
+  btnSelectedOnly: document.getElementById("btnSelectedOnly"),
+  btnSelectVisible: document.getElementById("btnSelectVisible"),
+  btnDeselectVisible: document.getElementById("btnDeselectVisible"),
+  resultSummary: document.getElementById("resultSummary"),
+  itemsList: document.getElementById("itemsList"),
+  sampleSizeSection: document.getElementById("sampleSizeSection"),
+  sampleTableBody: document.querySelector("#sampleTable tbody"),
+  popInput: document.getElementById("popInput"),
+  calcOutput: document.getElementById("calcOutput"),
+  selectionBar: document.getElementById("selectionBar"),
+  barSummary: document.getElementById("barSummary"),
+  hdrSelCount: document.getElementById("hdrSelCount"),
+  btnOpenModal: document.getElementById("btnOpenModal"),
+  btnSampleRef: document.getElementById("btnSampleRef"),
+  reviewModal: document.getElementById("reviewModal"),
+  modalCount: document.getElementById("modalCount"),
+  selectedChips: document.getElementById("selectedChips"),
+  previewText: document.getElementById("previewText"),
+  formatTabs: document.getElementById("formatTabs"),
+  toast: document.getElementById("toast")
+};
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function highlightText(str, query) {
+  const safe = escapeHtml(str);
+  if (!query) return safe;
+  const terms = query.trim().split(/\s+/).filter(Boolean).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!terms.length) return safe;
+  const re = new RegExp(`(${terms.join("|")})`, "gi");
+  return safe.replace(re, "<mark>$1</mark>");
+}
+
+function showToast(msg) {
+  el.toast.textContent = msg;
+  el.toast.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.toast.classList.remove("show"), 2600);
+}
+
+function renderTabs() {
+  const defs = [
+    { key: "all", label: "All", count: DATA.counts.all },
+    { key: "register", label: "Registers", count: DATA.counts.register },
+    { key: "checklist", label: "Checklists & Audits", count: DATA.counts.checklist },
+    { key: "core_kpi", label: "Core KPIs", count: DATA.counts.core_kpi },
+    { key: "specialty_kpi", label: "Specialty KPIs", count: DATA.counts.specialty_kpi },
+    { key: "supplementary", label: "Supplementary & Sample Size", count: DATA.counts.supplementary },
+    { key: "guide", label: "Chapter Assessor Guide", count: DATA.counts.chapterGuide }
+  ];
+  el.tabs.innerHTML = defs.map(d => `
+    <button class="tab ${state.tab === d.key ? "active" : ""}" data-tab="${d.key}" type="button">
+      ${escapeHtml(d.label)} <span class="tab-count">${d.count}</span>
+    </button>
+  `).join("");
+}
+
+function populateGroupDropdown() {
+  if (state.tab === "guide") {
+    el.groupFilter.innerHTML = `<option value="ALL">All 9 Chapters in Guide</option>`;
+    el.groupFilter.disabled = true;
+    return;
+  }
+  el.groupFilter.disabled = false;
+
+  const pool = state.tab === "all"
+    ? DATA.items
+    : DATA.items.filter(i => i.type === state.tab);
+
+  const values = [];
+  const seen = new Set();
+  pool.forEach(item => {
+    const val = item.type === "checklist" ? item.subCategory : item.group;
+    if (val && !seen.has(val)) {
+      seen.add(val);
+      values.push(val);
+    }
+  });
+
+  const labelMap = {
+    all: "All Departments / Groups",
+    register: "All 31 Departments",
+    checklist: "All 5 Checklist Categories",
+    core_kpi: "All Core KPI Domains",
+    specialty_kpi: "All 16 Specialties",
+    supplementary: "All Operational Metrics"
+  };
+
+  const prev = state.group;
+  el.groupFilter.innerHTML = `<option value="ALL">${labelMap[state.tab] || "All Groups"}</option>` +
+    values.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+
+  if (seen.has(prev)) {
+    el.groupFilter.value = prev;
+  } else {
+    state.group = "ALL";
+    el.groupFilter.value = "ALL";
+  }
+}
+
+function populateChapters() {
+  el.chapterFilter.innerHTML = `<option value="ALL">All NABH Chapters (10)</option>` +
+    DATA.chapters.map(c => `<option value="${c}">${c}</option>`).join("");
+}
+
+function getFilteredItems() {
+  const q = state.search.trim().toLowerCase();
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+
+  return DATA.items.filter(item => {
+    if (state.tab !== "all" && item.type !== state.tab) return false;
+    if (state.selectedOnly && !state.selected.has(item.id)) return false;
+    if (state.newOnly && !item.isNew) return false;
+
+    if (state.group !== "ALL") {
+      const grp = item.type === "checklist" ? item.subCategory : item.group;
+      if (grp !== state.group) return false;
+    }
+
+    if (state.chapter !== "ALL") {
+      if (!item.chapters || !item.chapters.includes(state.chapter)) return false;
+    }
+
+    if (terms.length) {
+      const haystack = [
+        item.id,
+        item.typeLabel,
+        item.name,
+        item.group,
+        item.subCategory || "",
+        item.stdRef,
+        item.formula || "",
+        item.unit || "",
+        item.frequency || "",
+        item.mandatory || "",
+        item.details,
+        item.isNew ? "new newly added" : ""
+      ].join(" ").toLowerCase();
+      for (const t of terms) {
+        if (!haystack.includes(t)) return false;
+      }
+    }
+    return true;
+  });
+}
+
+function getFilteredGuide() {
+  const q = state.search.trim().toLowerCase();
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+  return DATA.chapterGuide.filter(g => {
+    if (state.chapter !== "ALL" && g.chapter !== state.chapter) return false;
+    if (terms.length) {
+      const haystack = [g.chapter, g.title, g.summary, ...g.checks, ...(g.keyDocs || [])].join(" ").toLowerCase();
+      for (const t of terms) {
+        if (!haystack.includes(t)) return false;
+      }
+    }
+    return true;
+  });
+}
+
+function renderGuide() {
+  const guides = getFilteredGuide();
+  const q = state.search.trim();
+
+  el.btnSelectVisible.style.display = "none";
+  el.btnDeselectVisible.style.display = "none";
+  el.btnNewOnly.disabled = true;
+  el.btnSelectedOnly.disabled = true;
+  el.sampleSizeSection.style.display = "none";
+
+  el.resultSummary.textContent = `Showing ${guides.length} of ${DATA.chapterGuide.length} chapter assessor scrutiny guides` +
+    (state.selected.size ? ` · ${state.selected.size} items selected` : "");
+
+  if (!guides.length) {
+    el.itemsList.innerHTML = `
+      <div class="empty-state">
+        <strong>No matching chapter guide sections found.</strong><br/>
+        Try clearing your search or resetting the chapter filter.
+      </div>
+    `;
+    return;
+  }
+
+  el.itemsList.innerHTML = guides.map(g => {
+    const chCount = DATA.items.filter(i => i.chapters && i.chapters.includes(g.chapter)).length;
+    const keyDocsHtml = g.keyDocs ? `
+      <div class="guide-subbox">
+        <h4>${escapeHtml(g.keyDocsTitle)}</h4>
+        <div class="guide-chips">
+          ${g.keyDocs.map(d => `<span class="guide-chip">&#10003; ${highlightText(d, q)}</span>`).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    return `
+      <article class="guide-card">
+        <div class="guide-header">
+          <h3 class="guide-title"><span class="std-pill">${escapeHtml(g.chapter)}</span> ${highlightText(g.title, q)}</h3>
+          <button class="btn btn-sm btn-primary" data-filter-chapter="${escapeHtml(g.chapter)}" type="button">
+            Filter ${escapeHtml(g.chapter)} Items (${chCount}) &rarr;
+          </button>
+        </div>
+        <p class="guide-summary">${highlightText(g.summary, q)}</p>
+        <ul class="guide-list">
+          ${g.checks.map(c => `<li><span class="guide-check">&#10003;</span><span>${highlightText(c, q)}</span></li>`).join("")}
+        </ul>
+        ${keyDocsHtml}
+      </article>
+    `;
+  }).join("");
+}
+
+function renderList() {
+  if (state.tab === "guide") {
+    renderGuide();
+    return;
+  }
+
+  el.btnSelectVisible.style.display = "";
+  el.btnDeselectVisible.style.display = "";
+  el.btnNewOnly.disabled = false;
+  el.btnSelectedOnly.disabled = false;
+
+  const items = getFilteredItems();
+  const q = state.search.trim();
+
+  el.resultSummary.textContent = `Showing ${items.length} of ${DATA.counts.all} items` +
+    (state.selected.size ? ` · ${state.selected.size} selected` : "");
+
+  el.sampleSizeSection.style.display = (state.tab === "supplementary" || state.tab === "core_kpi") ? "block" : "none";
+
+  if (!items.length) {
+    el.itemsList.innerHTML = `
+      <div class="empty-state">
+        <strong>No matching items found.</strong><br/>
+        Try clearing your search or resetting the department/chapter/newly-added filters.
+      </div>
+    `;
+    return;
+  }
+
+  const html = items.map(item => {
+    const isSel = state.selected.has(item.id);
+    const isKpi = item.type === "core_kpi" || item.type === "specialty_kpi";
+    const metaSecond = item.type === "checklist"
+      ? `<span><strong>Category:</strong> ${highlightText(item.subCategory, q)}</span><span><strong>Area / Owner:</strong> ${highlightText(item.group, q)}</span>`
+      : item.type === "specialty_kpi"
+        ? `<span><strong>Specialty:</strong> ${highlightText(item.group, q)}</span>`
+        : item.type === "core_kpi"
+          ? `<span><strong>Domain:</strong> ${highlightText(item.group, q)}</span>`
+          : `<span><strong>Department:</strong> ${highlightText(item.group, q)}</span>`;
+
+    const kpiMeta = isKpi
+      ? `<span><strong>Unit:</strong> ${highlightText(item.unit, q)}</span><span><strong>Frequency:</strong> ${highlightText(item.frequency, q)}</span>`
+      : "";
+
+    const mandBadge = item.type === "specialty_kpi"
+      ? `<span class="mand-pill ${item.mandatory === "Mandatory" ? "mand-yes" : "mand-opt"}">${escapeHtml(item.mandatory)}</span>`
+      : "";
+
+    const newBadge = item.isNew ? `<span class="new-pill">NEW</span>` : "";
+
+    const formulaBlock = isKpi
+      ? `<div class="kpi-formula">Formula: ${highlightText(item.formula, q)}</div>`
+      : "";
+
+    return `
+      <article class="item-card ${isSel ? "selected" : ""}" data-id="${item.id}">
+        <input type="checkbox" class="item-check" ${isSel ? "checked" : ""} aria-label="Select ${escapeHtml(item.name)}" />
+        <div class="item-body">
+          <div class="item-top">
+            <span class="id-tag">${item.id}</span>
+            <span class="badge badge-${item.type}">${escapeHtml(item.typeLabel)}</span>
+            <span class="std-pill">${highlightText(item.stdRef, q)}</span>
+            ${mandBadge}
+            ${newBadge}
+          </div>
+          <h3 class="item-title">${highlightText(item.name, q)}</h3>
+          <div class="item-meta">
+            ${metaSecond}
+            ${kpiMeta}
+          </div>
+          ${formulaBlock}
+          <p class="item-details">${highlightText(item.details, q)}</p>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  el.itemsList.innerHTML = html;
+}
+
+function updateSelectionUI() {
+  const count = state.selected.size;
+  el.hdrSelCount.textContent = count;
+  el.btnOpenModal.disabled = count === 0;
+  el.btnSelectedOnly.textContent = `Selected Only (${count})`;
+  el.btnSelectedOnly.classList.toggle("active", state.selectedOnly);
+  el.btnNewOnly.classList.toggle("active", state.newOnly);
+
+  if (count > 0) {
+    const countsByType = { register: 0, checklist: 0, core_kpi: 0, specialty_kpi: 0, supplementary: 0 };
+    DATA.items.forEach(item => {
+      if (state.selected.has(item.id)) countsByType[item.type]++;
+    });
+    const parts = [];
+    if (countsByType.register) parts.push(`${countsByType.register} Registers`);
+    if (countsByType.checklist) parts.push(`${countsByType.checklist} Checklists`);
+    if (countsByType.core_kpi) parts.push(`${countsByType.core_kpi} Core KPIs`);
+    if (countsByType.specialty_kpi) parts.push(`${countsByType.specialty_kpi} Specialty KPIs`);
+    if (countsByType.supplementary) parts.push(`${countsByType.supplementary} Supplementary`);
+
+    el.barSummary.innerHTML = `<strong>${count}</strong> selected (${parts.join(" &middot; ")})`;
+    el.selectionBar.classList.add("visible");
+  } else {
+    el.selectionBar.classList.remove("visible");
+  }
+}
+
+function renderSampleTable(highlightPop = null) {
+  let matchedRow = null;
+  if (highlightPop !== null && !Number.isNaN(highlightPop) && highlightPop > 0) {
+    for (const row of DATA.sampleSizes) {
+      matchedRow = row;
+      if (highlightPop <= row.population) break;
+    }
+    el.calcOutput.textContent = `Recommended minimum sample size: ${matchedRow.sampleSize} / month (bracket: ${matchedRow.populationLabel})`;
+  } else {
+    el.calcOutput.textContent = "Enter a monthly volume to see the nearest bracket sample size.";
+  }
+
+  el.sampleTableBody.innerHTML = DATA.sampleSizes.map(r => `
+    <tr class="${matchedRow && matchedRow.population === r.population ? "highlight" : ""}">
+      <td>${escapeHtml(r.populationLabel)}</td>
+      <td>${r.sampleSize}</td>
+    </tr>
+  `).join("");
+}
+
+function getSelectedItems() {
+  return DATA.items.filter(i => state.selected.has(i.id));
+}
+
+function formatSelection(fmt) {
+  const items = getSelectedItems();
+  if (!items.length) return "";
+
+  const groups = [
+    { type: "register", title: "Selected Registers & Logbooks" },
+    { type: "checklist", title: "Selected Checklists & Audits" },
+    { type: "core_kpi", title: "Selected Core KPIs" },
+    { type: "specialty_kpi", title: "Selected Specialty KPIs" },
+    { type: "supplementary", title: "Selected Supplementary Metrics" }
+  ];
+
+  if (fmt === "chat") {
+    const out = [`**NABH 6th Edition Selection (${items.length} items)**`];
+    groups.forEach(g => {
+      const sub = items.filter(i => i.type === g.type);
+      if (!sub.length) return;
+      out.push(`\n### ${g.title} (${sub.length})`);
+      sub.forEach((i, idx) => {
+        if (i.type === "core_kpi" || i.type === "specialty_kpi") {
+          const scope = i.type === "specialty_kpi" ? ` [${i.group} · ${i.mandatory}]` : "";
+          out.push(`${idx + 1}. **${i.name}**${scope} (${i.stdRef}) — Formula: \`${i.formula}\` | Unit: ${i.unit} | Freq: ${i.frequency}`);
+        } else if (i.type === "checklist") {
+          out.push(`${idx + 1}. **${i.name}** — ${i.subCategory} | Owner: ${i.group} (${i.stdRef})`);
+        } else {
+          out.push(`${idx + 1}. **${i.name}** — ${i.group} (${i.stdRef})`);
+        }
+      });
+    });
+    return out.join("\n");
+  }
+
+  if (fmt === "md_table") {
+    const out = [`# NABH 6th Edition Selection (${items.length} items)`];
+    groups.forEach(g => {
+      const sub = items.filter(i => i.type === g.type);
+      if (!sub.length) return;
+      out.push(`\n## ${g.title} (${sub.length})\n`);
+      if (g.type === "core_kpi" || g.type === "specialty_kpi") {
+        out.push("| ID | Name | Group / Specialty | Std Ref | Formula | Unit | Frequency |");
+        out.push("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |");
+        sub.forEach(i => {
+          out.push(`| ${i.id} | ${i.name} | ${i.group} | ${i.stdRef} | \`${i.formula}\` | ${i.unit} | ${i.frequency} |`);
+        });
+      } else {
+        out.push("| ID | Name | Department / Area | Std Ref | Details |");
+        out.push("| :--- | :--- | :--- | :--- | :--- |");
+        sub.forEach(i => {
+          out.push(`| ${i.id} | ${i.name} | ${i.group} | ${i.stdRef} | ${i.details} |`);
+        });
+      }
+    });
+    return out.join("\n");
+  }
+
+  if (fmt === "tsv") {
+    const header = ["ID", "Type", "Name", "Department / Category", "Std Ref", "Formula", "Unit", "Frequency", "Details"].join("\t");
+    const rows = items.map(i => [
+      i.id,
+      i.typeLabel,
+      i.name,
+      i.type === "checklist" ? `${i.subCategory} (${i.group})` : i.group,
+      i.stdRef,
+      i.formula || "",
+      i.unit || "",
+      i.frequency || "",
+      i.details
+    ].map(v => String(v).replace(/[\t\r\n]+/g, " ")).join("\t"));
+    return [header, ...rows].join("\n");
+  }
+
+  return items.map((i, idx) => `${idx + 1}. ${i.name} (${i.stdRef}) [${i.typeLabel}]`).join("\n");
+}
+
+function renderModal() {
+  const items = getSelectedItems();
+  el.modalCount.textContent = items.length;
+  el.selectedChips.innerHTML = items.length
+    ? items.map(i => `
+        <div class="chip-item">
+          <div>
+            <strong>${escapeHtml(i.name)}</strong><br/>
+            <span style="color:var(--text-light)">${escapeHtml(i.id)} · ${escapeHtml(i.group)}</span>
+          </div>
+          <button class="chip-remove" data-remove="${i.id}" title="Remove" type="button">&times;</button>
+        </div>
+      `).join("")
+    : `<p style="font-size:0.82rem;color:var(--text-light);margin:8px 0;">No items selected.</p>`;
+
+  el.previewText.value = formatSelection(state.format);
+}
+
+async function copyText(text, count) {
+  if (!text) {
+    showToast("Select at least one item first.");
+    return;
+  }
+  let ok = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (_) {}
+  }
+  if (!ok) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      ok = document.execCommand("copy");
+    } catch (_) {}
+    document.body.removeChild(ta);
+  }
+  if (ok) {
+    showToast(`Copied ${count} item${count === 1 ? "" : "s"}! Ready to paste in chat.`);
+  } else {
+    showToast("Press Cmd+C / Ctrl+C in the preview box to copy.");
+  }
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// Event Wiring
+el.tabs.addEventListener("click", e => {
+  const btn = e.target.closest("[data-tab]");
+  if (!btn) return;
+  state.tab = btn.dataset.tab;
+  renderTabs();
+  populateGroupDropdown();
+  renderList();
+});
+
+el.searchInput.addEventListener("input", () => {
+  state.search = el.searchInput.value;
+  el.btnClearSearch.classList.toggle("visible", state.search.length > 0);
+  renderList();
+});
+
+el.btnClearSearch.addEventListener("click", () => {
+  el.searchInput.value = "";
+  state.search = "";
+  el.btnClearSearch.classList.remove("visible");
+  el.searchInput.focus();
+  renderList();
+});
+
+el.groupFilter.addEventListener("change", () => {
+  state.group = el.groupFilter.value;
+  renderList();
+});
+
+el.chapterFilter.addEventListener("change", () => {
+  state.chapter = el.chapterFilter.value;
+  renderList();
+});
+
+el.btnNewOnly.addEventListener("click", () => {
+  state.newOnly = !state.newOnly;
+  updateSelectionUI();
+  renderList();
+});
+
+el.btnSelectedOnly.addEventListener("click", () => {
+  state.selectedOnly = !state.selectedOnly;
+  updateSelectionUI();
+  renderList();
+});
+
+document.getElementById("btnResetShortlist").addEventListener("click", () => {
+  state.selected = new Set(DATA.userShortlistIds || []);
+  saveSelection();
+  updateSelectionUI();
+  renderList();
+  showToast(`Restored your ${state.selected.size}-item shortlist.`);
+});
+
+el.btnSelectVisible.addEventListener("click", () => {
+  const visible = getFilteredItems();
+  visible.forEach(i => state.selected.add(i.id));
+  saveSelection();
+  updateSelectionUI();
+  renderList();
+  showToast(`Selected ${visible.length} visible items.`);
+});
+
+el.btnDeselectVisible.addEventListener("click", () => {
+  const visible = getFilteredItems();
+  visible.forEach(i => state.selected.delete(i.id));
+  saveSelection();
+  updateSelectionUI();
+  renderList();
+});
+
+function clearAllSelection() {
+  state.selected.clear();
+  state.selectedOnly = false;
+  saveSelection();
+  updateSelectionUI();
+  renderList();
+  if (el.reviewModal.classList.contains("open")) {
+    renderModal();
+  }
+}
+
+document.getElementById("btnClearAllSel").addEventListener("click", clearAllSelection);
+document.getElementById("btnBarClear").addEventListener("click", clearAllSelection);
+document.getElementById("btnModalClear").addEventListener("click", clearAllSelection);
+
+el.itemsList.addEventListener("click", e => {
+  const filterBtn = e.target.closest("[data-filter-chapter]");
+  if (filterBtn) {
+    state.tab = "all";
+    state.chapter = filterBtn.dataset.filterChapter;
+    state.group = "ALL";
+    el.chapterFilter.value = state.chapter;
+    renderTabs();
+    populateGroupDropdown();
+    updateSelectionUI();
+    renderList();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  const selObj = window.getSelection();
+  if (selObj && selObj.toString().length > 0 && !e.target.classList.contains("item-check")) return;
+
+  const card = e.target.closest(".item-card");
+  if (!card) return;
+  const id = card.dataset.id;
+  if (state.selected.has(id)) {
+    state.selected.delete(id);
+  } else {
+    state.selected.add(id);
+  }
+  saveSelection();
+  updateSelectionUI();
+  renderList();
+});
+
+function openModal() {
+  renderModal();
+  el.reviewModal.classList.add("open");
+}
+
+function closeModal() {
+  el.reviewModal.classList.remove("open");
+}
+
+el.btnOpenModal.addEventListener("click", openModal);
+document.getElementById("btnBarReview").addEventListener("click", openModal);
+document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+el.reviewModal.addEventListener("click", e => {
+  if (e.target === el.reviewModal) closeModal();
+});
+
+el.selectedChips.addEventListener("click", e => {
+  const btn = e.target.closest("[data-remove]");
+  if (!btn) return;
+  state.selected.delete(btn.dataset.remove);
+  saveSelection();
+  updateSelectionUI();
+  renderList();
+  renderModal();
+});
+
+el.formatTabs.addEventListener("click", e => {
+  const btn = e.target.closest("[data-fmt]");
+  if (!btn) return;
+  state.format = btn.dataset.fmt;
+  el.formatTabs.querySelectorAll(".format-tab").forEach(b => b.classList.toggle("active", b === btn));
+  el.previewText.value = formatSelection(state.format);
+});
+
+document.getElementById("btnQuickCopy").addEventListener("click", () => {
+  copyText(formatSelection("chat"), state.selected.size);
+});
+
+document.getElementById("btnModalCopy").addEventListener("click", () => {
+  copyText(el.previewText.value, state.selected.size);
+});
+
+document.getElementById("btnDownloadMd").addEventListener("click", () => {
+  const txt = formatSelection("md_table");
+  if (!txt) return showToast("Select at least one item first.");
+  downloadFile("nabh-6th-edition-selection.md", txt, "text/markdown;charset=utf-8");
+});
+
+document.getElementById("btnDownloadCsv").addEventListener("click", () => {
+  const items = getSelectedItems();
+  if (!items.length) return showToast("Select at least one item first.");
+  const esc = v => `"${String(v || "").replace(/"/g, '""')}"`;
+  const header = ["ID", "Type", "Name", "Department / Category", "Std Ref", "Formula", "Unit", "Frequency", "Details"].map(esc).join(",");
+  const rows = items.map(i => [
+    i.id,
+    i.typeLabel,
+    i.name,
+    i.type === "checklist" ? `${i.subCategory} (${i.group})` : i.group,
+    i.stdRef,
+    i.formula || "",
+    i.unit || "",
+    i.frequency || "",
+    i.details
+  ].map(esc).join(","));
+  downloadFile("nabh-6th-edition-selection.csv", [header, ...rows].join("\n"), "text/csv;charset=utf-8");
+});
+
+el.btnSampleRef.addEventListener("click", () => {
+  state.tab = "supplementary";
+  renderTabs();
+  populateGroupDropdown();
+  renderList();
+  setTimeout(() => el.sampleSizeSection.scrollIntoView({ behavior: "smooth" }), 50);
+});
+
+el.popInput.addEventListener("input", () => {
+  renderSampleTable(Number(el.popInput.value));
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== el.searchInput && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") {
+    e.preventDefault();
+    el.searchInput.focus();
+  } else if (e.key === "Escape" && el.reviewModal.classList.contains("open")) {
+    closeModal();
+  }
+});
+
+// Initial Render
+renderTabs();
+populateGroupDropdown();
+populateChapters();
+renderSampleTable();
+updateSelectionUI();
+renderList();
+</script>
+</body>
+</html>
