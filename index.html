@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>NABH 6th Edition — Team Work Checklist</title>
 <style>
   :root {
@@ -661,6 +661,177 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* Mobile-First Hardening & Touch Ergonomics */
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+  button, input, select, label, a, summary, .task-top {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tabs {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .task-card, .task-content, .task-title, .task-details, .task-meta, .section-heading span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .task-top { cursor: pointer; }
+
+  /* Collapsible Meta Details Strip */
+  .meta-details {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .meta-summary {
+    list-style: none;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--surface-2);
+  }
+  .meta-summary::-webkit-details-marker { display: none; }
+  .meta-summary-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .meta-summary-hint {
+    font-size: 0.74rem;
+    color: var(--accent-text);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .meta-details .meta-card {
+    box-shadow: none;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    /* Prevent iOS Safari auto-zoom on focus */
+    input, select, textarea, .input, .select-input, .search-input, .section-select, .task-input-group input {
+      font-size: 16px !important;
+    }
+    .task-check {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      min-height: 24px;
+    }
+    .btn, .tab, .status-pill, .search-input, .section-select {
+      min-height: 42px;
+    }
+    .tab {
+      display: inline-flex;
+      align-items: center;
+    }
+    .status-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .status-pill {
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .app-shell {
+      padding-bottom: calc(116px + env(safe-area-inset-bottom));
+    }
+    .topbar-inner {
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .role-title h1 {
+      font-size: 1rem;
+    }
+    .progress-track {
+      width: 120px;
+    }
+    #btnHdrEod {
+      display: none;
+    }
+    .container {
+      padding: 10px 12px;
+    }
+    .bottom-bar-inner {
+      padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+      gap: 8px;
+    }
+    .bar-stats {
+      width: 100%;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+    .bar-btns {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+    }
+    .bar-btns .btn {
+      min-height: 44px;
+      width: 100%;
+    }
+    .modal-backdrop {
+      align-items: flex-end;
+      padding: 0;
+    }
+    .modal {
+      border-radius: 16px 16px 0 0;
+      max-height: 92dvh;
+      max-width: 100%;
+    }
+    .modal-body {
+      padding: 12px 14px;
+    }
+    .eod-textarea {
+      height: 240px;
+      font-size: 14px;
+    }
+    .modal-footer {
+      padding: 12px 14px max(14px, env(safe-area-inset-bottom));
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+    .modal-footer > div {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .modal-footer .btn {
+      min-height: 44px;
+      width: 100%;
+    }
+    .toast {
+      top: auto;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      left: 12px;
+      right: 12px;
+      text-align: center;
+    }
+  }
 </style>
 </head>
 <body>
@@ -706,20 +877,26 @@
   </header>
 
   <main class="container">
-    <section class="meta-card">
-      <div class="meta-field">
-        <label for="hospitalInput">Hospital Name</label>
-        <input type="text" id="hospitalInput" class="input" placeholder="e.g. City Care Hospital" />
-      </div>
-      <div class="meta-field">
-        <label for="consultantInput">Your Name</label>
-        <input type="text" id="consultantInput" class="input" placeholder="Enter your name" />
-      </div>
-      <div class="meta-field">
-        <label for="dateInput">Date</label>
-        <input type="date" id="dateInput" class="input" />
-      </div>
-    </section>
+    <details class="meta-details" id="metaDetails" open>
+      <summary class="meta-summary">
+        <span class="meta-summary-text" id="metaSummaryText">Hospital &amp; Consultant Details</span>
+        <span class="meta-summary-hint">Tap to toggle</span>
+      </summary>
+      <section class="meta-card">
+        <div class="meta-field">
+          <label for="hospitalInput">Hospital Name</label>
+          <input type="text" id="hospitalInput" class="input" placeholder="e.g. City Care Hospital" />
+        </div>
+        <div class="meta-field">
+          <label for="consultantInput">Your Name</label>
+          <input type="text" id="consultantInput" class="input" placeholder="Enter your name" />
+        </div>
+        <div class="meta-field">
+          <label for="dateInput">Date</label>
+          <input type="date" id="dateInput" class="input" />
+        </div>
+      </section>
+    </details>
 
     <section class="controls-card">
       <div class="tabs" id="catTabs"></div>
@@ -926,6 +1103,17 @@ function applyTheme(role) {
   document.documentElement.style.setProperty("--accent-text", role.accentText);
 }
 
+function updateMetaSummary() {
+  const sumEl = document.getElementById("metaSummaryText");
+  if (!sumEl || !roleState) return;
+  const parts = [
+    (roleState.hospitalName || "").trim() || "Hospital not set",
+    (roleState.consultantName || "").trim() || (currentRole ? currentRole.label : ""),
+    roleState.reportDate || todayISO()
+  ].filter(Boolean);
+  sumEl.textContent = parts.join(" · ");
+}
+
 function loginAs(roleId) {
   const role = APP_DATA.roles[roleId];
   if (!role) return;
@@ -942,6 +1130,16 @@ function loginAs(roleId) {
   el.hospitalInput.value = roleState.hospitalName;
   el.consultantInput.value = roleState.consultantName;
   el.dateInput.value = roleState.reportDate || todayISO();
+  updateMetaSummary();
+
+  const metaDet = document.getElementById("metaDetails");
+  if (metaDet) {
+    if (window.innerWidth <= 640 && (roleState.hospitalName || "").trim()) {
+      metaDet.open = false;
+    } else {
+      metaDet.open = true;
+    }
+  }
 
   ui.cat = "all";
   ui.section = "ALL";
@@ -1205,14 +1403,17 @@ document.getElementById("btnLogout").addEventListener("click", logout);
 
 el.hospitalInput.addEventListener("input", () => {
   roleState.hospitalName = el.hospitalInput.value;
+  updateMetaSummary();
   saveRoleState();
 });
 el.consultantInput.addEventListener("input", () => {
   roleState.consultantName = el.consultantInput.value;
+  updateMetaSummary();
   saveRoleState();
 });
 el.dateInput.addEventListener("change", () => {
   roleState.reportDate = el.dateInput.value;
+  updateMetaSummary();
   saveRoleState();
 });
 
@@ -1261,8 +1462,11 @@ el.taskContainer.addEventListener("click", e => {
   if (e.target.tagName === "INPUT" && e.target.type !== "checkbox") return;
 
   const isCheckbox = e.target.classList.contains("task-check");
-  const isTitle = e.target.classList.contains("task-title");
-  if (!isCheckbox && !isTitle) return;
+  const inTop = Boolean(e.target.closest(".task-top"));
+  if (!isCheckbox && !inTop) return;
+
+  const selObj = window.getSelection();
+  if (selObj && selObj.toString().length > 0 && !isCheckbox) return;
 
   const id = card.dataset.taskId;
   const cur = getItemRecord(id);

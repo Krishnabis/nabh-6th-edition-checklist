@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>NABH 6th Edition Explorer — Registers, Checklists &amp; KPIs</title>
 <style>
   :root {
@@ -816,6 +816,93 @@
   .toast.show {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  /* Mobile-First Hardening & Touch Ergonomics */
+  html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+  button, input, select, label, a, .item-card {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tabs {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .item-card, .item-body, .item-title, .item-details, .kpi-formula {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 768px) {
+    input, select, textarea, .search-input, .select-input {
+      font-size: 16px !important;
+    }
+    .item-check {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      min-height: 22px;
+    }
+    .btn, .tab, .search-input, .select-input {
+      min-height: 42px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    body {
+      padding-bottom: calc(116px + env(safe-area-inset-bottom));
+    }
+    .header-inner {
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .brand h1 { font-size: 1.05rem; flex-wrap: wrap; }
+    .brand p { font-size: 0.78rem; }
+    .header-actions { width: 100%; display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; }
+    .header-actions .btn { width: 100%; justify-content: center; }
+    .container { padding: 12px; }
+    .selection-bar-inner {
+      padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+      gap: 8px;
+    }
+    .sel-summary { width: 100%; text-align: center; font-size: 0.8rem; }
+    .sel-bar-actions { width: 100%; display: grid; grid-template-columns: 0.7fr 1fr 1.2fr; gap: 6px; }
+    .sel-bar-actions .btn { min-height: 44px; justify-content: center; padding: 6px 8px; font-size: 0.78rem; }
+    .modal-backdrop {
+      align-items: flex-end;
+      padding: 0;
+    }
+    .modal {
+      border-radius: 16px 16px 0 0;
+      max-height: 92dvh;
+      max-width: 100%;
+    }
+    .modal-body { padding: 12px; }
+    .selected-chips-panel { max-height: 150px; }
+    .preview-textarea { height: 220px; font-size: 14px; }
+    .modal-footer {
+      padding: 12px 14px max(14px, env(safe-area-inset-bottom));
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+    .modal-footer > div {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .modal-footer .btn { min-height: 44px; justify-content: center; width: 100%; }
+    .toast {
+      top: auto;
+      bottom: calc(96px + env(safe-area-inset-bottom));
+      left: 12px;
+      right: 12px;
+      text-align: center;
+    }
   }
 </style>
 </head>
